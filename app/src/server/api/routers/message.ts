@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { requireChannelMember } from "../channelHelpers";
-import { bus, messageSelect, type ChatMessage } from "~/server/events";
+import { bus, messageSelect, type ChatMessage } from "~/server/ws/events";
 import { tracked } from "@trpc/server";
 import { on } from "events";
 

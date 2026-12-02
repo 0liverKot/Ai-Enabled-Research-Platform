@@ -36,6 +36,13 @@ yarn-error.log*
 .env
 .env*.local
 
+# testing
+e2e/.auth/
+playwright-report/
+test-results/
+coverage/
+.env.test
+
 # vercel
 .vercel
 
