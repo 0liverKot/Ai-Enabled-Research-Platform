@@ -47,3 +47,5 @@ yarn-error.log*
 
 # docs written and used for learning stuff related to the project
 /personaldocs
+# local object storage (Garage)
+/.garage/
