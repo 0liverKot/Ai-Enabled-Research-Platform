@@ -9,12 +9,21 @@
 #   - creates the bucket and an access key, and appends S3_* vars to .env
 # Later runs just start the server if it isn't already running (and are safe to repeat).
 #
+# Pass a different env file to set up another bucket + key on the same Garage node,
+# e.g. `./start-storage.sh .env.test` for the test bucket.
+#
 # Data lives in .garage/ (gitignored). Delete that folder to reset storage;
 # the access key in .env is re-imported on the next run.
 
 set -euo pipefail
 
 cd "$(dirname "$0")"
+
+ENV_FILE="${1:-.env}"
+if [ "$ENV_FILE" != ".env" ] && [ ! -f "$ENV_FILE" ]; then
+    echo "Env file '$ENV_FILE' not found."
+    exit 1
+fi
 
 GARAGE_DIR="$PWD/.garage"
 export GARAGE_CONFIG_FILE="$GARAGE_DIR/garage.toml"
@@ -84,9 +93,9 @@ if garage status 2>/dev/null | grep -q "NO ROLE ASSIGNED"; then
 fi
 
 # ---------- bucket + key ----------
-touch .env
+touch "$ENV_FILE"
 set -a
-source .env
+source "$ENV_FILE"
 set +a
 
 S3_BUCKET="${S3_BUCKET:-$DEFAULT_BUCKET}"
@@ -103,12 +112,12 @@ if [ -z "${S3_ACCESS_KEY_ID:-}" ] || [ -z "${S3_SECRET_ACCESS_KEY:-}" ]; then
         echo "S3_BUCKET=\"$S3_BUCKET\""
         echo "S3_ACCESS_KEY_ID=\"$S3_ACCESS_KEY_ID\""
         echo "S3_SECRET_ACCESS_KEY=\"$S3_SECRET_ACCESS_KEY\""
-    } >> .env
-    echo "Added S3_* variables to .env"
+    } >> "$ENV_FILE"
+    echo "Added S3_* variables to $ENV_FILE"
 fi
 
 if ! garage key info "$S3_ACCESS_KEY_ID" >/dev/null 2>&1; then
-    garage key import --yes -n app-dev "$S3_ACCESS_KEY_ID" "$S3_SECRET_ACCESS_KEY" >/dev/null
+    garage key import --yes -n "$S3_BUCKET-key" "$S3_ACCESS_KEY_ID" "$S3_SECRET_ACCESS_KEY" >/dev/null
     echo "Imported access key $S3_ACCESS_KEY_ID"
 fi
 

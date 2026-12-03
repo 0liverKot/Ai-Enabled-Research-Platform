@@ -1,8 +1,8 @@
 import type { IncomingHttpHeaders } from "node:http";
 import { applyWSSHandler } from "@trpc/server/adapters/ws";
 import { WebSocketServer } from "ws";
-import { appRouter } from "./api/root";
-import { createTRPCContext } from "./api/trpc";
+import { appRouter } from "../api/root";
+import { createTRPCContext } from "../api/trpc";
 
 // Node gives the upgrade request's headers as a plain object, but createTRPCContext and Better Auth's getSession expect a web Headers instance
 const toHeaders = (incoming: IncomingHttpHeaders): Headers => {
