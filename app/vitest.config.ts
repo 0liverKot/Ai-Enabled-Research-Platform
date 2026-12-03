@@ -34,7 +34,7 @@ export default defineConfig({
                     include: ["src/**/*.int.test.ts"],
                     environment: "node",
                     globalSetup: ["./src/test/global-setup.ts"],
-                    setupFiles: ["./src/test/setup-db.ts"],
+                    setupFiles: ["./src/test/setup-db.ts", "./src/test/setup-storage.ts"],
                     fileParallelism: false, // one shared database => one file at a time
                 },
             },

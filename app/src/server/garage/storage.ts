@@ -1,0 +1,72 @@
+import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, NotFound, PutObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+
+import { env } from "~/env";
+import { s3 } from "./garage";
+
+export const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MB
+export const URL_TTL_SECONDS = 5 * 60;
+
+
+export function safeFilename(name: string): string {
+    const base = name.split(/[\\/]/).pop() ?? ""; // drop any path ("../../etc/passwd" → "passwd")
+    const cleaned = base
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "") // "é" → "e"
+        .replace(/[^\w.-]+/g, "_") // only letters, digits, _ . -
+        .replace(/_+/g, "_")
+        .replace(/^[._]+/, "") // no hidden files, no leading "_"
+        .slice(-100); // keep the end, so the extension survives
+    return cleaned || "file";
+}
+
+// `groups/{groupId}/files/{fileId}/{name}` fileID ensures uniqueness
+export function buildFileKey(args: { groupId: string; fileId: string; filename: string }): string {
+    return `groups/${args.groupId}/files/${args.fileId}/${safeFilename(args.filename)}`;
+}
+
+export async function createUploadUrl(
+    args: { 
+        key: string; 
+        contentType: string;
+        size: number 
+    }): Promise<string> {
+        if (args.size <= 0 || args.size > MAX_UPLOAD_BYTES) {
+            throw new RangeError(`File size must be between 1 byte and ${MAX_UPLOAD_BYTES}`)
+        }
+
+        const command = new PutObjectCommand({
+            Bucket: env.S3_BUCKET,
+            Key: args.key,
+            ContentType: args.contentType,
+            ContentLength: args.size
+        })
+
+        // content-length signed by default, content-type is not unless
+        // you ask for it
+        return getSignedUrl(s3, command, { expiresIn: URL_TTL_SECONDS, signableHeaders: new Set(["content-type"])})
+    }
+
+export function createDownloadUrl(args: { key: string; filename: string }): Promise<string> {
+    const command = new GetObjectCommand({
+        Bucket: env.S3_BUCKET,
+        Key: args.key,
+        ResponseContentDisposition: `attachment; filename="${safeFilename(args.filename)}"`,
+    });
+    return getSignedUrl(s3, command, { expiresIn: URL_TTL_SECONDS });
+}
+
+// Size and type of a stored object, or null if nothing was uploaded under that key.
+export async function statObject(key: string): Promise<{ size: number; contentType: string | undefined } | null> {
+    try {
+        const head = await s3.send(new HeadObjectCommand({ Bucket: env.S3_BUCKET, Key: key }));
+        return { size: head.ContentLength ?? 0, contentType: head.ContentType };
+    } catch (err) {
+        if (err instanceof NotFound) return null;
+        throw err;
+    }
+}
+
+export async function deleteObject(key: string): Promise<void> {
+    await s3.send(new DeleteObjectCommand({ Bucket: env.S3_BUCKET, Key: key }));
+}
