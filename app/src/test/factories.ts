@@ -1,4 +1,5 @@
 import type { GroupRole, User } from "../../generated/prisma";
+import { ensureGroupMasterFolder, ensureUserMasterFolder } from "~/server/api/folderHelpers";
 import { db } from "~/server/db";
 
 let seq = 0;
@@ -27,3 +28,10 @@ export const createGroup = (args: { admin: User; name?: string; members?: { user
             },
         },
     });
+
+export const masterFolderId = async (user: User, groupId?: string) => {
+    const folder = groupId
+        ? await ensureGroupMasterFolder(db, await db.group.findUniqueOrThrow({ where: { id: groupId } }))
+        : await ensureUserMasterFolder(db, user.id);
+    return folder.id;
+};

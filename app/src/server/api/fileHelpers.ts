@@ -3,7 +3,7 @@ import type { PrismaClient } from "generated/prisma";
 import { deleteObjects } from "~/server/garage/storage";
 import { getMembership } from "./groupHelpers";
 
-// far longer than an upload link lasts, so an upload still in progress is never removed
+// well beyond URL_TTL_SECONDS, to avoid removing uploads in progress
 export const PENDING_UPLOAD_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 export const deleteAbandonedUploads = async (db: PrismaClient) => {
@@ -12,13 +12,13 @@ export const deleteAbandonedUploads = async (db: PrismaClient) => {
         select: { id: true, storageKey: true },
     });
 
-    // the bytes may have arrived without ever being confirmed
+    // unconfirmed uploads may still have a stored object
     await deleteObjects(abandoned.map((file) => file.storageKey));
     const { count } = await db.file.deleteMany({ where: { id: { in: abandoned.map((file) => file.id) } } });
     return count;
 };
 
-// NOT_FOUND rather than FORBIDDEN, so outsiders can't find out which file ids exist
+// NOT_FOUND rather than FORBIDDEN, to avoid revealing which file ids exist
 export const requireFileAccess = async (db: PrismaClient, fileId: string, userId: string) => {
     const file = await db.file.findUnique({ where: { id: fileId } });
     const notFound = new TRPCError({ code: "NOT_FOUND", message: "File not found" });
@@ -29,7 +29,7 @@ export const requireFileAccess = async (db: PrismaClient, fileId: string, userId
         return { file, canDelete: true };
     }
 
-    // still checked for the uploader, so someone who leaves the group loses access to its files too
+    // also applies to the uploader, since leaving the group revokes file access
     const membership = await getMembership(db, file.groupId, userId);
     if (!membership) throw notFound;
 

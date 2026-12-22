@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Prisma } from "generated/prisma";
 import { getMembership, getMembersIds, requireAdmin, requireMember } from "../groupHelpers";
 import { createChannel, createDM } from "../channelHelpers";
+import { ensureGroupMasterFolder } from "../folderHelpers";
 import { deleteObjects } from "~/server/garage/storage";
 
 export const groupRouter = createTRPCRouter({
@@ -19,6 +20,7 @@ export const groupRouter = createTRPCRouter({
                     }
                 })
                 await createChannel(tx, group.id, "general", true)
+                await ensureGroupMasterFolder(tx, group)
             }) 
         ),
     
@@ -42,7 +44,7 @@ export const groupRouter = createTRPCRouter({
         .mutation(async ({ ctx, input }) => {
             await requireAdmin(ctx.db, input.groupId, ctx.session.user.id)
 
-            // the cascade only removes file rows, and without them we'd lose track of the objects
+            // the cascade only removes file rows, so stored objects must be deleted first
             const files = await ctx.db.file.findMany({
                 where: { groupId: input.groupId },
                 select: { storageKey: true }

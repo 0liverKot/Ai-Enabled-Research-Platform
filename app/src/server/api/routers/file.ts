@@ -3,7 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { requireFileAccess } from "../fileHelpers";
-import { requireMember } from "../groupHelpers";
+import { requireFolderAccess } from "../folderHelpers";
 import {
     buildFileKey,
     createDownloadUrl,
@@ -19,6 +19,7 @@ const fileSelect = {
     mimeType: true,
     size: true,
     groupId: true,
+    folderId: true,
     createdAt: true,
     uploader: { select: { id: true, name: true, image: true } },
 } as const;
@@ -26,21 +27,17 @@ const fileSelect = {
 export const fileRouter = createTRPCRouter({
     requestUpload: protectedProcedure
         .input(z.object({
-            groupId: z.string().optional(),
+            folderId: z.string(),
             fileName: z.string().trim().min(1).max(255),
             contentType: z.string().min(1),
             size: z.number().int().positive().max(MAX_UPLOAD_BYTES),
         }))
         .mutation(async ({ ctx, input }) => {
             const userId = ctx.session.user.id
-
-            // only need to check membership if the file is being uploaded to a group's store
-            if (input.groupId !== undefined) {
-                await requireMember(ctx.db, input.groupId, userId)
-            }
+            const { folder } = await requireFolderAccess(ctx.db, input.folderId, userId)
 
             const fileId = randomUUID()
-            const owner = input.groupId !== undefined ? { groupId: input.groupId } : { userId }
+            const owner = folder.groupId !== null ? { groupId: folder.groupId } : { userId }
             const storageKey = buildFileKey({ ...owner, fileId, filename: input.fileName })
 
             await ctx.db.file.create({
@@ -48,7 +45,8 @@ export const fileRouter = createTRPCRouter({
                     id: fileId,
                     name: input.fileName,
                     mimeType: input.contentType,
-                    groupId: input.groupId,
+                    groupId: folder.groupId,
+                    folderId: folder.id,
                     size: input.size,
                     uploaderId: userId,
                     storageKey,
@@ -83,22 +81,15 @@ export const fileRouter = createTRPCRouter({
 
     list: protectedProcedure
         .input(z.object({
-            groupId: z.string().optional(),
+            folderId: z.string(),
             limit: z.number().int().min(1).max(100).default(50),
             cursor: z.string().nullish(),
         }))
         .query(async ({ ctx, input }) => {
-            const userId = ctx.session.user.id
-
-            if (input.groupId !== undefined) {
-                await requireMember(ctx.db, input.groupId, userId)
-            }
+            await requireFolderAccess(ctx.db, input.folderId, ctx.session.user.id)
 
             const items = await ctx.db.file.findMany({
-                where: {
-                    status: "READY",
-                    ...(input.groupId !== undefined ? { groupId: input.groupId } : { groupId: null, uploaderId: userId }),
-                },
+                where: { folderId: input.folderId, status: "READY" },
                 orderBy: [{ createdAt: "desc" }, { id: "desc" }],
                 take: input.limit + 1,
                 cursor: input.cursor ? { id: input.cursor } : undefined,
@@ -137,7 +128,7 @@ export const fileRouter = createTRPCRouter({
                 throw new TRPCError({ code: "FORBIDDEN", message: "Only the uploader or a group admin can delete this file" })
             }
 
-            // object first, so a storage failure leaves the row and the delete can be retried
+            // object deleted before the row so a storage failure can be retried
             await deleteObject(file.storageKey)
             await ctx.db.file.deleteMany({ where: { id: file.id } })
         }),

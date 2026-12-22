@@ -32,7 +32,7 @@ const handler = applyWSSHandler({
     keepAlive: { enabled: true, pingMs: 30_000, pongWaitMs: 5_000}
 })
 
-// lives here because this is the only long-running process we control
+// handled here since it is currently the only long-running process
 const cleanUpUploads = () => {
     deleteAbandonedUploads(db).catch((err) => console.error("Upload cleanup failed", err))
 }

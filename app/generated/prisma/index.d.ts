@@ -68,6 +68,11 @@ export type Message = $Result.DefaultSelection<Prisma.$MessagePayload>
  * 
  */
 export type File = $Result.DefaultSelection<Prisma.$FilePayload>
+/**
+ * Model Folder
+ * 
+ */
+export type Folder = $Result.DefaultSelection<Prisma.$FolderPayload>
 
 /**
  * Enums
@@ -325,6 +330,16 @@ export class PrismaClient<
     * ```
     */
   get file(): Prisma.FileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.folder`: Exposes CRUD operations for the **Folder** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Folders
+    * const folders = await prisma.folder.findMany()
+    * ```
+    */
+  get folder(): Prisma.FolderDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -776,7 +791,8 @@ export namespace Prisma {
     GroupInvitation: 'GroupInvitation',
     Channel: 'Channel',
     Message: 'Message',
-    File: 'File'
+    File: 'File',
+    Folder: 'Folder'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -795,7 +811,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "post" | "user" | "session" | "account" | "verification" | "group" | "groupMember" | "groupInvitation" | "channel" | "message" | "file"
+      modelProps: "post" | "user" | "session" | "account" | "verification" | "group" | "groupMember" | "groupInvitation" | "channel" | "message" | "file" | "folder"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1613,6 +1629,80 @@ export namespace Prisma {
           }
         }
       }
+      Folder: {
+        payload: Prisma.$FolderPayload<ExtArgs>
+        fields: Prisma.FolderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FolderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FolderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload>
+          }
+          findFirst: {
+            args: Prisma.FolderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FolderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload>
+          }
+          findMany: {
+            args: Prisma.FolderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload>[]
+          }
+          create: {
+            args: Prisma.FolderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload>
+          }
+          createMany: {
+            args: Prisma.FolderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FolderCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload>[]
+          }
+          delete: {
+            args: Prisma.FolderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload>
+          }
+          update: {
+            args: Prisma.FolderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload>
+          }
+          deleteMany: {
+            args: Prisma.FolderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FolderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FolderUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload>[]
+          }
+          upsert: {
+            args: Prisma.FolderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FolderPayload>
+          }
+          aggregate: {
+            args: Prisma.FolderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFolder>
+          }
+          groupBy: {
+            args: Prisma.FolderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FolderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FolderCountArgs<ExtArgs>
+            result: $Utils.Optional<FolderCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1720,6 +1810,7 @@ export namespace Prisma {
     channel?: ChannelOmit
     message?: MessageOmit
     file?: FileOmit
+    folder?: FolderOmit
   }
 
   /* Types for Logging */
@@ -1805,6 +1896,8 @@ export namespace Prisma {
     posts: number
     memberships: number
     files: number
+    ownedFolders: number
+    createdFolders: number
     invitationsReceived: number
     invitationsSent: number
     messages: number
@@ -1818,6 +1911,8 @@ export namespace Prisma {
     posts?: boolean | UserCountOutputTypeCountPostsArgs
     memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
     files?: boolean | UserCountOutputTypeCountFilesArgs
+    ownedFolders?: boolean | UserCountOutputTypeCountOwnedFoldersArgs
+    createdFolders?: boolean | UserCountOutputTypeCountCreatedFoldersArgs
     invitationsReceived?: boolean | UserCountOutputTypeCountInvitationsReceivedArgs
     invitationsSent?: boolean | UserCountOutputTypeCountInvitationsSentArgs
     messages?: boolean | UserCountOutputTypeCountMessagesArgs
@@ -1874,6 +1969,20 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountOwnedFoldersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FolderWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCreatedFoldersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FolderWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountInvitationsReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: GroupInvitationWhereInput
   }
@@ -1916,6 +2025,7 @@ export namespace Prisma {
     invitations: number
     channels: number
     files: number
+    folders: number
   }
 
   export type GroupCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1923,6 +2033,7 @@ export namespace Prisma {
     invitations?: boolean | GroupCountOutputTypeCountInvitationsArgs
     channels?: boolean | GroupCountOutputTypeCountChannelsArgs
     files?: boolean | GroupCountOutputTypeCountFilesArgs
+    folders?: boolean | GroupCountOutputTypeCountFoldersArgs
   }
 
   // Custom InputTypes
@@ -1964,6 +2075,13 @@ export namespace Prisma {
     where?: FileWhereInput
   }
 
+  /**
+   * GroupCountOutputType without action
+   */
+  export type GroupCountOutputTypeCountFoldersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FolderWhereInput
+  }
+
 
   /**
    * Count Type ChannelCountOutputType
@@ -1993,6 +2111,46 @@ export namespace Prisma {
    */
   export type ChannelCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MessageWhereInput
+  }
+
+
+  /**
+   * Count Type FolderCountOutputType
+   */
+
+  export type FolderCountOutputType = {
+    children: number
+    files: number
+  }
+
+  export type FolderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    children?: boolean | FolderCountOutputTypeCountChildrenArgs
+    files?: boolean | FolderCountOutputTypeCountFilesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * FolderCountOutputType without action
+   */
+  export type FolderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FolderCountOutputType
+     */
+    select?: FolderCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * FolderCountOutputType without action
+   */
+  export type FolderCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FolderWhereInput
+  }
+
+  /**
+   * FolderCountOutputType without action
+   */
+  export type FolderCountOutputTypeCountFilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FileWhereInput
   }
 
 
@@ -3243,6 +3401,8 @@ export namespace Prisma {
     posts?: boolean | User$postsArgs<ExtArgs>
     memberships?: boolean | User$membershipsArgs<ExtArgs>
     files?: boolean | User$filesArgs<ExtArgs>
+    ownedFolders?: boolean | User$ownedFoldersArgs<ExtArgs>
+    createdFolders?: boolean | User$createdFoldersArgs<ExtArgs>
     invitationsReceived?: boolean | User$invitationsReceivedArgs<ExtArgs>
     invitationsSent?: boolean | User$invitationsSentArgs<ExtArgs>
     messages?: boolean | User$messagesArgs<ExtArgs>
@@ -3288,6 +3448,8 @@ export namespace Prisma {
     posts?: boolean | User$postsArgs<ExtArgs>
     memberships?: boolean | User$membershipsArgs<ExtArgs>
     files?: boolean | User$filesArgs<ExtArgs>
+    ownedFolders?: boolean | User$ownedFoldersArgs<ExtArgs>
+    createdFolders?: boolean | User$createdFoldersArgs<ExtArgs>
     invitationsReceived?: boolean | User$invitationsReceivedArgs<ExtArgs>
     invitationsSent?: boolean | User$invitationsSentArgs<ExtArgs>
     messages?: boolean | User$messagesArgs<ExtArgs>
@@ -3306,6 +3468,8 @@ export namespace Prisma {
       posts: Prisma.$PostPayload<ExtArgs>[]
       memberships: Prisma.$GroupMemberPayload<ExtArgs>[]
       files: Prisma.$FilePayload<ExtArgs>[]
+      ownedFolders: Prisma.$FolderPayload<ExtArgs>[]
+      createdFolders: Prisma.$FolderPayload<ExtArgs>[]
       invitationsReceived: Prisma.$GroupInvitationPayload<ExtArgs>[]
       invitationsSent: Prisma.$GroupInvitationPayload<ExtArgs>[]
       messages: Prisma.$MessagePayload<ExtArgs>[]
@@ -3719,6 +3883,8 @@ export namespace Prisma {
     posts<T extends User$postsArgs<ExtArgs> = {}>(args?: Subset<T, User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     memberships<T extends User$membershipsArgs<ExtArgs> = {}>(args?: Subset<T, User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     files<T extends User$filesArgs<ExtArgs> = {}>(args?: Subset<T, User$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ownedFolders<T extends User$ownedFoldersArgs<ExtArgs> = {}>(args?: Subset<T, User$ownedFoldersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    createdFolders<T extends User$createdFoldersArgs<ExtArgs> = {}>(args?: Subset<T, User$createdFoldersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invitationsReceived<T extends User$invitationsReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$invitationsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invitationsSent<T extends User$invitationsSentArgs<ExtArgs> = {}>(args?: Subset<T, User$invitationsSentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     messages<T extends User$messagesArgs<ExtArgs> = {}>(args?: Subset<T, User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4265,6 +4431,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
+  }
+
+  /**
+   * User.ownedFolders
+   */
+  export type User$ownedFoldersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    where?: FolderWhereInput
+    orderBy?: FolderOrderByWithRelationInput | FolderOrderByWithRelationInput[]
+    cursor?: FolderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FolderScalarFieldEnum | FolderScalarFieldEnum[]
+  }
+
+  /**
+   * User.createdFolders
+   */
+  export type User$createdFoldersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    where?: FolderWhereInput
+    orderBy?: FolderOrderByWithRelationInput | FolderOrderByWithRelationInput[]
+    cursor?: FolderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FolderScalarFieldEnum | FolderScalarFieldEnum[]
   }
 
   /**
@@ -7825,6 +8039,7 @@ export namespace Prisma {
     invitations?: boolean | Group$invitationsArgs<ExtArgs>
     channels?: boolean | Group$channelsArgs<ExtArgs>
     files?: boolean | Group$filesArgs<ExtArgs>
+    folders?: boolean | Group$foldersArgs<ExtArgs>
     _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["group"]>
 
@@ -7852,6 +8067,7 @@ export namespace Prisma {
     invitations?: boolean | Group$invitationsArgs<ExtArgs>
     channels?: boolean | Group$channelsArgs<ExtArgs>
     files?: boolean | Group$filesArgs<ExtArgs>
+    folders?: boolean | Group$foldersArgs<ExtArgs>
     _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type GroupIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -7864,6 +8080,7 @@ export namespace Prisma {
       invitations: Prisma.$GroupInvitationPayload<ExtArgs>[]
       channels: Prisma.$ChannelPayload<ExtArgs>[]
       files: Prisma.$FilePayload<ExtArgs>[]
+      folders: Prisma.$FolderPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8267,6 +8484,7 @@ export namespace Prisma {
     invitations<T extends Group$invitationsArgs<ExtArgs> = {}>(args?: Subset<T, Group$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     channels<T extends Group$channelsArgs<ExtArgs> = {}>(args?: Subset<T, Group$channelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     files<T extends Group$filesArgs<ExtArgs> = {}>(args?: Subset<T, Group$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    folders<T extends Group$foldersArgs<ExtArgs> = {}>(args?: Subset<T, Group$foldersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8780,6 +8998,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
+  }
+
+  /**
+   * Group.folders
+   */
+  export type Group$foldersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    where?: FolderWhereInput
+    orderBy?: FolderOrderByWithRelationInput | FolderOrderByWithRelationInput[]
+    cursor?: FolderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FolderScalarFieldEnum | FolderScalarFieldEnum[]
   }
 
   /**
@@ -13191,6 +13433,7 @@ export namespace Prisma {
     status: $Enums.FileStatus | null
     uploaderId: string | null
     groupId: string | null
+    folderId: string | null
     createdAt: Date | null
   }
 
@@ -13203,6 +13446,7 @@ export namespace Prisma {
     status: $Enums.FileStatus | null
     uploaderId: string | null
     groupId: string | null
+    folderId: string | null
     createdAt: Date | null
   }
 
@@ -13215,6 +13459,7 @@ export namespace Prisma {
     status: number
     uploaderId: number
     groupId: number
+    folderId: number
     createdAt: number
     _all: number
   }
@@ -13237,6 +13482,7 @@ export namespace Prisma {
     status?: true
     uploaderId?: true
     groupId?: true
+    folderId?: true
     createdAt?: true
   }
 
@@ -13249,6 +13495,7 @@ export namespace Prisma {
     status?: true
     uploaderId?: true
     groupId?: true
+    folderId?: true
     createdAt?: true
   }
 
@@ -13261,6 +13508,7 @@ export namespace Prisma {
     status?: true
     uploaderId?: true
     groupId?: true
+    folderId?: true
     createdAt?: true
     _all?: true
   }
@@ -13360,6 +13608,7 @@ export namespace Prisma {
     status: $Enums.FileStatus
     uploaderId: string
     groupId: string | null
+    folderId: string
     createdAt: Date
     _count: FileCountAggregateOutputType | null
     _avg: FileAvgAggregateOutputType | null
@@ -13391,9 +13640,11 @@ export namespace Prisma {
     status?: boolean
     uploaderId?: boolean
     groupId?: boolean
+    folderId?: boolean
     createdAt?: boolean
     uploader?: boolean | UserDefaultArgs<ExtArgs>
     group?: boolean | File$groupArgs<ExtArgs>
+    folder?: boolean | FolderDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["file"]>
 
   export type FileSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -13405,9 +13656,11 @@ export namespace Prisma {
     status?: boolean
     uploaderId?: boolean
     groupId?: boolean
+    folderId?: boolean
     createdAt?: boolean
     uploader?: boolean | UserDefaultArgs<ExtArgs>
     group?: boolean | File$groupArgs<ExtArgs>
+    folder?: boolean | FolderDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["file"]>
 
   export type FileSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -13419,9 +13672,11 @@ export namespace Prisma {
     status?: boolean
     uploaderId?: boolean
     groupId?: boolean
+    folderId?: boolean
     createdAt?: boolean
     uploader?: boolean | UserDefaultArgs<ExtArgs>
     group?: boolean | File$groupArgs<ExtArgs>
+    folder?: boolean | FolderDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["file"]>
 
   export type FileSelectScalar = {
@@ -13433,21 +13688,25 @@ export namespace Prisma {
     status?: boolean
     uploaderId?: boolean
     groupId?: boolean
+    folderId?: boolean
     createdAt?: boolean
   }
 
-  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storageKey" | "name" | "mimeType" | "size" | "status" | "uploaderId" | "groupId" | "createdAt", ExtArgs["result"]["file"]>
+  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storageKey" | "name" | "mimeType" | "size" | "status" | "uploaderId" | "groupId" | "folderId" | "createdAt", ExtArgs["result"]["file"]>
   export type FileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     uploader?: boolean | UserDefaultArgs<ExtArgs>
     group?: boolean | File$groupArgs<ExtArgs>
+    folder?: boolean | FolderDefaultArgs<ExtArgs>
   }
   export type FileIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     uploader?: boolean | UserDefaultArgs<ExtArgs>
     group?: boolean | File$groupArgs<ExtArgs>
+    folder?: boolean | FolderDefaultArgs<ExtArgs>
   }
   export type FileIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     uploader?: boolean | UserDefaultArgs<ExtArgs>
     group?: boolean | File$groupArgs<ExtArgs>
+    folder?: boolean | FolderDefaultArgs<ExtArgs>
   }
 
   export type $FilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13455,6 +13714,7 @@ export namespace Prisma {
     objects: {
       uploader: Prisma.$UserPayload<ExtArgs>
       group: Prisma.$GroupPayload<ExtArgs> | null
+      folder: Prisma.$FolderPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13465,6 +13725,7 @@ export namespace Prisma {
       status: $Enums.FileStatus
       uploaderId: string
       groupId: string | null
+      folderId: string
       createdAt: Date
     }, ExtArgs["result"]["file"]>
     composites: {}
@@ -13862,6 +14123,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     uploader<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     group<T extends File$groupArgs<ExtArgs> = {}>(args?: Subset<T, File$groupArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    folder<T extends FolderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FolderDefaultArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13899,6 +14161,7 @@ export namespace Prisma {
     readonly status: FieldRef<"File", 'FileStatus'>
     readonly uploaderId: FieldRef<"File", 'String'>
     readonly groupId: FieldRef<"File", 'String'>
+    readonly folderId: FieldRef<"File", 'String'>
     readonly createdAt: FieldRef<"File", 'DateTime'>
   }
     
@@ -14334,6 +14597,1261 @@ export namespace Prisma {
 
 
   /**
+   * Model Folder
+   */
+
+  export type AggregateFolder = {
+    _count: FolderCountAggregateOutputType | null
+    _min: FolderMinAggregateOutputType | null
+    _max: FolderMaxAggregateOutputType | null
+  }
+
+  export type FolderMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    masterKey: string | null
+    parentId: string | null
+    groupId: string | null
+    ownerId: string | null
+    createdById: string | null
+    createdAt: Date | null
+  }
+
+  export type FolderMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    masterKey: string | null
+    parentId: string | null
+    groupId: string | null
+    ownerId: string | null
+    createdById: string | null
+    createdAt: Date | null
+  }
+
+  export type FolderCountAggregateOutputType = {
+    id: number
+    name: number
+    masterKey: number
+    parentId: number
+    groupId: number
+    ownerId: number
+    createdById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type FolderMinAggregateInputType = {
+    id?: true
+    name?: true
+    masterKey?: true
+    parentId?: true
+    groupId?: true
+    ownerId?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type FolderMaxAggregateInputType = {
+    id?: true
+    name?: true
+    masterKey?: true
+    parentId?: true
+    groupId?: true
+    ownerId?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type FolderCountAggregateInputType = {
+    id?: true
+    name?: true
+    masterKey?: true
+    parentId?: true
+    groupId?: true
+    ownerId?: true
+    createdById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type FolderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Folder to aggregate.
+     */
+    where?: FolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Folders to fetch.
+     */
+    orderBy?: FolderOrderByWithRelationInput | FolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Folders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Folders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Folders
+    **/
+    _count?: true | FolderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FolderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FolderMaxAggregateInputType
+  }
+
+  export type GetFolderAggregateType<T extends FolderAggregateArgs> = {
+        [P in keyof T & keyof AggregateFolder]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFolder[P]>
+      : GetScalarType<T[P], AggregateFolder[P]>
+  }
+
+
+
+
+  export type FolderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FolderWhereInput
+    orderBy?: FolderOrderByWithAggregationInput | FolderOrderByWithAggregationInput[]
+    by: FolderScalarFieldEnum[] | FolderScalarFieldEnum
+    having?: FolderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FolderCountAggregateInputType | true
+    _min?: FolderMinAggregateInputType
+    _max?: FolderMaxAggregateInputType
+  }
+
+  export type FolderGroupByOutputType = {
+    id: string
+    name: string
+    masterKey: string | null
+    parentId: string | null
+    groupId: string | null
+    ownerId: string | null
+    createdById: string | null
+    createdAt: Date
+    _count: FolderCountAggregateOutputType | null
+    _min: FolderMinAggregateOutputType | null
+    _max: FolderMaxAggregateOutputType | null
+  }
+
+  type GetFolderGroupByPayload<T extends FolderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FolderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FolderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FolderGroupByOutputType[P]>
+            : GetScalarType<T[P], FolderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FolderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    masterKey?: boolean
+    parentId?: boolean
+    groupId?: boolean
+    ownerId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    parent?: boolean | Folder$parentArgs<ExtArgs>
+    children?: boolean | Folder$childrenArgs<ExtArgs>
+    files?: boolean | Folder$filesArgs<ExtArgs>
+    group?: boolean | Folder$groupArgs<ExtArgs>
+    owner?: boolean | Folder$ownerArgs<ExtArgs>
+    createdBy?: boolean | Folder$createdByArgs<ExtArgs>
+    _count?: boolean | FolderCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["folder"]>
+
+  export type FolderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    masterKey?: boolean
+    parentId?: boolean
+    groupId?: boolean
+    ownerId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    parent?: boolean | Folder$parentArgs<ExtArgs>
+    group?: boolean | Folder$groupArgs<ExtArgs>
+    owner?: boolean | Folder$ownerArgs<ExtArgs>
+    createdBy?: boolean | Folder$createdByArgs<ExtArgs>
+  }, ExtArgs["result"]["folder"]>
+
+  export type FolderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    masterKey?: boolean
+    parentId?: boolean
+    groupId?: boolean
+    ownerId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    parent?: boolean | Folder$parentArgs<ExtArgs>
+    group?: boolean | Folder$groupArgs<ExtArgs>
+    owner?: boolean | Folder$ownerArgs<ExtArgs>
+    createdBy?: boolean | Folder$createdByArgs<ExtArgs>
+  }, ExtArgs["result"]["folder"]>
+
+  export type FolderSelectScalar = {
+    id?: boolean
+    name?: boolean
+    masterKey?: boolean
+    parentId?: boolean
+    groupId?: boolean
+    ownerId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+  }
+
+  export type FolderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "masterKey" | "parentId" | "groupId" | "ownerId" | "createdById" | "createdAt", ExtArgs["result"]["folder"]>
+  export type FolderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | Folder$parentArgs<ExtArgs>
+    children?: boolean | Folder$childrenArgs<ExtArgs>
+    files?: boolean | Folder$filesArgs<ExtArgs>
+    group?: boolean | Folder$groupArgs<ExtArgs>
+    owner?: boolean | Folder$ownerArgs<ExtArgs>
+    createdBy?: boolean | Folder$createdByArgs<ExtArgs>
+    _count?: boolean | FolderCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type FolderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | Folder$parentArgs<ExtArgs>
+    group?: boolean | Folder$groupArgs<ExtArgs>
+    owner?: boolean | Folder$ownerArgs<ExtArgs>
+    createdBy?: boolean | Folder$createdByArgs<ExtArgs>
+  }
+  export type FolderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    parent?: boolean | Folder$parentArgs<ExtArgs>
+    group?: boolean | Folder$groupArgs<ExtArgs>
+    owner?: boolean | Folder$ownerArgs<ExtArgs>
+    createdBy?: boolean | Folder$createdByArgs<ExtArgs>
+  }
+
+  export type $FolderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Folder"
+    objects: {
+      parent: Prisma.$FolderPayload<ExtArgs> | null
+      children: Prisma.$FolderPayload<ExtArgs>[]
+      files: Prisma.$FilePayload<ExtArgs>[]
+      group: Prisma.$GroupPayload<ExtArgs> | null
+      owner: Prisma.$UserPayload<ExtArgs> | null
+      createdBy: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      masterKey: string | null
+      parentId: string | null
+      groupId: string | null
+      ownerId: string | null
+      createdById: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["folder"]>
+    composites: {}
+  }
+
+  type FolderGetPayload<S extends boolean | null | undefined | FolderDefaultArgs> = $Result.GetResult<Prisma.$FolderPayload, S>
+
+  type FolderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FolderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FolderCountAggregateInputType | true
+    }
+
+  export interface FolderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Folder'], meta: { name: 'Folder' } }
+    /**
+     * Find zero or one Folder that matches the filter.
+     * @param {FolderFindUniqueArgs} args - Arguments to find a Folder
+     * @example
+     * // Get one Folder
+     * const folder = await prisma.folder.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FolderFindUniqueArgs>(args: SelectSubset<T, FolderFindUniqueArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Folder that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FolderFindUniqueOrThrowArgs} args - Arguments to find a Folder
+     * @example
+     * // Get one Folder
+     * const folder = await prisma.folder.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FolderFindUniqueOrThrowArgs>(args: SelectSubset<T, FolderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Folder that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FolderFindFirstArgs} args - Arguments to find a Folder
+     * @example
+     * // Get one Folder
+     * const folder = await prisma.folder.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FolderFindFirstArgs>(args?: SelectSubset<T, FolderFindFirstArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Folder that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FolderFindFirstOrThrowArgs} args - Arguments to find a Folder
+     * @example
+     * // Get one Folder
+     * const folder = await prisma.folder.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FolderFindFirstOrThrowArgs>(args?: SelectSubset<T, FolderFindFirstOrThrowArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Folders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FolderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Folders
+     * const folders = await prisma.folder.findMany()
+     * 
+     * // Get first 10 Folders
+     * const folders = await prisma.folder.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const folderWithIdOnly = await prisma.folder.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FolderFindManyArgs>(args?: SelectSubset<T, FolderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Folder.
+     * @param {FolderCreateArgs} args - Arguments to create a Folder.
+     * @example
+     * // Create one Folder
+     * const Folder = await prisma.folder.create({
+     *   data: {
+     *     // ... data to create a Folder
+     *   }
+     * })
+     * 
+     */
+    create<T extends FolderCreateArgs>(args: SelectSubset<T, FolderCreateArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Folders.
+     * @param {FolderCreateManyArgs} args - Arguments to create many Folders.
+     * @example
+     * // Create many Folders
+     * const folder = await prisma.folder.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FolderCreateManyArgs>(args?: SelectSubset<T, FolderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Folders and returns the data saved in the database.
+     * @param {FolderCreateManyAndReturnArgs} args - Arguments to create many Folders.
+     * @example
+     * // Create many Folders
+     * const folder = await prisma.folder.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Folders and only return the `id`
+     * const folderWithIdOnly = await prisma.folder.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FolderCreateManyAndReturnArgs>(args?: SelectSubset<T, FolderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Folder.
+     * @param {FolderDeleteArgs} args - Arguments to delete one Folder.
+     * @example
+     * // Delete one Folder
+     * const Folder = await prisma.folder.delete({
+     *   where: {
+     *     // ... filter to delete one Folder
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FolderDeleteArgs>(args: SelectSubset<T, FolderDeleteArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Folder.
+     * @param {FolderUpdateArgs} args - Arguments to update one Folder.
+     * @example
+     * // Update one Folder
+     * const folder = await prisma.folder.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FolderUpdateArgs>(args: SelectSubset<T, FolderUpdateArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Folders.
+     * @param {FolderDeleteManyArgs} args - Arguments to filter Folders to delete.
+     * @example
+     * // Delete a few Folders
+     * const { count } = await prisma.folder.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FolderDeleteManyArgs>(args?: SelectSubset<T, FolderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Folders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FolderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Folders
+     * const folder = await prisma.folder.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FolderUpdateManyArgs>(args: SelectSubset<T, FolderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Folders and returns the data updated in the database.
+     * @param {FolderUpdateManyAndReturnArgs} args - Arguments to update many Folders.
+     * @example
+     * // Update many Folders
+     * const folder = await prisma.folder.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Folders and only return the `id`
+     * const folderWithIdOnly = await prisma.folder.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FolderUpdateManyAndReturnArgs>(args: SelectSubset<T, FolderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Folder.
+     * @param {FolderUpsertArgs} args - Arguments to update or create a Folder.
+     * @example
+     * // Update or create a Folder
+     * const folder = await prisma.folder.upsert({
+     *   create: {
+     *     // ... data to create a Folder
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Folder we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FolderUpsertArgs>(args: SelectSubset<T, FolderUpsertArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Folders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FolderCountArgs} args - Arguments to filter Folders to count.
+     * @example
+     * // Count the number of Folders
+     * const count = await prisma.folder.count({
+     *   where: {
+     *     // ... the filter for the Folders we want to count
+     *   }
+     * })
+    **/
+    count<T extends FolderCountArgs>(
+      args?: Subset<T, FolderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FolderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Folder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FolderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FolderAggregateArgs>(args: Subset<T, FolderAggregateArgs>): Prisma.PrismaPromise<GetFolderAggregateType<T>>
+
+    /**
+     * Group by Folder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FolderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FolderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FolderGroupByArgs['orderBy'] }
+        : { orderBy?: FolderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FolderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFolderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Folder model
+   */
+  readonly fields: FolderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Folder.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FolderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    parent<T extends Folder$parentArgs<ExtArgs> = {}>(args?: Subset<T, Folder$parentArgs<ExtArgs>>): Prisma__FolderClient<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    children<T extends Folder$childrenArgs<ExtArgs> = {}>(args?: Subset<T, Folder$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    files<T extends Folder$filesArgs<ExtArgs> = {}>(args?: Subset<T, Folder$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    group<T extends Folder$groupArgs<ExtArgs> = {}>(args?: Subset<T, Folder$groupArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    owner<T extends Folder$ownerArgs<ExtArgs> = {}>(args?: Subset<T, Folder$ownerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    createdBy<T extends Folder$createdByArgs<ExtArgs> = {}>(args?: Subset<T, Folder$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Folder model
+   */
+  interface FolderFieldRefs {
+    readonly id: FieldRef<"Folder", 'String'>
+    readonly name: FieldRef<"Folder", 'String'>
+    readonly masterKey: FieldRef<"Folder", 'String'>
+    readonly parentId: FieldRef<"Folder", 'String'>
+    readonly groupId: FieldRef<"Folder", 'String'>
+    readonly ownerId: FieldRef<"Folder", 'String'>
+    readonly createdById: FieldRef<"Folder", 'String'>
+    readonly createdAt: FieldRef<"Folder", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Folder findUnique
+   */
+  export type FolderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    /**
+     * Filter, which Folder to fetch.
+     */
+    where: FolderWhereUniqueInput
+  }
+
+  /**
+   * Folder findUniqueOrThrow
+   */
+  export type FolderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    /**
+     * Filter, which Folder to fetch.
+     */
+    where: FolderWhereUniqueInput
+  }
+
+  /**
+   * Folder findFirst
+   */
+  export type FolderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    /**
+     * Filter, which Folder to fetch.
+     */
+    where?: FolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Folders to fetch.
+     */
+    orderBy?: FolderOrderByWithRelationInput | FolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Folders.
+     */
+    cursor?: FolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Folders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Folders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Folders.
+     */
+    distinct?: FolderScalarFieldEnum | FolderScalarFieldEnum[]
+  }
+
+  /**
+   * Folder findFirstOrThrow
+   */
+  export type FolderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    /**
+     * Filter, which Folder to fetch.
+     */
+    where?: FolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Folders to fetch.
+     */
+    orderBy?: FolderOrderByWithRelationInput | FolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Folders.
+     */
+    cursor?: FolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Folders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Folders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Folders.
+     */
+    distinct?: FolderScalarFieldEnum | FolderScalarFieldEnum[]
+  }
+
+  /**
+   * Folder findMany
+   */
+  export type FolderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    /**
+     * Filter, which Folders to fetch.
+     */
+    where?: FolderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Folders to fetch.
+     */
+    orderBy?: FolderOrderByWithRelationInput | FolderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Folders.
+     */
+    cursor?: FolderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Folders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Folders.
+     */
+    skip?: number
+    distinct?: FolderScalarFieldEnum | FolderScalarFieldEnum[]
+  }
+
+  /**
+   * Folder create
+   */
+  export type FolderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Folder.
+     */
+    data: XOR<FolderCreateInput, FolderUncheckedCreateInput>
+  }
+
+  /**
+   * Folder createMany
+   */
+  export type FolderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Folders.
+     */
+    data: FolderCreateManyInput | FolderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Folder createManyAndReturn
+   */
+  export type FolderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * The data used to create many Folders.
+     */
+    data: FolderCreateManyInput | FolderCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Folder update
+   */
+  export type FolderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Folder.
+     */
+    data: XOR<FolderUpdateInput, FolderUncheckedUpdateInput>
+    /**
+     * Choose, which Folder to update.
+     */
+    where: FolderWhereUniqueInput
+  }
+
+  /**
+   * Folder updateMany
+   */
+  export type FolderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Folders.
+     */
+    data: XOR<FolderUpdateManyMutationInput, FolderUncheckedUpdateManyInput>
+    /**
+     * Filter which Folders to update
+     */
+    where?: FolderWhereInput
+    /**
+     * Limit how many Folders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Folder updateManyAndReturn
+   */
+  export type FolderUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * The data used to update Folders.
+     */
+    data: XOR<FolderUpdateManyMutationInput, FolderUncheckedUpdateManyInput>
+    /**
+     * Filter which Folders to update
+     */
+    where?: FolderWhereInput
+    /**
+     * Limit how many Folders to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Folder upsert
+   */
+  export type FolderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Folder to update in case it exists.
+     */
+    where: FolderWhereUniqueInput
+    /**
+     * In case the Folder found by the `where` argument doesn't exist, create a new Folder with this data.
+     */
+    create: XOR<FolderCreateInput, FolderUncheckedCreateInput>
+    /**
+     * In case the Folder was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FolderUpdateInput, FolderUncheckedUpdateInput>
+  }
+
+  /**
+   * Folder delete
+   */
+  export type FolderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    /**
+     * Filter which Folder to delete.
+     */
+    where: FolderWhereUniqueInput
+  }
+
+  /**
+   * Folder deleteMany
+   */
+  export type FolderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Folders to delete
+     */
+    where?: FolderWhereInput
+    /**
+     * Limit how many Folders to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Folder.parent
+   */
+  export type Folder$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    where?: FolderWhereInput
+  }
+
+  /**
+   * Folder.children
+   */
+  export type Folder$childrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+    where?: FolderWhereInput
+    orderBy?: FolderOrderByWithRelationInput | FolderOrderByWithRelationInput[]
+    cursor?: FolderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FolderScalarFieldEnum | FolderScalarFieldEnum[]
+  }
+
+  /**
+   * Folder.files
+   */
+  export type Folder$filesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    where?: FileWhereInput
+    orderBy?: FileOrderByWithRelationInput | FileOrderByWithRelationInput[]
+    cursor?: FileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
+  }
+
+  /**
+   * Folder.group
+   */
+  export type Folder$groupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Group
+     */
+    select?: GroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Group
+     */
+    omit?: GroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupInclude<ExtArgs> | null
+    where?: GroupWhereInput
+  }
+
+  /**
+   * Folder.owner
+   */
+  export type Folder$ownerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Folder.createdBy
+   */
+  export type Folder$createdByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Folder without action
+   */
+  export type FolderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Folder
+     */
+    select?: FolderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Folder
+     */
+    omit?: FolderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FolderInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -14479,10 +15997,25 @@ export namespace Prisma {
     status: 'status',
     uploaderId: 'uploaderId',
     groupId: 'groupId',
+    folderId: 'folderId',
     createdAt: 'createdAt'
   };
 
   export type FileScalarFieldEnum = (typeof FileScalarFieldEnum)[keyof typeof FileScalarFieldEnum]
+
+
+  export const FolderScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    masterKey: 'masterKey',
+    parentId: 'parentId',
+    groupId: 'groupId',
+    ownerId: 'ownerId',
+    createdById: 'createdById',
+    createdAt: 'createdAt'
+  };
+
+  export type FolderScalarFieldEnum = (typeof FolderScalarFieldEnum)[keyof typeof FolderScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -14679,6 +16212,8 @@ export namespace Prisma {
     posts?: PostListRelationFilter
     memberships?: GroupMemberListRelationFilter
     files?: FileListRelationFilter
+    ownedFolders?: FolderListRelationFilter
+    createdFolders?: FolderListRelationFilter
     invitationsReceived?: GroupInvitationListRelationFilter
     invitationsSent?: GroupInvitationListRelationFilter
     messages?: MessageListRelationFilter
@@ -14699,6 +16234,8 @@ export namespace Prisma {
     posts?: PostOrderByRelationAggregateInput
     memberships?: GroupMemberOrderByRelationAggregateInput
     files?: FileOrderByRelationAggregateInput
+    ownedFolders?: FolderOrderByRelationAggregateInput
+    createdFolders?: FolderOrderByRelationAggregateInput
     invitationsReceived?: GroupInvitationOrderByRelationAggregateInput
     invitationsSent?: GroupInvitationOrderByRelationAggregateInput
     messages?: MessageOrderByRelationAggregateInput
@@ -14722,6 +16259,8 @@ export namespace Prisma {
     posts?: PostListRelationFilter
     memberships?: GroupMemberListRelationFilter
     files?: FileListRelationFilter
+    ownedFolders?: FolderListRelationFilter
+    createdFolders?: FolderListRelationFilter
     invitationsReceived?: GroupInvitationListRelationFilter
     invitationsSent?: GroupInvitationListRelationFilter
     messages?: MessageListRelationFilter
@@ -14988,6 +16527,7 @@ export namespace Prisma {
     invitations?: GroupInvitationListRelationFilter
     channels?: ChannelListRelationFilter
     files?: FileListRelationFilter
+    folders?: FolderListRelationFilter
   }
 
   export type GroupOrderByWithRelationInput = {
@@ -14998,6 +16538,7 @@ export namespace Prisma {
     invitations?: GroupInvitationOrderByRelationAggregateInput
     channels?: ChannelOrderByRelationAggregateInput
     files?: FileOrderByRelationAggregateInput
+    folders?: FolderOrderByRelationAggregateInput
   }
 
   export type GroupWhereUniqueInput = Prisma.AtLeast<{
@@ -15011,6 +16552,7 @@ export namespace Prisma {
     invitations?: GroupInvitationListRelationFilter
     channels?: ChannelListRelationFilter
     files?: FileListRelationFilter
+    folders?: FolderListRelationFilter
   }, "id">
 
   export type GroupOrderByWithAggregationInput = {
@@ -15292,9 +16834,11 @@ export namespace Prisma {
     status?: EnumFileStatusFilter<"File"> | $Enums.FileStatus
     uploaderId?: StringFilter<"File"> | string
     groupId?: StringNullableFilter<"File"> | string | null
+    folderId?: StringFilter<"File"> | string
     createdAt?: DateTimeFilter<"File"> | Date | string
     uploader?: XOR<UserScalarRelationFilter, UserWhereInput>
     group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
+    folder?: XOR<FolderScalarRelationFilter, FolderWhereInput>
   }
 
   export type FileOrderByWithRelationInput = {
@@ -15306,9 +16850,11 @@ export namespace Prisma {
     status?: SortOrder
     uploaderId?: SortOrder
     groupId?: SortOrderInput | SortOrder
+    folderId?: SortOrder
     createdAt?: SortOrder
     uploader?: UserOrderByWithRelationInput
     group?: GroupOrderByWithRelationInput
+    folder?: FolderOrderByWithRelationInput
   }
 
   export type FileWhereUniqueInput = Prisma.AtLeast<{
@@ -15323,9 +16869,11 @@ export namespace Prisma {
     status?: EnumFileStatusFilter<"File"> | $Enums.FileStatus
     uploaderId?: StringFilter<"File"> | string
     groupId?: StringNullableFilter<"File"> | string | null
+    folderId?: StringFilter<"File"> | string
     createdAt?: DateTimeFilter<"File"> | Date | string
     uploader?: XOR<UserScalarRelationFilter, UserWhereInput>
     group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
+    folder?: XOR<FolderScalarRelationFilter, FolderWhereInput>
   }, "id" | "storageKey">
 
   export type FileOrderByWithAggregationInput = {
@@ -15337,6 +16885,7 @@ export namespace Prisma {
     status?: SortOrder
     uploaderId?: SortOrder
     groupId?: SortOrderInput | SortOrder
+    folderId?: SortOrder
     createdAt?: SortOrder
     _count?: FileCountOrderByAggregateInput
     _avg?: FileAvgOrderByAggregateInput
@@ -15357,7 +16906,94 @@ export namespace Prisma {
     status?: EnumFileStatusWithAggregatesFilter<"File"> | $Enums.FileStatus
     uploaderId?: StringWithAggregatesFilter<"File"> | string
     groupId?: StringNullableWithAggregatesFilter<"File"> | string | null
+    folderId?: StringWithAggregatesFilter<"File"> | string
     createdAt?: DateTimeWithAggregatesFilter<"File"> | Date | string
+  }
+
+  export type FolderWhereInput = {
+    AND?: FolderWhereInput | FolderWhereInput[]
+    OR?: FolderWhereInput[]
+    NOT?: FolderWhereInput | FolderWhereInput[]
+    id?: StringFilter<"Folder"> | string
+    name?: StringFilter<"Folder"> | string
+    masterKey?: StringNullableFilter<"Folder"> | string | null
+    parentId?: StringNullableFilter<"Folder"> | string | null
+    groupId?: StringNullableFilter<"Folder"> | string | null
+    ownerId?: StringNullableFilter<"Folder"> | string | null
+    createdById?: StringNullableFilter<"Folder"> | string | null
+    createdAt?: DateTimeFilter<"Folder"> | Date | string
+    parent?: XOR<FolderNullableScalarRelationFilter, FolderWhereInput> | null
+    children?: FolderListRelationFilter
+    files?: FileListRelationFilter
+    group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
+    owner?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type FolderOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    masterKey?: SortOrderInput | SortOrder
+    parentId?: SortOrderInput | SortOrder
+    groupId?: SortOrderInput | SortOrder
+    ownerId?: SortOrderInput | SortOrder
+    createdById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    parent?: FolderOrderByWithRelationInput
+    children?: FolderOrderByRelationAggregateInput
+    files?: FileOrderByRelationAggregateInput
+    group?: GroupOrderByWithRelationInput
+    owner?: UserOrderByWithRelationInput
+    createdBy?: UserOrderByWithRelationInput
+  }
+
+  export type FolderWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    masterKey?: string
+    parentId_name?: FolderParentIdNameCompoundUniqueInput
+    AND?: FolderWhereInput | FolderWhereInput[]
+    OR?: FolderWhereInput[]
+    NOT?: FolderWhereInput | FolderWhereInput[]
+    name?: StringFilter<"Folder"> | string
+    parentId?: StringNullableFilter<"Folder"> | string | null
+    groupId?: StringNullableFilter<"Folder"> | string | null
+    ownerId?: StringNullableFilter<"Folder"> | string | null
+    createdById?: StringNullableFilter<"Folder"> | string | null
+    createdAt?: DateTimeFilter<"Folder"> | Date | string
+    parent?: XOR<FolderNullableScalarRelationFilter, FolderWhereInput> | null
+    children?: FolderListRelationFilter
+    files?: FileListRelationFilter
+    group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
+    owner?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id" | "masterKey" | "parentId_name">
+
+  export type FolderOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    masterKey?: SortOrderInput | SortOrder
+    parentId?: SortOrderInput | SortOrder
+    groupId?: SortOrderInput | SortOrder
+    ownerId?: SortOrderInput | SortOrder
+    createdById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: FolderCountOrderByAggregateInput
+    _max?: FolderMaxOrderByAggregateInput
+    _min?: FolderMinOrderByAggregateInput
+  }
+
+  export type FolderScalarWhereWithAggregatesInput = {
+    AND?: FolderScalarWhereWithAggregatesInput | FolderScalarWhereWithAggregatesInput[]
+    OR?: FolderScalarWhereWithAggregatesInput[]
+    NOT?: FolderScalarWhereWithAggregatesInput | FolderScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Folder"> | string
+    name?: StringWithAggregatesFilter<"Folder"> | string
+    masterKey?: StringNullableWithAggregatesFilter<"Folder"> | string | null
+    parentId?: StringNullableWithAggregatesFilter<"Folder"> | string | null
+    groupId?: StringNullableWithAggregatesFilter<"Folder"> | string | null
+    ownerId?: StringNullableWithAggregatesFilter<"Folder"> | string | null
+    createdById?: StringNullableWithAggregatesFilter<"Folder"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Folder"> | Date | string
   }
 
   export type PostCreateInput = {
@@ -15428,6 +17064,8 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -15448,6 +17086,8 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -15468,6 +17108,8 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -15488,6 +17130,8 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -15783,6 +17427,7 @@ export namespace Prisma {
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
+    folders?: FolderCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateInput = {
@@ -15793,6 +17438,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
+    folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUpdateInput = {
@@ -15803,6 +17449,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
+    folders?: FolderUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateInput = {
@@ -15813,6 +17460,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
+    folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupCreateManyInput = {
@@ -16068,6 +17716,7 @@ export namespace Prisma {
     createdAt?: Date | string
     uploader: UserCreateNestedOneWithoutFilesInput
     group?: GroupCreateNestedOneWithoutFilesInput
+    folder: FolderCreateNestedOneWithoutFilesInput
   }
 
   export type FileUncheckedCreateInput = {
@@ -16079,6 +17728,7 @@ export namespace Prisma {
     status?: $Enums.FileStatus
     uploaderId: string
     groupId?: string | null
+    folderId: string
     createdAt?: Date | string
   }
 
@@ -16092,6 +17742,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     uploader?: UserUpdateOneRequiredWithoutFilesNestedInput
     group?: GroupUpdateOneWithoutFilesNestedInput
+    folder?: FolderUpdateOneRequiredWithoutFilesNestedInput
   }
 
   export type FileUncheckedUpdateInput = {
@@ -16103,6 +17754,7 @@ export namespace Prisma {
     status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
     uploaderId?: StringFieldUpdateOperationsInput | string
     groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    folderId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -16115,6 +17767,7 @@ export namespace Prisma {
     status?: $Enums.FileStatus
     uploaderId: string
     groupId?: string | null
+    folderId: string
     createdAt?: Date | string
   }
 
@@ -16137,6 +17790,88 @@ export namespace Prisma {
     status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
     uploaderId?: StringFieldUpdateOperationsInput | string
     groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    folderId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FolderCreateInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    createdAt?: Date | string
+    parent?: FolderCreateNestedOneWithoutChildrenInput
+    children?: FolderCreateNestedManyWithoutParentInput
+    files?: FileCreateNestedManyWithoutFolderInput
+    group?: GroupCreateNestedOneWithoutFoldersInput
+    owner?: UserCreateNestedOneWithoutOwnedFoldersInput
+    createdBy?: UserCreateNestedOneWithoutCreatedFoldersInput
+  }
+
+  export type FolderUncheckedCreateInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    groupId?: string | null
+    ownerId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    children?: FolderUncheckedCreateNestedManyWithoutParentInput
+    files?: FileUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type FolderUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: FolderUpdateOneWithoutChildrenNestedInput
+    children?: FolderUpdateManyWithoutParentNestedInput
+    files?: FileUpdateManyWithoutFolderNestedInput
+    group?: GroupUpdateOneWithoutFoldersNestedInput
+    owner?: UserUpdateOneWithoutOwnedFoldersNestedInput
+    createdBy?: UserUpdateOneWithoutCreatedFoldersNestedInput
+  }
+
+  export type FolderUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FolderUncheckedUpdateManyWithoutParentNestedInput
+    files?: FileUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type FolderCreateManyInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    groupId?: string | null
+    ownerId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FolderUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FolderUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -16277,6 +18012,12 @@ export namespace Prisma {
     none?: FileWhereInput
   }
 
+  export type FolderListRelationFilter = {
+    every?: FolderWhereInput
+    some?: FolderWhereInput
+    none?: FolderWhereInput
+  }
+
   export type GroupInvitationListRelationFilter = {
     every?: GroupInvitationWhereInput
     some?: GroupInvitationWhereInput
@@ -16317,6 +18058,10 @@ export namespace Prisma {
   }
 
   export type FileOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FolderOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -16709,6 +18454,11 @@ export namespace Prisma {
     isNot?: GroupWhereInput | null
   }
 
+  export type FolderScalarRelationFilter = {
+    is?: FolderWhereInput
+    isNot?: FolderWhereInput
+  }
+
   export type FileCountOrderByAggregateInput = {
     id?: SortOrder
     storageKey?: SortOrder
@@ -16718,6 +18468,7 @@ export namespace Prisma {
     status?: SortOrder
     uploaderId?: SortOrder
     groupId?: SortOrder
+    folderId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -16734,6 +18485,7 @@ export namespace Prisma {
     status?: SortOrder
     uploaderId?: SortOrder
     groupId?: SortOrder
+    folderId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -16746,6 +18498,7 @@ export namespace Prisma {
     status?: SortOrder
     uploaderId?: SortOrder
     groupId?: SortOrder
+    folderId?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -16777,6 +18530,49 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumFileStatusFilter<$PrismaModel>
     _max?: NestedEnumFileStatusFilter<$PrismaModel>
+  }
+
+  export type FolderNullableScalarRelationFilter = {
+    is?: FolderWhereInput | null
+    isNot?: FolderWhereInput | null
+  }
+
+  export type FolderParentIdNameCompoundUniqueInput = {
+    parentId: string
+    name: string
+  }
+
+  export type FolderCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    masterKey?: SortOrder
+    parentId?: SortOrder
+    groupId?: SortOrder
+    ownerId?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FolderMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    masterKey?: SortOrder
+    parentId?: SortOrder
+    groupId?: SortOrder
+    ownerId?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FolderMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    masterKey?: SortOrder
+    parentId?: SortOrder
+    groupId?: SortOrder
+    ownerId?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type UserCreateNestedOneWithoutPostsInput = {
@@ -16834,6 +18630,20 @@ export namespace Prisma {
     connectOrCreate?: FileCreateOrConnectWithoutUploaderInput | FileCreateOrConnectWithoutUploaderInput[]
     createMany?: FileCreateManyUploaderInputEnvelope
     connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+  }
+
+  export type FolderCreateNestedManyWithoutOwnerInput = {
+    create?: XOR<FolderCreateWithoutOwnerInput, FolderUncheckedCreateWithoutOwnerInput> | FolderCreateWithoutOwnerInput[] | FolderUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutOwnerInput | FolderCreateOrConnectWithoutOwnerInput[]
+    createMany?: FolderCreateManyOwnerInputEnvelope
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+  }
+
+  export type FolderCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<FolderCreateWithoutCreatedByInput, FolderUncheckedCreateWithoutCreatedByInput> | FolderCreateWithoutCreatedByInput[] | FolderUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutCreatedByInput | FolderCreateOrConnectWithoutCreatedByInput[]
+    createMany?: FolderCreateManyCreatedByInputEnvelope
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
   }
 
   export type GroupInvitationCreateNestedManyWithoutInviteeInput = {
@@ -16904,6 +18714,20 @@ export namespace Prisma {
     connectOrCreate?: FileCreateOrConnectWithoutUploaderInput | FileCreateOrConnectWithoutUploaderInput[]
     createMany?: FileCreateManyUploaderInputEnvelope
     connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+  }
+
+  export type FolderUncheckedCreateNestedManyWithoutOwnerInput = {
+    create?: XOR<FolderCreateWithoutOwnerInput, FolderUncheckedCreateWithoutOwnerInput> | FolderCreateWithoutOwnerInput[] | FolderUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutOwnerInput | FolderCreateOrConnectWithoutOwnerInput[]
+    createMany?: FolderCreateManyOwnerInputEnvelope
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+  }
+
+  export type FolderUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<FolderCreateWithoutCreatedByInput, FolderUncheckedCreateWithoutCreatedByInput> | FolderCreateWithoutCreatedByInput[] | FolderUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutCreatedByInput | FolderCreateOrConnectWithoutCreatedByInput[]
+    createMany?: FolderCreateManyCreatedByInputEnvelope
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
   }
 
   export type GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput = {
@@ -17017,6 +18841,34 @@ export namespace Prisma {
     update?: FileUpdateWithWhereUniqueWithoutUploaderInput | FileUpdateWithWhereUniqueWithoutUploaderInput[]
     updateMany?: FileUpdateManyWithWhereWithoutUploaderInput | FileUpdateManyWithWhereWithoutUploaderInput[]
     deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
+  }
+
+  export type FolderUpdateManyWithoutOwnerNestedInput = {
+    create?: XOR<FolderCreateWithoutOwnerInput, FolderUncheckedCreateWithoutOwnerInput> | FolderCreateWithoutOwnerInput[] | FolderUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutOwnerInput | FolderCreateOrConnectWithoutOwnerInput[]
+    upsert?: FolderUpsertWithWhereUniqueWithoutOwnerInput | FolderUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: FolderCreateManyOwnerInputEnvelope
+    set?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    disconnect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    delete?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    update?: FolderUpdateWithWhereUniqueWithoutOwnerInput | FolderUpdateWithWhereUniqueWithoutOwnerInput[]
+    updateMany?: FolderUpdateManyWithWhereWithoutOwnerInput | FolderUpdateManyWithWhereWithoutOwnerInput[]
+    deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
+  }
+
+  export type FolderUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<FolderCreateWithoutCreatedByInput, FolderUncheckedCreateWithoutCreatedByInput> | FolderCreateWithoutCreatedByInput[] | FolderUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutCreatedByInput | FolderCreateOrConnectWithoutCreatedByInput[]
+    upsert?: FolderUpsertWithWhereUniqueWithoutCreatedByInput | FolderUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: FolderCreateManyCreatedByInputEnvelope
+    set?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    disconnect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    delete?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    update?: FolderUpdateWithWhereUniqueWithoutCreatedByInput | FolderUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: FolderUpdateManyWithWhereWithoutCreatedByInput | FolderUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
   }
 
   export type GroupInvitationUpdateManyWithoutInviteeNestedInput = {
@@ -17159,6 +19011,34 @@ export namespace Prisma {
     deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
   }
 
+  export type FolderUncheckedUpdateManyWithoutOwnerNestedInput = {
+    create?: XOR<FolderCreateWithoutOwnerInput, FolderUncheckedCreateWithoutOwnerInput> | FolderCreateWithoutOwnerInput[] | FolderUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutOwnerInput | FolderCreateOrConnectWithoutOwnerInput[]
+    upsert?: FolderUpsertWithWhereUniqueWithoutOwnerInput | FolderUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: FolderCreateManyOwnerInputEnvelope
+    set?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    disconnect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    delete?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    update?: FolderUpdateWithWhereUniqueWithoutOwnerInput | FolderUpdateWithWhereUniqueWithoutOwnerInput[]
+    updateMany?: FolderUpdateManyWithWhereWithoutOwnerInput | FolderUpdateManyWithWhereWithoutOwnerInput[]
+    deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
+  }
+
+  export type FolderUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<FolderCreateWithoutCreatedByInput, FolderUncheckedCreateWithoutCreatedByInput> | FolderCreateWithoutCreatedByInput[] | FolderUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutCreatedByInput | FolderCreateOrConnectWithoutCreatedByInput[]
+    upsert?: FolderUpsertWithWhereUniqueWithoutCreatedByInput | FolderUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: FolderCreateManyCreatedByInputEnvelope
+    set?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    disconnect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    delete?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    update?: FolderUpdateWithWhereUniqueWithoutCreatedByInput | FolderUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: FolderUpdateManyWithWhereWithoutCreatedByInput | FolderUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
+  }
+
   export type GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput = {
     create?: XOR<GroupInvitationCreateWithoutInviteeInput, GroupInvitationUncheckedCreateWithoutInviteeInput> | GroupInvitationCreateWithoutInviteeInput[] | GroupInvitationUncheckedCreateWithoutInviteeInput[]
     connectOrCreate?: GroupInvitationCreateOrConnectWithoutInviteeInput | GroupInvitationCreateOrConnectWithoutInviteeInput[]
@@ -17289,6 +19169,13 @@ export namespace Prisma {
     connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
   }
 
+  export type FolderCreateNestedManyWithoutGroupInput = {
+    create?: XOR<FolderCreateWithoutGroupInput, FolderUncheckedCreateWithoutGroupInput> | FolderCreateWithoutGroupInput[] | FolderUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutGroupInput | FolderCreateOrConnectWithoutGroupInput[]
+    createMany?: FolderCreateManyGroupInputEnvelope
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+  }
+
   export type GroupMemberUncheckedCreateNestedManyWithoutGroupInput = {
     create?: XOR<GroupMemberCreateWithoutGroupInput, GroupMemberUncheckedCreateWithoutGroupInput> | GroupMemberCreateWithoutGroupInput[] | GroupMemberUncheckedCreateWithoutGroupInput[]
     connectOrCreate?: GroupMemberCreateOrConnectWithoutGroupInput | GroupMemberCreateOrConnectWithoutGroupInput[]
@@ -17315,6 +19202,13 @@ export namespace Prisma {
     connectOrCreate?: FileCreateOrConnectWithoutGroupInput | FileCreateOrConnectWithoutGroupInput[]
     createMany?: FileCreateManyGroupInputEnvelope
     connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+  }
+
+  export type FolderUncheckedCreateNestedManyWithoutGroupInput = {
+    create?: XOR<FolderCreateWithoutGroupInput, FolderUncheckedCreateWithoutGroupInput> | FolderCreateWithoutGroupInput[] | FolderUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutGroupInput | FolderCreateOrConnectWithoutGroupInput[]
+    createMany?: FolderCreateManyGroupInputEnvelope
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
   }
 
   export type GroupMemberUpdateManyWithoutGroupNestedInput = {
@@ -17373,6 +19267,20 @@ export namespace Prisma {
     deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
   }
 
+  export type FolderUpdateManyWithoutGroupNestedInput = {
+    create?: XOR<FolderCreateWithoutGroupInput, FolderUncheckedCreateWithoutGroupInput> | FolderCreateWithoutGroupInput[] | FolderUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutGroupInput | FolderCreateOrConnectWithoutGroupInput[]
+    upsert?: FolderUpsertWithWhereUniqueWithoutGroupInput | FolderUpsertWithWhereUniqueWithoutGroupInput[]
+    createMany?: FolderCreateManyGroupInputEnvelope
+    set?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    disconnect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    delete?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    update?: FolderUpdateWithWhereUniqueWithoutGroupInput | FolderUpdateWithWhereUniqueWithoutGroupInput[]
+    updateMany?: FolderUpdateManyWithWhereWithoutGroupInput | FolderUpdateManyWithWhereWithoutGroupInput[]
+    deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
+  }
+
   export type GroupMemberUncheckedUpdateManyWithoutGroupNestedInput = {
     create?: XOR<GroupMemberCreateWithoutGroupInput, GroupMemberUncheckedCreateWithoutGroupInput> | GroupMemberCreateWithoutGroupInput[] | GroupMemberUncheckedCreateWithoutGroupInput[]
     connectOrCreate?: GroupMemberCreateOrConnectWithoutGroupInput | GroupMemberCreateOrConnectWithoutGroupInput[]
@@ -17427,6 +19335,20 @@ export namespace Prisma {
     update?: FileUpdateWithWhereUniqueWithoutGroupInput | FileUpdateWithWhereUniqueWithoutGroupInput[]
     updateMany?: FileUpdateManyWithWhereWithoutGroupInput | FileUpdateManyWithWhereWithoutGroupInput[]
     deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
+  }
+
+  export type FolderUncheckedUpdateManyWithoutGroupNestedInput = {
+    create?: XOR<FolderCreateWithoutGroupInput, FolderUncheckedCreateWithoutGroupInput> | FolderCreateWithoutGroupInput[] | FolderUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutGroupInput | FolderCreateOrConnectWithoutGroupInput[]
+    upsert?: FolderUpsertWithWhereUniqueWithoutGroupInput | FolderUpsertWithWhereUniqueWithoutGroupInput[]
+    createMany?: FolderCreateManyGroupInputEnvelope
+    set?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    disconnect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    delete?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    update?: FolderUpdateWithWhereUniqueWithoutGroupInput | FolderUpdateWithWhereUniqueWithoutGroupInput[]
+    updateMany?: FolderUpdateManyWithWhereWithoutGroupInput | FolderUpdateManyWithWhereWithoutGroupInput[]
+    deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
   }
 
   export type GroupCreateNestedOneWithoutMembersInput = {
@@ -17631,6 +19553,12 @@ export namespace Prisma {
     connect?: GroupWhereUniqueInput
   }
 
+  export type FolderCreateNestedOneWithoutFilesInput = {
+    create?: XOR<FolderCreateWithoutFilesInput, FolderUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: FolderCreateOrConnectWithoutFilesInput
+    connect?: FolderWhereUniqueInput
+  }
+
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -17659,6 +19587,162 @@ export namespace Prisma {
     delete?: GroupWhereInput | boolean
     connect?: GroupWhereUniqueInput
     update?: XOR<XOR<GroupUpdateToOneWithWhereWithoutFilesInput, GroupUpdateWithoutFilesInput>, GroupUncheckedUpdateWithoutFilesInput>
+  }
+
+  export type FolderUpdateOneRequiredWithoutFilesNestedInput = {
+    create?: XOR<FolderCreateWithoutFilesInput, FolderUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: FolderCreateOrConnectWithoutFilesInput
+    upsert?: FolderUpsertWithoutFilesInput
+    connect?: FolderWhereUniqueInput
+    update?: XOR<XOR<FolderUpdateToOneWithWhereWithoutFilesInput, FolderUpdateWithoutFilesInput>, FolderUncheckedUpdateWithoutFilesInput>
+  }
+
+  export type FolderCreateNestedOneWithoutChildrenInput = {
+    create?: XOR<FolderCreateWithoutChildrenInput, FolderUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: FolderCreateOrConnectWithoutChildrenInput
+    connect?: FolderWhereUniqueInput
+  }
+
+  export type FolderCreateNestedManyWithoutParentInput = {
+    create?: XOR<FolderCreateWithoutParentInput, FolderUncheckedCreateWithoutParentInput> | FolderCreateWithoutParentInput[] | FolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutParentInput | FolderCreateOrConnectWithoutParentInput[]
+    createMany?: FolderCreateManyParentInputEnvelope
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+  }
+
+  export type FileCreateNestedManyWithoutFolderInput = {
+    create?: XOR<FileCreateWithoutFolderInput, FileUncheckedCreateWithoutFolderInput> | FileCreateWithoutFolderInput[] | FileUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutFolderInput | FileCreateOrConnectWithoutFolderInput[]
+    createMany?: FileCreateManyFolderInputEnvelope
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+  }
+
+  export type GroupCreateNestedOneWithoutFoldersInput = {
+    create?: XOR<GroupCreateWithoutFoldersInput, GroupUncheckedCreateWithoutFoldersInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutFoldersInput
+    connect?: GroupWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutOwnedFoldersInput = {
+    create?: XOR<UserCreateWithoutOwnedFoldersInput, UserUncheckedCreateWithoutOwnedFoldersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOwnedFoldersInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCreatedFoldersInput = {
+    create?: XOR<UserCreateWithoutCreatedFoldersInput, UserUncheckedCreateWithoutCreatedFoldersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreatedFoldersInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type FolderUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<FolderCreateWithoutParentInput, FolderUncheckedCreateWithoutParentInput> | FolderCreateWithoutParentInput[] | FolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutParentInput | FolderCreateOrConnectWithoutParentInput[]
+    createMany?: FolderCreateManyParentInputEnvelope
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+  }
+
+  export type FileUncheckedCreateNestedManyWithoutFolderInput = {
+    create?: XOR<FileCreateWithoutFolderInput, FileUncheckedCreateWithoutFolderInput> | FileCreateWithoutFolderInput[] | FileUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutFolderInput | FileCreateOrConnectWithoutFolderInput[]
+    createMany?: FileCreateManyFolderInputEnvelope
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+  }
+
+  export type FolderUpdateOneWithoutChildrenNestedInput = {
+    create?: XOR<FolderCreateWithoutChildrenInput, FolderUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: FolderCreateOrConnectWithoutChildrenInput
+    upsert?: FolderUpsertWithoutChildrenInput
+    disconnect?: FolderWhereInput | boolean
+    delete?: FolderWhereInput | boolean
+    connect?: FolderWhereUniqueInput
+    update?: XOR<XOR<FolderUpdateToOneWithWhereWithoutChildrenInput, FolderUpdateWithoutChildrenInput>, FolderUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type FolderUpdateManyWithoutParentNestedInput = {
+    create?: XOR<FolderCreateWithoutParentInput, FolderUncheckedCreateWithoutParentInput> | FolderCreateWithoutParentInput[] | FolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutParentInput | FolderCreateOrConnectWithoutParentInput[]
+    upsert?: FolderUpsertWithWhereUniqueWithoutParentInput | FolderUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: FolderCreateManyParentInputEnvelope
+    set?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    disconnect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    delete?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    update?: FolderUpdateWithWhereUniqueWithoutParentInput | FolderUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: FolderUpdateManyWithWhereWithoutParentInput | FolderUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
+  }
+
+  export type FileUpdateManyWithoutFolderNestedInput = {
+    create?: XOR<FileCreateWithoutFolderInput, FileUncheckedCreateWithoutFolderInput> | FileCreateWithoutFolderInput[] | FileUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutFolderInput | FileCreateOrConnectWithoutFolderInput[]
+    upsert?: FileUpsertWithWhereUniqueWithoutFolderInput | FileUpsertWithWhereUniqueWithoutFolderInput[]
+    createMany?: FileCreateManyFolderInputEnvelope
+    set?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    disconnect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    delete?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    update?: FileUpdateWithWhereUniqueWithoutFolderInput | FileUpdateWithWhereUniqueWithoutFolderInput[]
+    updateMany?: FileUpdateManyWithWhereWithoutFolderInput | FileUpdateManyWithWhereWithoutFolderInput[]
+    deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
+  }
+
+  export type GroupUpdateOneWithoutFoldersNestedInput = {
+    create?: XOR<GroupCreateWithoutFoldersInput, GroupUncheckedCreateWithoutFoldersInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutFoldersInput
+    upsert?: GroupUpsertWithoutFoldersInput
+    disconnect?: GroupWhereInput | boolean
+    delete?: GroupWhereInput | boolean
+    connect?: GroupWhereUniqueInput
+    update?: XOR<XOR<GroupUpdateToOneWithWhereWithoutFoldersInput, GroupUpdateWithoutFoldersInput>, GroupUncheckedUpdateWithoutFoldersInput>
+  }
+
+  export type UserUpdateOneWithoutOwnedFoldersNestedInput = {
+    create?: XOR<UserCreateWithoutOwnedFoldersInput, UserUncheckedCreateWithoutOwnedFoldersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOwnedFoldersInput
+    upsert?: UserUpsertWithoutOwnedFoldersInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutOwnedFoldersInput, UserUpdateWithoutOwnedFoldersInput>, UserUncheckedUpdateWithoutOwnedFoldersInput>
+  }
+
+  export type UserUpdateOneWithoutCreatedFoldersNestedInput = {
+    create?: XOR<UserCreateWithoutCreatedFoldersInput, UserUncheckedCreateWithoutCreatedFoldersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreatedFoldersInput
+    upsert?: UserUpsertWithoutCreatedFoldersInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCreatedFoldersInput, UserUpdateWithoutCreatedFoldersInput>, UserUncheckedUpdateWithoutCreatedFoldersInput>
+  }
+
+  export type FolderUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<FolderCreateWithoutParentInput, FolderUncheckedCreateWithoutParentInput> | FolderCreateWithoutParentInput[] | FolderUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: FolderCreateOrConnectWithoutParentInput | FolderCreateOrConnectWithoutParentInput[]
+    upsert?: FolderUpsertWithWhereUniqueWithoutParentInput | FolderUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: FolderCreateManyParentInputEnvelope
+    set?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    disconnect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    delete?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+    update?: FolderUpdateWithWhereUniqueWithoutParentInput | FolderUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: FolderUpdateManyWithWhereWithoutParentInput | FolderUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
+  }
+
+  export type FileUncheckedUpdateManyWithoutFolderNestedInput = {
+    create?: XOR<FileCreateWithoutFolderInput, FileUncheckedCreateWithoutFolderInput> | FileCreateWithoutFolderInput[] | FileUncheckedCreateWithoutFolderInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutFolderInput | FileCreateOrConnectWithoutFolderInput[]
+    upsert?: FileUpsertWithWhereUniqueWithoutFolderInput | FileUpsertWithWhereUniqueWithoutFolderInput[]
+    createMany?: FileCreateManyFolderInputEnvelope
+    set?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    disconnect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    delete?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    update?: FileUpdateWithWhereUniqueWithoutFolderInput | FileUpdateWithWhereUniqueWithoutFolderInput[]
+    updateMany?: FileUpdateManyWithWhereWithoutFolderInput | FileUpdateManyWithWhereWithoutFolderInput[]
+    deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -17881,6 +19965,8 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -17900,6 +19986,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -17935,6 +20023,8 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -17954,6 +20044,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -18084,6 +20176,7 @@ export namespace Prisma {
     status?: $Enums.FileStatus
     createdAt?: Date | string
     group?: GroupCreateNestedOneWithoutFilesInput
+    folder: FolderCreateNestedOneWithoutFilesInput
   }
 
   export type FileUncheckedCreateWithoutUploaderInput = {
@@ -18094,6 +20187,7 @@ export namespace Prisma {
     size: number
     status?: $Enums.FileStatus
     groupId?: string | null
+    folderId: string
     createdAt?: Date | string
   }
 
@@ -18104,6 +20198,74 @@ export namespace Prisma {
 
   export type FileCreateManyUploaderInputEnvelope = {
     data: FileCreateManyUploaderInput | FileCreateManyUploaderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FolderCreateWithoutOwnerInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    createdAt?: Date | string
+    parent?: FolderCreateNestedOneWithoutChildrenInput
+    children?: FolderCreateNestedManyWithoutParentInput
+    files?: FileCreateNestedManyWithoutFolderInput
+    group?: GroupCreateNestedOneWithoutFoldersInput
+    createdBy?: UserCreateNestedOneWithoutCreatedFoldersInput
+  }
+
+  export type FolderUncheckedCreateWithoutOwnerInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    groupId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    children?: FolderUncheckedCreateNestedManyWithoutParentInput
+    files?: FileUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type FolderCreateOrConnectWithoutOwnerInput = {
+    where: FolderWhereUniqueInput
+    create: XOR<FolderCreateWithoutOwnerInput, FolderUncheckedCreateWithoutOwnerInput>
+  }
+
+  export type FolderCreateManyOwnerInputEnvelope = {
+    data: FolderCreateManyOwnerInput | FolderCreateManyOwnerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FolderCreateWithoutCreatedByInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    createdAt?: Date | string
+    parent?: FolderCreateNestedOneWithoutChildrenInput
+    children?: FolderCreateNestedManyWithoutParentInput
+    files?: FileCreateNestedManyWithoutFolderInput
+    group?: GroupCreateNestedOneWithoutFoldersInput
+    owner?: UserCreateNestedOneWithoutOwnedFoldersInput
+  }
+
+  export type FolderUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    groupId?: string | null
+    ownerId?: string | null
+    createdAt?: Date | string
+    children?: FolderUncheckedCreateNestedManyWithoutParentInput
+    files?: FileUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type FolderCreateOrConnectWithoutCreatedByInput = {
+    where: FolderWhereUniqueInput
+    create: XOR<FolderCreateWithoutCreatedByInput, FolderUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type FolderCreateManyCreatedByInputEnvelope = {
+    data: FolderCreateManyCreatedByInput | FolderCreateManyCreatedByInput[]
     skipDuplicates?: boolean
   }
 
@@ -18388,7 +20550,54 @@ export namespace Prisma {
     status?: EnumFileStatusFilter<"File"> | $Enums.FileStatus
     uploaderId?: StringFilter<"File"> | string
     groupId?: StringNullableFilter<"File"> | string | null
+    folderId?: StringFilter<"File"> | string
     createdAt?: DateTimeFilter<"File"> | Date | string
+  }
+
+  export type FolderUpsertWithWhereUniqueWithoutOwnerInput = {
+    where: FolderWhereUniqueInput
+    update: XOR<FolderUpdateWithoutOwnerInput, FolderUncheckedUpdateWithoutOwnerInput>
+    create: XOR<FolderCreateWithoutOwnerInput, FolderUncheckedCreateWithoutOwnerInput>
+  }
+
+  export type FolderUpdateWithWhereUniqueWithoutOwnerInput = {
+    where: FolderWhereUniqueInput
+    data: XOR<FolderUpdateWithoutOwnerInput, FolderUncheckedUpdateWithoutOwnerInput>
+  }
+
+  export type FolderUpdateManyWithWhereWithoutOwnerInput = {
+    where: FolderScalarWhereInput
+    data: XOR<FolderUpdateManyMutationInput, FolderUncheckedUpdateManyWithoutOwnerInput>
+  }
+
+  export type FolderScalarWhereInput = {
+    AND?: FolderScalarWhereInput | FolderScalarWhereInput[]
+    OR?: FolderScalarWhereInput[]
+    NOT?: FolderScalarWhereInput | FolderScalarWhereInput[]
+    id?: StringFilter<"Folder"> | string
+    name?: StringFilter<"Folder"> | string
+    masterKey?: StringNullableFilter<"Folder"> | string | null
+    parentId?: StringNullableFilter<"Folder"> | string | null
+    groupId?: StringNullableFilter<"Folder"> | string | null
+    ownerId?: StringNullableFilter<"Folder"> | string | null
+    createdById?: StringNullableFilter<"Folder"> | string | null
+    createdAt?: DateTimeFilter<"Folder"> | Date | string
+  }
+
+  export type FolderUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: FolderWhereUniqueInput
+    update: XOR<FolderUpdateWithoutCreatedByInput, FolderUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<FolderCreateWithoutCreatedByInput, FolderUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type FolderUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: FolderWhereUniqueInput
+    data: XOR<FolderUpdateWithoutCreatedByInput, FolderUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type FolderUpdateManyWithWhereWithoutCreatedByInput = {
+    where: FolderScalarWhereInput
+    data: XOR<FolderUpdateManyMutationInput, FolderUncheckedUpdateManyWithoutCreatedByInput>
   }
 
   export type GroupInvitationUpsertWithWhereUniqueWithoutInviteeInput = {
@@ -18519,6 +20728,8 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -18538,6 +20749,8 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -18573,6 +20786,8 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -18592,6 +20807,8 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -18611,6 +20828,8 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -18630,6 +20849,8 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -18665,6 +20886,8 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -18684,6 +20907,8 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -18776,6 +21001,7 @@ export namespace Prisma {
     status?: $Enums.FileStatus
     createdAt?: Date | string
     uploader: UserCreateNestedOneWithoutFilesInput
+    folder: FolderCreateNestedOneWithoutFilesInput
   }
 
   export type FileUncheckedCreateWithoutGroupInput = {
@@ -18786,6 +21012,7 @@ export namespace Prisma {
     size: number
     status?: $Enums.FileStatus
     uploaderId: string
+    folderId: string
     createdAt?: Date | string
   }
 
@@ -18796,6 +21023,40 @@ export namespace Prisma {
 
   export type FileCreateManyGroupInputEnvelope = {
     data: FileCreateManyGroupInput | FileCreateManyGroupInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FolderCreateWithoutGroupInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    createdAt?: Date | string
+    parent?: FolderCreateNestedOneWithoutChildrenInput
+    children?: FolderCreateNestedManyWithoutParentInput
+    files?: FileCreateNestedManyWithoutFolderInput
+    owner?: UserCreateNestedOneWithoutOwnedFoldersInput
+    createdBy?: UserCreateNestedOneWithoutCreatedFoldersInput
+  }
+
+  export type FolderUncheckedCreateWithoutGroupInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    ownerId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    children?: FolderUncheckedCreateNestedManyWithoutParentInput
+    files?: FileUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type FolderCreateOrConnectWithoutGroupInput = {
+    where: FolderWhereUniqueInput
+    create: XOR<FolderCreateWithoutGroupInput, FolderUncheckedCreateWithoutGroupInput>
+  }
+
+  export type FolderCreateManyGroupInputEnvelope = {
+    data: FolderCreateManyGroupInput | FolderCreateManyGroupInput[]
     skipDuplicates?: boolean
   }
 
@@ -18863,6 +21124,22 @@ export namespace Prisma {
     data: XOR<FileUpdateManyMutationInput, FileUncheckedUpdateManyWithoutGroupInput>
   }
 
+  export type FolderUpsertWithWhereUniqueWithoutGroupInput = {
+    where: FolderWhereUniqueInput
+    update: XOR<FolderUpdateWithoutGroupInput, FolderUncheckedUpdateWithoutGroupInput>
+    create: XOR<FolderCreateWithoutGroupInput, FolderUncheckedCreateWithoutGroupInput>
+  }
+
+  export type FolderUpdateWithWhereUniqueWithoutGroupInput = {
+    where: FolderWhereUniqueInput
+    data: XOR<FolderUpdateWithoutGroupInput, FolderUncheckedUpdateWithoutGroupInput>
+  }
+
+  export type FolderUpdateManyWithWhereWithoutGroupInput = {
+    where: FolderScalarWhereInput
+    data: XOR<FolderUpdateManyMutationInput, FolderUncheckedUpdateManyWithoutGroupInput>
+  }
+
   export type GroupCreateWithoutMembersInput = {
     id?: string
     name: string
@@ -18870,6 +21147,7 @@ export namespace Prisma {
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
+    folders?: FolderCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutMembersInput = {
@@ -18879,6 +21157,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
+    folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutMembersInput = {
@@ -18898,6 +21177,8 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -18917,6 +21198,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -18947,6 +21230,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
+    folders?: FolderUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutMembersInput = {
@@ -18956,6 +21240,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
+    folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutMembershipsInput = {
@@ -18981,6 +21266,8 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -19000,6 +21287,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -19014,6 +21303,7 @@ export namespace Prisma {
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
+    folders?: FolderCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutInvitationsInput = {
@@ -19023,6 +21313,7 @@ export namespace Prisma {
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
+    folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutInvitationsInput = {
@@ -19043,6 +21334,8 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
@@ -19062,6 +21355,8 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
@@ -19086,6 +21381,8 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
@@ -19105,6 +21402,8 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
@@ -19134,6 +21433,7 @@ export namespace Prisma {
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
+    folders?: FolderUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutInvitationsInput = {
@@ -19143,6 +21443,7 @@ export namespace Prisma {
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
+    folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutInvitationsReceivedInput = {
@@ -19169,6 +21470,8 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
@@ -19188,6 +21491,8 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
@@ -19218,6 +21523,8 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
@@ -19237,6 +21544,8 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
@@ -19274,6 +21583,7 @@ export namespace Prisma {
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
+    folders?: FolderCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutChannelsInput = {
@@ -19283,6 +21593,7 @@ export namespace Prisma {
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
+    folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutChannelsInput = {
@@ -19303,6 +21614,8 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -19322,6 +21635,8 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -19346,6 +21661,8 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -19365,6 +21682,8 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -19410,6 +21729,7 @@ export namespace Prisma {
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
+    folders?: FolderUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutChannelsInput = {
@@ -19419,6 +21739,7 @@ export namespace Prisma {
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
+    folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutDmsAsUserOneInput = {
@@ -19445,6 +21766,8 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -19464,6 +21787,8 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -19494,6 +21819,8 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -19513,6 +21840,8 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -19557,6 +21886,8 @@ export namespace Prisma {
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
     files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
@@ -19576,6 +21907,8 @@ export namespace Prisma {
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
     files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
@@ -19642,6 +21975,8 @@ export namespace Prisma {
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
     files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
@@ -19661,6 +21996,8 @@ export namespace Prisma {
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
     files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
@@ -19679,6 +22016,8 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -19698,6 +22037,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -19717,6 +22058,7 @@ export namespace Prisma {
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
+    folders?: FolderCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutFilesInput = {
@@ -19726,11 +22068,41 @@ export namespace Prisma {
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
+    folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutFilesInput = {
     where: GroupWhereUniqueInput
     create: XOR<GroupCreateWithoutFilesInput, GroupUncheckedCreateWithoutFilesInput>
+  }
+
+  export type FolderCreateWithoutFilesInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    createdAt?: Date | string
+    parent?: FolderCreateNestedOneWithoutChildrenInput
+    children?: FolderCreateNestedManyWithoutParentInput
+    group?: GroupCreateNestedOneWithoutFoldersInput
+    owner?: UserCreateNestedOneWithoutOwnedFoldersInput
+    createdBy?: UserCreateNestedOneWithoutCreatedFoldersInput
+  }
+
+  export type FolderUncheckedCreateWithoutFilesInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    groupId?: string | null
+    ownerId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    children?: FolderUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type FolderCreateOrConnectWithoutFilesInput = {
+    where: FolderWhereUniqueInput
+    create: XOR<FolderCreateWithoutFilesInput, FolderUncheckedCreateWithoutFilesInput>
   }
 
   export type UserUpsertWithoutFilesInput = {
@@ -19756,6 +22128,8 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -19775,6 +22149,8 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -19800,6 +22176,7 @@ export namespace Prisma {
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
+    folders?: FolderUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutFilesInput = {
@@ -19809,6 +22186,462 @@ export namespace Prisma {
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
+    folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
+  }
+
+  export type FolderUpsertWithoutFilesInput = {
+    update: XOR<FolderUpdateWithoutFilesInput, FolderUncheckedUpdateWithoutFilesInput>
+    create: XOR<FolderCreateWithoutFilesInput, FolderUncheckedCreateWithoutFilesInput>
+    where?: FolderWhereInput
+  }
+
+  export type FolderUpdateToOneWithWhereWithoutFilesInput = {
+    where?: FolderWhereInput
+    data: XOR<FolderUpdateWithoutFilesInput, FolderUncheckedUpdateWithoutFilesInput>
+  }
+
+  export type FolderUpdateWithoutFilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: FolderUpdateOneWithoutChildrenNestedInput
+    children?: FolderUpdateManyWithoutParentNestedInput
+    group?: GroupUpdateOneWithoutFoldersNestedInput
+    owner?: UserUpdateOneWithoutOwnedFoldersNestedInput
+    createdBy?: UserUpdateOneWithoutCreatedFoldersNestedInput
+  }
+
+  export type FolderUncheckedUpdateWithoutFilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FolderUncheckedUpdateManyWithoutParentNestedInput
+  }
+
+  export type FolderCreateWithoutChildrenInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    createdAt?: Date | string
+    parent?: FolderCreateNestedOneWithoutChildrenInput
+    files?: FileCreateNestedManyWithoutFolderInput
+    group?: GroupCreateNestedOneWithoutFoldersInput
+    owner?: UserCreateNestedOneWithoutOwnedFoldersInput
+    createdBy?: UserCreateNestedOneWithoutCreatedFoldersInput
+  }
+
+  export type FolderUncheckedCreateWithoutChildrenInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    groupId?: string | null
+    ownerId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    files?: FileUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type FolderCreateOrConnectWithoutChildrenInput = {
+    where: FolderWhereUniqueInput
+    create: XOR<FolderCreateWithoutChildrenInput, FolderUncheckedCreateWithoutChildrenInput>
+  }
+
+  export type FolderCreateWithoutParentInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    createdAt?: Date | string
+    children?: FolderCreateNestedManyWithoutParentInput
+    files?: FileCreateNestedManyWithoutFolderInput
+    group?: GroupCreateNestedOneWithoutFoldersInput
+    owner?: UserCreateNestedOneWithoutOwnedFoldersInput
+    createdBy?: UserCreateNestedOneWithoutCreatedFoldersInput
+  }
+
+  export type FolderUncheckedCreateWithoutParentInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    groupId?: string | null
+    ownerId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+    children?: FolderUncheckedCreateNestedManyWithoutParentInput
+    files?: FileUncheckedCreateNestedManyWithoutFolderInput
+  }
+
+  export type FolderCreateOrConnectWithoutParentInput = {
+    where: FolderWhereUniqueInput
+    create: XOR<FolderCreateWithoutParentInput, FolderUncheckedCreateWithoutParentInput>
+  }
+
+  export type FolderCreateManyParentInputEnvelope = {
+    data: FolderCreateManyParentInput | FolderCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FileCreateWithoutFolderInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    createdAt?: Date | string
+    uploader: UserCreateNestedOneWithoutFilesInput
+    group?: GroupCreateNestedOneWithoutFilesInput
+  }
+
+  export type FileUncheckedCreateWithoutFolderInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    uploaderId: string
+    groupId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FileCreateOrConnectWithoutFolderInput = {
+    where: FileWhereUniqueInput
+    create: XOR<FileCreateWithoutFolderInput, FileUncheckedCreateWithoutFolderInput>
+  }
+
+  export type FileCreateManyFolderInputEnvelope = {
+    data: FileCreateManyFolderInput | FileCreateManyFolderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type GroupCreateWithoutFoldersInput = {
+    id?: string
+    name: string
+    description?: string | null
+    members?: GroupMemberCreateNestedManyWithoutGroupInput
+    invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
+    channels?: ChannelCreateNestedManyWithoutGroupInput
+    files?: FileCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupUncheckedCreateWithoutFoldersInput = {
+    id?: string
+    name: string
+    description?: string | null
+    members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
+    invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
+    channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
+    files?: FileUncheckedCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupCreateOrConnectWithoutFoldersInput = {
+    where: GroupWhereUniqueInput
+    create: XOR<GroupCreateWithoutFoldersInput, GroupUncheckedCreateWithoutFoldersInput>
+  }
+
+  export type UserCreateWithoutOwnedFoldersInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
+    invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
+    messages?: MessageCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+  }
+
+  export type UserUncheckedCreateWithoutOwnedFoldersInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
+    invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+    messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+  }
+
+  export type UserCreateOrConnectWithoutOwnedFoldersInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutOwnedFoldersInput, UserUncheckedCreateWithoutOwnedFoldersInput>
+  }
+
+  export type UserCreateWithoutCreatedFoldersInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
+    messages?: MessageCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+  }
+
+  export type UserUncheckedCreateWithoutCreatedFoldersInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+    messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+  }
+
+  export type UserCreateOrConnectWithoutCreatedFoldersInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCreatedFoldersInput, UserUncheckedCreateWithoutCreatedFoldersInput>
+  }
+
+  export type FolderUpsertWithoutChildrenInput = {
+    update: XOR<FolderUpdateWithoutChildrenInput, FolderUncheckedUpdateWithoutChildrenInput>
+    create: XOR<FolderCreateWithoutChildrenInput, FolderUncheckedCreateWithoutChildrenInput>
+    where?: FolderWhereInput
+  }
+
+  export type FolderUpdateToOneWithWhereWithoutChildrenInput = {
+    where?: FolderWhereInput
+    data: XOR<FolderUpdateWithoutChildrenInput, FolderUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type FolderUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: FolderUpdateOneWithoutChildrenNestedInput
+    files?: FileUpdateManyWithoutFolderNestedInput
+    group?: GroupUpdateOneWithoutFoldersNestedInput
+    owner?: UserUpdateOneWithoutOwnedFoldersNestedInput
+    createdBy?: UserUpdateOneWithoutCreatedFoldersNestedInput
+  }
+
+  export type FolderUncheckedUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    files?: FileUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type FolderUpsertWithWhereUniqueWithoutParentInput = {
+    where: FolderWhereUniqueInput
+    update: XOR<FolderUpdateWithoutParentInput, FolderUncheckedUpdateWithoutParentInput>
+    create: XOR<FolderCreateWithoutParentInput, FolderUncheckedCreateWithoutParentInput>
+  }
+
+  export type FolderUpdateWithWhereUniqueWithoutParentInput = {
+    where: FolderWhereUniqueInput
+    data: XOR<FolderUpdateWithoutParentInput, FolderUncheckedUpdateWithoutParentInput>
+  }
+
+  export type FolderUpdateManyWithWhereWithoutParentInput = {
+    where: FolderScalarWhereInput
+    data: XOR<FolderUpdateManyMutationInput, FolderUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type FileUpsertWithWhereUniqueWithoutFolderInput = {
+    where: FileWhereUniqueInput
+    update: XOR<FileUpdateWithoutFolderInput, FileUncheckedUpdateWithoutFolderInput>
+    create: XOR<FileCreateWithoutFolderInput, FileUncheckedCreateWithoutFolderInput>
+  }
+
+  export type FileUpdateWithWhereUniqueWithoutFolderInput = {
+    where: FileWhereUniqueInput
+    data: XOR<FileUpdateWithoutFolderInput, FileUncheckedUpdateWithoutFolderInput>
+  }
+
+  export type FileUpdateManyWithWhereWithoutFolderInput = {
+    where: FileScalarWhereInput
+    data: XOR<FileUpdateManyMutationInput, FileUncheckedUpdateManyWithoutFolderInput>
+  }
+
+  export type GroupUpsertWithoutFoldersInput = {
+    update: XOR<GroupUpdateWithoutFoldersInput, GroupUncheckedUpdateWithoutFoldersInput>
+    create: XOR<GroupCreateWithoutFoldersInput, GroupUncheckedCreateWithoutFoldersInput>
+    where?: GroupWhereInput
+  }
+
+  export type GroupUpdateToOneWithWhereWithoutFoldersInput = {
+    where?: GroupWhereInput
+    data: XOR<GroupUpdateWithoutFoldersInput, GroupUncheckedUpdateWithoutFoldersInput>
+  }
+
+  export type GroupUpdateWithoutFoldersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    members?: GroupMemberUpdateManyWithoutGroupNestedInput
+    invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
+    channels?: ChannelUpdateManyWithoutGroupNestedInput
+    files?: FileUpdateManyWithoutGroupNestedInput
+  }
+
+  export type GroupUncheckedUpdateWithoutFoldersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
+    invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
+    channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
+    files?: FileUncheckedUpdateManyWithoutGroupNestedInput
+  }
+
+  export type UserUpsertWithoutOwnedFoldersInput = {
+    update: XOR<UserUpdateWithoutOwnedFoldersInput, UserUncheckedUpdateWithoutOwnedFoldersInput>
+    create: XOR<UserCreateWithoutOwnedFoldersInput, UserUncheckedCreateWithoutOwnedFoldersInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutOwnedFoldersInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutOwnedFoldersInput, UserUncheckedUpdateWithoutOwnedFoldersInput>
+  }
+
+  export type UserUpdateWithoutOwnedFoldersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
+    invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
+    messages?: MessageUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutOwnedFoldersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
+    invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+  }
+
+  export type UserUpsertWithoutCreatedFoldersInput = {
+    update: XOR<UserUpdateWithoutCreatedFoldersInput, UserUncheckedUpdateWithoutCreatedFoldersInput>
+    create: XOR<UserCreateWithoutCreatedFoldersInput, UserUncheckedCreateWithoutCreatedFoldersInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCreatedFoldersInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCreatedFoldersInput, UserUncheckedUpdateWithoutCreatedFoldersInput>
+  }
+
+  export type UserUpdateWithoutCreatedFoldersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
+    messages?: MessageUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCreatedFoldersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
   }
 
   export type SessionCreateManyUserInput = {
@@ -19856,6 +22689,27 @@ export namespace Prisma {
     size: number
     status?: $Enums.FileStatus
     groupId?: string | null
+    folderId: string
+    createdAt?: Date | string
+  }
+
+  export type FolderCreateManyOwnerInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    groupId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FolderCreateManyCreatedByInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    groupId?: string | null
+    ownerId?: string | null
     createdAt?: Date | string
   }
 
@@ -20020,6 +22874,7 @@ export namespace Prisma {
     status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     group?: GroupUpdateOneWithoutFilesNestedInput
+    folder?: FolderUpdateOneRequiredWithoutFilesNestedInput
   }
 
   export type FileUncheckedUpdateWithoutUploaderInput = {
@@ -20030,6 +22885,7 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
     groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    folderId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -20041,6 +22897,75 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
     groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    folderId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FolderUpdateWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: FolderUpdateOneWithoutChildrenNestedInput
+    children?: FolderUpdateManyWithoutParentNestedInput
+    files?: FileUpdateManyWithoutFolderNestedInput
+    group?: GroupUpdateOneWithoutFoldersNestedInput
+    createdBy?: UserUpdateOneWithoutCreatedFoldersNestedInput
+  }
+
+  export type FolderUncheckedUpdateWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FolderUncheckedUpdateManyWithoutParentNestedInput
+    files?: FileUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type FolderUncheckedUpdateManyWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FolderUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: FolderUpdateOneWithoutChildrenNestedInput
+    children?: FolderUpdateManyWithoutParentNestedInput
+    files?: FileUpdateManyWithoutFolderNestedInput
+    group?: GroupUpdateOneWithoutFoldersNestedInput
+    owner?: UserUpdateOneWithoutOwnedFoldersNestedInput
+  }
+
+  export type FolderUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FolderUncheckedUpdateManyWithoutParentNestedInput
+    files?: FileUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type FolderUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -20201,6 +23126,17 @@ export namespace Prisma {
     size: number
     status?: $Enums.FileStatus
     uploaderId: string
+    folderId: string
+    createdAt?: Date | string
+  }
+
+  export type FolderCreateManyGroupInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    parentId?: string | null
+    ownerId?: string | null
+    createdById?: string | null
     createdAt?: Date | string
   }
 
@@ -20281,6 +23217,7 @@ export namespace Prisma {
     status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     uploader?: UserUpdateOneRequiredWithoutFilesNestedInput
+    folder?: FolderUpdateOneRequiredWithoutFilesNestedInput
   }
 
   export type FileUncheckedUpdateWithoutGroupInput = {
@@ -20291,6 +23228,7 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
     uploaderId?: StringFieldUpdateOperationsInput | string
+    folderId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -20302,6 +23240,41 @@ export namespace Prisma {
     size?: IntFieldUpdateOperationsInput | number
     status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
     uploaderId?: StringFieldUpdateOperationsInput | string
+    folderId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FolderUpdateWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    parent?: FolderUpdateOneWithoutChildrenNestedInput
+    children?: FolderUpdateManyWithoutParentNestedInput
+    files?: FileUpdateManyWithoutFolderNestedInput
+    owner?: UserUpdateOneWithoutOwnedFoldersNestedInput
+    createdBy?: UserUpdateOneWithoutCreatedFoldersNestedInput
+  }
+
+  export type FolderUncheckedUpdateWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FolderUncheckedUpdateManyWithoutParentNestedInput
+    files?: FileUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type FolderUncheckedUpdateManyWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -20331,6 +23304,98 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type FolderCreateManyParentInput = {
+    id?: string
+    name: string
+    masterKey?: string | null
+    groupId?: string | null
+    ownerId?: string | null
+    createdById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FileCreateManyFolderInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    uploaderId: string
+    groupId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FolderUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FolderUpdateManyWithoutParentNestedInput
+    files?: FileUpdateManyWithoutFolderNestedInput
+    group?: GroupUpdateOneWithoutFoldersNestedInput
+    owner?: UserUpdateOneWithoutOwnedFoldersNestedInput
+    createdBy?: UserUpdateOneWithoutCreatedFoldersNestedInput
+  }
+
+  export type FolderUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    children?: FolderUncheckedUpdateManyWithoutParentNestedInput
+    files?: FileUncheckedUpdateManyWithoutFolderNestedInput
+  }
+
+  export type FolderUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    masterKey?: NullableStringFieldUpdateOperationsInput | string | null
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FileUpdateWithoutFolderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploader?: UserUpdateOneRequiredWithoutFilesNestedInput
+    group?: GroupUpdateOneWithoutFilesNestedInput
+  }
+
+  export type FileUncheckedUpdateWithoutFolderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    uploaderId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FileUncheckedUpdateManyWithoutFolderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    uploaderId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

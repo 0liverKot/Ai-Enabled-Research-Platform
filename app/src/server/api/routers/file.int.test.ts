@@ -4,13 +4,14 @@ import type { User } from "../../../../generated/prisma";
 import { db } from "~/server/db";
 import { MAX_UPLOAD_BYTES, statObject } from "~/server/garage/storage";
 import { deleteAbandonedUploads, PENDING_UPLOAD_MAX_AGE_MS } from "~/server/api/fileHelpers";
-import { createGroup, createUser } from "~/test/factories";
+import { createGroup, createUser, masterFolderId } from "~/test/factories";
 import { createTestCaller } from "~/test/trpc";
 
 const bytes = new TextEncoder().encode("dataset");
 const csv = { fileName: "data.csv", contentType: "text/csv", size: bytes.length };
 
-const request = (user: User, groupId?: string) => createTestCaller(user).file.requestUpload({ ...csv, groupId });
+const request = async (user: User, groupId?: string) =>
+    createTestCaller(user).file.requestUpload({ ...csv, folderId: await masterFolderId(user, groupId) });
 
 const put = (url: string) => fetch(url, { method: "PUT", body: bytes, headers: { "content-type": "text/csv" } });
 
@@ -37,13 +38,13 @@ describe("file router", () => {
     });
 
     it("rejects signed-out callers", async () => {
-        await expect(createTestCaller(null).file.list({})).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+        await expect(createTestCaller(null).file.list({ folderId: "any" })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
     });
 
     it("rejects files over the size limit without creating a row", async () => {
         const ada = await createUser();
         await expect(
-            createTestCaller(ada).file.requestUpload({ ...csv, size: MAX_UPLOAD_BYTES + 1 }),
+            createTestCaller(ada).file.requestUpload({ ...csv, folderId: "any", size: MAX_UPLOAD_BYTES + 1 }),
         ).rejects.toMatchObject({ code: "BAD_REQUEST" });
         expect(await db.file.count()).toBe(0);
     });
@@ -69,7 +70,7 @@ describe("file router", () => {
         const { fileId } = await request(bob, group.id);
         const caller = createTestCaller(bob);
 
-        expect((await caller.file.list({ groupId: group.id })).items).toEqual([]);
+        expect((await caller.file.list({ folderId: await masterFolderId(bob, group.id) })).items).toEqual([]);
         await expect(caller.file.downloadUrl({ fileId })).rejects.toMatchObject({ code: "NOT_FOUND" });
     });
 
@@ -78,8 +79,8 @@ describe("file router", () => {
         const file = await uploadFile(bob, group.id);
         const caller = createTestCaller(eve);
 
-        await expect(request(eve, group.id)).rejects.toMatchObject({ code: "FORBIDDEN" });
-        await expect(caller.file.list({ groupId: group.id })).rejects.toMatchObject({ code: "FORBIDDEN" });
+        await expect(caller.file.requestUpload({ ...csv, folderId: file.folderId })).rejects.toMatchObject({ code: "NOT_FOUND" });
+        await expect(caller.file.list({ folderId: file.folderId })).rejects.toMatchObject({ code: "NOT_FOUND" });
         await expect(caller.file.downloadUrl({ fileId: file.id })).rejects.toMatchObject({ code: "NOT_FOUND" });
         await expect(caller.file.delete({ fileId: file.id })).rejects.toMatchObject({ code: "NOT_FOUND" });
         expect(await statObject(file.storageKey)).not.toBeNull();
@@ -99,7 +100,7 @@ describe("file router", () => {
         const shared = await uploadFile(bob, group.id);
 
         const ids = async (user: User, groupId?: string) =>
-            (await createTestCaller(user).file.list({ groupId })).items.map((f) => f.id);
+            (await createTestCaller(user).file.list({ folderId: await masterFolderId(user, groupId) })).items.map((f) => f.id);
         expect(await ids(bob)).toEqual([personal.id]);
         expect(await ids(bob, group.id)).toEqual([shared.id]);
         expect(await ids(ada)).toEqual([]);
@@ -108,19 +109,20 @@ describe("file router", () => {
 
     it("pages through files, newest first", async () => {
         const ada = await createUser();
+        const folderId = await masterFolderId(ada);
         for (const n of [1, 2, 3]) {
             await db.file.create({
                 data: {
                     id: `f${n}`, storageKey: `k${n}`, name: `${n}.csv`, mimeType: "text/csv", size: 1,
-                    status: "READY", uploaderId: ada.id, createdAt: new Date(2026, 0, n),
+                    status: "READY", uploaderId: ada.id, folderId, createdAt: new Date(2026, 0, n),
                 },
             });
         }
         const caller = createTestCaller(ada);
 
-        const first = await caller.file.list({ limit: 2 });
+        const first = await caller.file.list({ folderId, limit: 2 });
         expect(first.items.map((f) => f.id)).toEqual(["f3", "f2"]);
-        const second = await caller.file.list({ limit: 2, cursor: first.nextCursor });
+        const second = await caller.file.list({ folderId, limit: 2, cursor: first.nextCursor });
         expect(second.items.map((f) => f.id)).toEqual(["f1"]);
         expect(second.nextCursor).toBeNull();
     });

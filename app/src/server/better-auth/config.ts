@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 
 import { env } from "~/env";
+import { ensureUserMasterFolder } from "~/server/api/folderHelpers";
 import { db } from "~/server/db";
 
 export const auth = betterAuth({
@@ -11,6 +12,15 @@ export const auth = betterAuth({
     }),
     emailAndPassword: {
         enabled: true,
+    },
+    databaseHooks: {
+        user: {
+            create: {
+                after: async (user) => {
+                    await ensureUserMasterFolder(db, user.id);
+                },
+            },
+        },
     },
 });
 

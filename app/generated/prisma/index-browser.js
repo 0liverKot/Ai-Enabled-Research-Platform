@@ -223,6 +223,18 @@ exports.Prisma.FileScalarFieldEnum = {
   status: 'status',
   uploaderId: 'uploaderId',
   groupId: 'groupId',
+  folderId: 'folderId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.FolderScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  masterKey: 'masterKey',
+  parentId: 'parentId',
+  groupId: 'groupId',
+  ownerId: 'ownerId',
+  createdById: 'createdById',
   createdAt: 'createdAt'
 };
 
@@ -261,7 +273,8 @@ exports.Prisma.ModelName = {
   GroupInvitation: 'GroupInvitation',
   Channel: 'Channel',
   Message: 'Message',
-  File: 'File'
+  File: 'File',
+  Folder: 'Folder'
 };
 
 /**

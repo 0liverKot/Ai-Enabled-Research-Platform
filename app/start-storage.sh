@@ -129,7 +129,7 @@ fi
 garage bucket allow --read --write --owner "$S3_BUCKET" --key "$S3_ACCESS_KEY_ID" >/dev/null
 
 # ---------- CORS ----------
-# presigned uploads go straight from the browser to Garage, which is a different origin to the app
+# required for presigned uploads, which are sent from the browser directly to Garage
 APP_ORIGIN="${BETTER_AUTH_URL:-http://localhost:3000}"
 APP_ORIGIN="${APP_ORIGIN%/}"
 BUCKET_ID=$(garage json-api GetBucketInfo "{\"globalAlias\":\"$S3_BUCKET\"}" 2>/dev/null | sed -nE 's/^  "id": "([0-9a-f]+)".*/\1/p')

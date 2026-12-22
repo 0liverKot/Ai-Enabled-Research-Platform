@@ -40,6 +40,8 @@ model User {
     posts               Post[]
     memberships         GroupMember[]
     files               File[]
+    ownedFolders        Folder[] @relation("FolderOwner")
+    createdFolders      Folder[] @relation("FolderCreator")
     invitationsReceived GroupInvitation[] @relation("InvitationRecipient")
     invitationsSent     GroupInvitation[] @relation("InvitationSender")
     messages Message[]
@@ -103,6 +105,7 @@ model Group {
     invitations GroupInvitation[]
     channels Channel[]
     files File[]
+    folders Folder[]
 }
 
 enum GroupRole {
@@ -186,12 +189,38 @@ model File {
     status FileStatus @default(PENDING)
     uploaderId String 
     groupId String?
+    folderId String
     createdAt DateTime @default(now())
 
     uploader User @relation(fields: [uploaderId], references: [id])
     group Group? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+    folder Folder @relation(fields: [folderId], references: [id], onDelete: Cascade)
 
-    @@index([groupId, createdAt])
-    @@index([uploaderId, createdAt])
+    @@index([groupId])
+    @@index([folderId, createdAt])
+}
+
+// belongs to either a group (groupId) or a user (ownerId)
+model Folder {
+    id String @id @default(cuid())
+    name String
+    // only set on master folders, limits each group and user to one
+    masterKey String? @unique
+    parentId String?
+    groupId String?
+    ownerId String?
+    createdById String?
+    createdAt DateTime @default(now())
+
+    parent Folder? @relation("FolderTree", fields: [parentId], references: [id], onDelete: Cascade)
+    children Folder[] @relation("FolderTree")
+    files File[]
+    group Group? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+    owner User? @relation("FolderOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+    createdBy User? @relation("FolderCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+    @@unique([parentId, name])
+    @@index([groupId])
+    @@index([ownerId])
 }
 
