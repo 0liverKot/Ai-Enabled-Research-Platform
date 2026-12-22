@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { User } from "../../../../generated/prisma";
 import { db } from "~/server/db";
 import { MAX_UPLOAD_BYTES, statObject } from "~/server/garage/storage";
+import { deleteAbandonedUploads, PENDING_UPLOAD_MAX_AGE_MS } from "~/server/api/fileHelpers";
 import { createGroup, createUser } from "~/test/factories";
 import { createTestCaller } from "~/test/trpc";
 
@@ -140,6 +141,63 @@ describe("file router", () => {
         const file = await uploadFile(bob, group.id);
 
         await expect(createTestCaller(cat).file.delete({ fileId: file.id })).rejects.toMatchObject({ code: "FORBIDDEN" });
+        expect(await statObject(file.storageKey)).not.toBeNull();
+    });
+});
+
+describe("deleteAbandonedUploads", () => {
+    const age = (id: string, ms: number) =>
+        db.file.update({ where: { id }, data: { createdAt: new Date(Date.now() - ms) } });
+
+    it("removes old pending uploads, along with any bytes that arrived", async () => {
+        const ada = await createUser();
+        const { fileId, uploadUrl } = await request(ada);
+        const neverUploaded = await request(ada);
+        await put(uploadUrl);
+        const { storageKey } = await age(fileId, PENDING_UPLOAD_MAX_AGE_MS + 60_000);
+        await age(neverUploaded.fileId, PENDING_UPLOAD_MAX_AGE_MS + 60_000);
+
+        expect(await deleteAbandonedUploads(db)).toBe(2);
+        expect(await db.file.count()).toBe(0);
+        expect(await statObject(storageKey)).toBeNull();
+    });
+
+    it("keeps recent pending uploads and old confirmed files", async () => {
+        const ada = await createUser();
+        const { fileId } = await request(ada);
+        await age(fileId, PENDING_UPLOAD_MAX_AGE_MS - 60_000);
+        const ready = await uploadFile(ada);
+        await age(ready.id, PENDING_UPLOAD_MAX_AGE_MS * 30);
+
+        expect(await deleteAbandonedUploads(db)).toBe(0);
+        expect(await db.file.count()).toBe(2);
+        expect(await statObject(ready.storageKey)).not.toBeNull();
+    });
+});
+
+describe("group.delete", () => {
+    it("deletes the group's files from storage and leaves everything else", async () => {
+        const { ada, bob, group } = await setup();
+        const otherGroup = await createGroup({ admin: ada });
+        const file = await uploadFile(bob, group.id);
+        const kept = [await uploadFile(bob), await uploadFile(ada, otherGroup.id)];
+
+        await createTestCaller(ada).group.delete({ groupId: group.id });
+
+        expect(await db.group.findUnique({ where: { id: group.id } })).toBeNull();
+        expect(await db.file.findUnique({ where: { id: file.id } })).toBeNull();
+        expect(await statObject(file.storageKey)).toBeNull();
+        for (const { storageKey } of kept) expect(await statObject(storageKey)).not.toBeNull();
+        expect(await db.file.count()).toBe(2);
+    });
+
+    it("is admin only", async () => {
+        const { bob, eve, group } = await setup();
+        const file = await uploadFile(bob, group.id);
+
+        for (const user of [bob, eve]) {
+            await expect(createTestCaller(user).group.delete({ groupId: group.id })).rejects.toMatchObject({ code: "FORBIDDEN" });
+        }
         expect(await statObject(file.storageKey)).not.toBeNull();
     });
 });

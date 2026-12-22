@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Prisma } from "generated/prisma";
 import { getMembership, getMembersIds, requireAdmin, requireMember } from "../groupHelpers";
 import { createChannel, createDM } from "../channelHelpers";
+import { deleteObjects } from "~/server/garage/storage";
 
 export const groupRouter = createTRPCRouter({
     create: protectedProcedure
@@ -34,6 +35,21 @@ export const groupRouter = createTRPCRouter({
                 where: { id: input.groupId },
                 select: { id: true, name: true, description: true },
             })
+        }),
+
+    delete: protectedProcedure
+        .input(z.object({ groupId: z.string() }))
+        .mutation(async ({ ctx, input }) => {
+            await requireAdmin(ctx.db, input.groupId, ctx.session.user.id)
+
+            // the cascade only removes file rows, and without them we'd lose track of the objects
+            const files = await ctx.db.file.findMany({
+                where: { groupId: input.groupId },
+                select: { storageKey: true }
+            })
+            await deleteObjects(files.map((file) => file.storageKey))
+
+            await ctx.db.group.deleteMany({ where: { id: input.groupId } })
         }),
 
     members: protectedProcedure

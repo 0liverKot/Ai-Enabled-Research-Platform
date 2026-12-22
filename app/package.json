@@ -19,7 +19,7 @@
     "preview": "next build && next start",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "dev:ws": "tsx watch --env-file=.env src/server/wsServer.ts",
+    "dev:ws": "tsx watch --env-file=.env src/server/ws/wsServer.ts",
     "test": "vitest run",                                        
     "test:watch": "vitest",                                     
     "test:unit": "vitest run --project unit --project component",

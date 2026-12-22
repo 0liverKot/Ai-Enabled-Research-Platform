@@ -1,4 +1,4 @@
-import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, NotFound, PutObjectCommand } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, DeleteObjectsCommand, GetObjectCommand, HeadObjectCommand, NotFound, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 import { env } from "~/env";
@@ -72,4 +72,22 @@ export async function statObject(key: string): Promise<{ size: number; contentTy
 
 export async function deleteObject(key: string): Promise<void> {
     await s3.send(new DeleteObjectCommand({ Bucket: env.S3_BUCKET, Key: key }));
+}
+
+const DELETE_BATCH_SIZE = 1000; // S3's limit per request
+
+export async function deleteObjects(keys: string[]): Promise<void> {
+    for (let i = 0; i < keys.length; i += DELETE_BATCH_SIZE) {
+        const batch = keys.slice(i, i + DELETE_BATCH_SIZE);
+        const { Errors } = await s3.send(
+            new DeleteObjectsCommand({
+                Bucket: env.S3_BUCKET,
+                Delete: { Objects: batch.map((Key) => ({ Key })), Quiet: true },
+            }),
+        );
+        // S3 answers 200 even when some of the deletes failed
+        if (Errors?.length) {
+            throw new Error(`Failed to delete ${Errors.length} objects from storage: ${Errors[0]?.Message}`);
+        }
+    }
 }
