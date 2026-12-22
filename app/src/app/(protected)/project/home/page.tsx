@@ -12,6 +12,9 @@ const projectHomePage = async () => {
     void api.group.mySentInvites.prefetch();
     void api.group.mine.prefetch();
 
+    // awaited, since data arriving mid-render causes a hydration mismatch
+    await api.folder.masters.prefetch();
+
     return (
         <HydrateClient>
             <div className="grid h-full min-h-0 grid-cols-3 grid-rows-[repeat(3,minmax(0,1fr))] gap-4 overflow-hidden p-15">

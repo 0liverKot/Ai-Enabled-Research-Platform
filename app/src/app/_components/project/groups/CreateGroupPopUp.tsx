@@ -14,6 +14,7 @@ const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
     const createMutation = api.group.create.useMutation({
         onSuccess: async () => {
             await utils.group.mine.invalidate()
+            await utils.folder.masters.invalidate()
             onClose()
         },
         onError: (err) => alert(err.message)

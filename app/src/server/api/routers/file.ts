@@ -2,7 +2,7 @@ import { randomUUID } from "crypto";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
-import { requireFileAccess } from "../fileHelpers";
+import { requireFileAccess, requireManageableFile } from "../fileHelpers";
 import { requireFolderAccess } from "../folderHelpers";
 import {
     buildFileKey,
@@ -24,11 +24,13 @@ const fileSelect = {
     uploader: { select: { id: true, name: true, image: true } },
 } as const;
 
+const fileName = z.string().trim().min(1).max(255);
+
 export const fileRouter = createTRPCRouter({
     requestUpload: protectedProcedure
         .input(z.object({
             folderId: z.string(),
-            fileName: z.string().trim().min(1).max(255),
+            fileName,
             contentType: z.string().min(1),
             size: z.number().int().positive().max(MAX_UPLOAD_BYTES),
         }))
@@ -119,14 +121,40 @@ export const fileRouter = createTRPCRouter({
             return { url: await createDownloadUrl({ key: file.storageKey, filename: file.name }) }
         }),
 
+    // storageKey keeps the original name, downloads use the name stored here
+    rename: protectedProcedure
+        .input(z.object({ fileId: z.string(), name: fileName }))
+        .mutation(async ({ ctx, input }) => {
+            const file = await requireManageableFile(ctx.db, input.fileId, ctx.session.user.id)
+
+            return ctx.db.file.update({
+                where: { id: file.id },
+                data: { name: input.name },
+                select: fileSelect,
+            })
+        }),
+
+    move: protectedProcedure
+        .input(z.object({ fileId: z.string(), folderId: z.string() }))
+        .mutation(async ({ ctx, input }) => {
+            const file = await requireManageableFile(ctx.db, input.fileId, ctx.session.user.id)
+            const { folder } = await requireFolderAccess(ctx.db, input.folderId, ctx.session.user.id)
+
+            if (file.groupId !== folder.groupId) {
+                throw new TRPCError({ code: "BAD_REQUEST", message: "Files can't be moved between groups" })
+            }
+
+            return ctx.db.file.update({
+                where: { id: file.id },
+                data: { folderId: folder.id },
+                select: fileSelect,
+            })
+        }),
+
     delete: protectedProcedure
         .input(z.object({ fileId: z.string() }))
         .mutation(async ({ ctx, input }) => {
-            const { file, canDelete } = await requireFileAccess(ctx.db, input.fileId, ctx.session.user.id)
-
-            if (!canDelete) {
-                throw new TRPCError({ code: "FORBIDDEN", message: "Only the uploader or a group admin can delete this file" })
-            }
+            const file = await requireManageableFile(ctx.db, input.fileId, ctx.session.user.id)
 
             // object deleted before the row so a storage failure can be retried
             await deleteObject(file.storageKey)

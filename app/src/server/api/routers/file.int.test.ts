@@ -147,6 +147,63 @@ describe("file router", () => {
     });
 });
 
+describe("renaming and moving files", () => {
+    it("downloads under the new name after a rename", async () => {
+        const { bob, group } = await setup();
+        const file = await uploadFile(bob, group.id);
+        const caller = createTestCaller(bob);
+
+        expect((await caller.file.rename({ fileId: file.id, name: " results.csv " })).name).toBe("results.csv");
+        const res = await fetch((await caller.file.downloadUrl({ fileId: file.id })).url);
+        expect(res.headers.get("content-disposition")).toBe('attachment; filename="results.csv"');
+        expect(await res.text()).toBe("dataset");
+    });
+
+    it("moves a file into another folder, and it still downloads", async () => {
+        const { ada, bob, group } = await setup();
+        const file = await uploadFile(bob, group.id);
+        const caller = createTestCaller(ada);
+        const folder = await caller.folder.create({ parentId: file.folderId, name: "Papers" });
+
+        await caller.file.move({ fileId: file.id, folderId: folder.id });
+
+        expect((await caller.file.list({ folderId: file.folderId })).items).toEqual([]);
+        expect((await caller.file.list({ folderId: folder.id })).items.map((f) => f.id)).toEqual([file.id]);
+        expect((await fetch((await caller.file.downloadUrl({ fileId: file.id })).url)).status).toBe(200);
+    });
+
+    it("won't move a file out of its group or personal space", async () => {
+        const { ada, bob, group } = await setup();
+        const otherGroup = await createGroup({ admin: bob });
+        const shared = await uploadFile(bob, group.id);
+        const personal = await uploadFile(bob);
+        const { file } = createTestCaller(bob);
+
+        for (const [fileId, folderId] of [
+            [shared.id, await masterFolderId(bob, otherGroup.id)],
+            [shared.id, personal.folderId],
+            [personal.id, shared.folderId],
+        ] as const) {
+            await expect(file.move({ fileId, folderId })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+        }
+        await expect(
+            file.move({ fileId: personal.id, folderId: await masterFolderId(ada) }),
+        ).rejects.toMatchObject({ code: "NOT_FOUND" });
+    });
+
+    it("is limited to the uploader and admins", async () => {
+        const { ada, bob, cat, eve, group } = await setup();
+        const { id: fileId, folderId } = await uploadFile(bob, group.id);
+
+        for (const [user, code] of [[cat, "FORBIDDEN"], [eve, "NOT_FOUND"]] as const) {
+            const { file } = createTestCaller(user);
+            await expect(file.rename({ fileId, name: "x" })).rejects.toMatchObject({ code });
+            await expect(file.move({ fileId, folderId })).rejects.toMatchObject({ code });
+        }
+        expect((await createTestCaller(ada).file.rename({ fileId, name: "By Ada" })).name).toBe("By Ada");
+    });
+});
+
 describe("deleteAbandonedUploads", () => {
     const age = (id: string, ms: number) =>
         db.file.update({ where: { id }, data: { createdAt: new Date(Date.now() - ms) } });

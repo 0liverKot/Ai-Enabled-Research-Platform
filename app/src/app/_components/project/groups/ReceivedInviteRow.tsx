@@ -18,6 +18,7 @@ const ReceivedInviteRow = ({invite}: InviteRowProps) => {
         onSuccess: async () => {
             await utils.group.myReceivedInvites.invalidate()
             await utils.group.mine.invalidate()
+            await utils.folder.masters.invalidate()
             router.refresh()
         }
     })

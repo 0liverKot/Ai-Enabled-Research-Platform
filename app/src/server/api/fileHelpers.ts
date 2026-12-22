@@ -26,12 +26,20 @@ export const requireFileAccess = async (db: PrismaClient, fileId: string, userId
 
     if (file.groupId === null) {
         if (file.uploaderId !== userId) throw notFound;
-        return { file, canDelete: true };
+        return { file, canManage: true };
     }
 
     // also applies to the uploader, since leaving the group revokes file access
     const membership = await getMembership(db, file.groupId, userId);
     if (!membership) throw notFound;
 
-    return { file, canDelete: file.uploaderId === userId || membership.role === "ADMIN" };
+    return { file, canManage: file.uploaderId === userId || membership.role === "ADMIN" };
+};
+
+export const requireManageableFile = async (db: PrismaClient, fileId: string, userId: string) => {
+    const { file, canManage } = await requireFileAccess(db, fileId, userId);
+    if (!canManage) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Only the uploader or a group admin can do this" });
+    }
+    return file;
 };
