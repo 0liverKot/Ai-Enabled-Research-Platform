@@ -128,5 +128,27 @@ fi
 
 garage bucket allow --read --write --owner "$S3_BUCKET" --key "$S3_ACCESS_KEY_ID" >/dev/null
 
+# ---------- CORS ----------
+# presigned uploads go straight from the browser to Garage, which is a different origin to the app
+APP_ORIGIN="${BETTER_AUTH_URL:-http://localhost:3000}"
+APP_ORIGIN="${APP_ORIGIN%/}"
+BUCKET_ID=$(garage json-api GetBucketInfo "{\"globalAlias\":\"$S3_BUCKET\"}" 2>/dev/null | sed -nE 's/^  "id": "([0-9a-f]+)".*/\1/p')
+garage json-api UpdateBucket "$(cat <<EOF
+{
+    "id": "$BUCKET_ID",
+    "body": {
+        "corsRules": [{
+            "AllowedOrigin": ["$APP_ORIGIN"],
+            "AllowedMethod": ["PUT", "GET"],
+            "AllowedHeader": ["*"],
+            "ExposeHeader": ["ETag"],
+            "MaxAgeSeconds": 3600
+        }]
+    }
+}
+EOF
+)" >/dev/null
+echo "Browser uploads allowed from $APP_ORIGIN"
+
 echo "Garage ready: S3 API at http://localhost:3900, bucket '$S3_BUCKET'"
 echo "Stop with: kill \$(cat $PID_FILE)"

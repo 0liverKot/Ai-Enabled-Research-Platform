@@ -214,6 +214,18 @@ exports.Prisma.MessageScalarFieldEnum = {
   authorId: 'authorId'
 };
 
+exports.Prisma.FileScalarFieldEnum = {
+  id: 'id',
+  storageKey: 'storageKey',
+  name: 'name',
+  mimeType: 'mimeType',
+  size: 'size',
+  status: 'status',
+  uploaderId: 'uploaderId',
+  groupId: 'groupId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -233,6 +245,11 @@ exports.GroupRole = exports.$Enums.GroupRole = {
   MEMBER: 'MEMBER'
 };
 
+exports.FileStatus = exports.$Enums.FileStatus = {
+  PENDING: 'PENDING',
+  READY: 'READY'
+};
+
 exports.Prisma.ModelName = {
   Post: 'Post',
   User: 'User',
@@ -243,7 +260,8 @@ exports.Prisma.ModelName = {
   GroupMember: 'GroupMember',
   GroupInvitation: 'GroupInvitation',
   Channel: 'Channel',
-  Message: 'Message'
+  Message: 'Message',
+  File: 'File'
 };
 
 /**

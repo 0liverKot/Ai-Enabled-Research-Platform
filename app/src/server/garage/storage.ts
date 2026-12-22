@@ -20,9 +20,12 @@ export function safeFilename(name: string): string {
     return cleaned || "file";
 }
 
-// `groups/{groupId}/files/{fileId}/{name}` fileID ensures uniqueness
-export function buildFileKey(args: { groupId: string; fileId: string; filename: string }): string {
-    return `groups/${args.groupId}/files/${args.fileId}/${safeFilename(args.filename)}`;
+// fileId ensures uniqueness
+export function buildFileKey(
+    args: ({ groupId: string } | { userId: string }) & { fileId: string; filename: string },
+): string {
+    const owner = "groupId" in args ? `groups/${args.groupId}` : `users/${args.userId}`;
+    return `${owner}/files/${args.fileId}/${safeFilename(args.filename)}`;
 }
 
 export async function createUploadUrl(

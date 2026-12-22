@@ -63,6 +63,11 @@ export type Channel = $Result.DefaultSelection<Prisma.$ChannelPayload>
  * 
  */
 export type Message = $Result.DefaultSelection<Prisma.$MessagePayload>
+/**
+ * Model File
+ * 
+ */
+export type File = $Result.DefaultSelection<Prisma.$FilePayload>
 
 /**
  * Enums
@@ -75,11 +80,23 @@ export namespace $Enums {
 
 export type GroupRole = (typeof GroupRole)[keyof typeof GroupRole]
 
+
+export const FileStatus: {
+  PENDING: 'PENDING',
+  READY: 'READY'
+};
+
+export type FileStatus = (typeof FileStatus)[keyof typeof FileStatus]
+
 }
 
 export type GroupRole = $Enums.GroupRole
 
 export const GroupRole: typeof $Enums.GroupRole
+
+export type FileStatus = $Enums.FileStatus
+
+export const FileStatus: typeof $Enums.FileStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -298,6 +315,16 @@ export class PrismaClient<
     * ```
     */
   get message(): Prisma.MessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.file`: Exposes CRUD operations for the **File** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Files
+    * const files = await prisma.file.findMany()
+    * ```
+    */
+  get file(): Prisma.FileDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -748,7 +775,8 @@ export namespace Prisma {
     GroupMember: 'GroupMember',
     GroupInvitation: 'GroupInvitation',
     Channel: 'Channel',
-    Message: 'Message'
+    Message: 'Message',
+    File: 'File'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -767,7 +795,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "post" | "user" | "session" | "account" | "verification" | "group" | "groupMember" | "groupInvitation" | "channel" | "message"
+      modelProps: "post" | "user" | "session" | "account" | "verification" | "group" | "groupMember" | "groupInvitation" | "channel" | "message" | "file"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1511,6 +1539,80 @@ export namespace Prisma {
           }
         }
       }
+      File: {
+        payload: Prisma.$FilePayload<ExtArgs>
+        fields: Prisma.FileFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FileFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FileFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload>
+          }
+          findFirst: {
+            args: Prisma.FileFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FileFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload>
+          }
+          findMany: {
+            args: Prisma.FileFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload>[]
+          }
+          create: {
+            args: Prisma.FileCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload>
+          }
+          createMany: {
+            args: Prisma.FileCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.FileCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload>[]
+          }
+          delete: {
+            args: Prisma.FileDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload>
+          }
+          update: {
+            args: Prisma.FileUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload>
+          }
+          deleteMany: {
+            args: Prisma.FileDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FileUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.FileUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload>[]
+          }
+          upsert: {
+            args: Prisma.FileUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FilePayload>
+          }
+          aggregate: {
+            args: Prisma.FileAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFile>
+          }
+          groupBy: {
+            args: Prisma.FileGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FileGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FileCountArgs<ExtArgs>
+            result: $Utils.Optional<FileCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1617,6 +1719,7 @@ export namespace Prisma {
     groupInvitation?: GroupInvitationOmit
     channel?: ChannelOmit
     message?: MessageOmit
+    file?: FileOmit
   }
 
   /* Types for Logging */
@@ -1701,6 +1804,7 @@ export namespace Prisma {
     accounts: number
     posts: number
     memberships: number
+    files: number
     invitationsReceived: number
     invitationsSent: number
     messages: number
@@ -1713,6 +1817,7 @@ export namespace Prisma {
     accounts?: boolean | UserCountOutputTypeCountAccountsArgs
     posts?: boolean | UserCountOutputTypeCountPostsArgs
     memberships?: boolean | UserCountOutputTypeCountMembershipsArgs
+    files?: boolean | UserCountOutputTypeCountFilesArgs
     invitationsReceived?: boolean | UserCountOutputTypeCountInvitationsReceivedArgs
     invitationsSent?: boolean | UserCountOutputTypeCountInvitationsSentArgs
     messages?: boolean | UserCountOutputTypeCountMessagesArgs
@@ -1762,6 +1867,13 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountFilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FileWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountInvitationsReceivedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: GroupInvitationWhereInput
   }
@@ -1803,12 +1915,14 @@ export namespace Prisma {
     members: number
     invitations: number
     channels: number
+    files: number
   }
 
   export type GroupCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     members?: boolean | GroupCountOutputTypeCountMembersArgs
     invitations?: boolean | GroupCountOutputTypeCountInvitationsArgs
     channels?: boolean | GroupCountOutputTypeCountChannelsArgs
+    files?: boolean | GroupCountOutputTypeCountFilesArgs
   }
 
   // Custom InputTypes
@@ -1841,6 +1955,13 @@ export namespace Prisma {
    */
   export type GroupCountOutputTypeCountChannelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ChannelWhereInput
+  }
+
+  /**
+   * GroupCountOutputType without action
+   */
+  export type GroupCountOutputTypeCountFilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FileWhereInput
   }
 
 
@@ -3121,6 +3242,7 @@ export namespace Prisma {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     posts?: boolean | User$postsArgs<ExtArgs>
     memberships?: boolean | User$membershipsArgs<ExtArgs>
+    files?: boolean | User$filesArgs<ExtArgs>
     invitationsReceived?: boolean | User$invitationsReceivedArgs<ExtArgs>
     invitationsSent?: boolean | User$invitationsSentArgs<ExtArgs>
     messages?: boolean | User$messagesArgs<ExtArgs>
@@ -3165,6 +3287,7 @@ export namespace Prisma {
     accounts?: boolean | User$accountsArgs<ExtArgs>
     posts?: boolean | User$postsArgs<ExtArgs>
     memberships?: boolean | User$membershipsArgs<ExtArgs>
+    files?: boolean | User$filesArgs<ExtArgs>
     invitationsReceived?: boolean | User$invitationsReceivedArgs<ExtArgs>
     invitationsSent?: boolean | User$invitationsSentArgs<ExtArgs>
     messages?: boolean | User$messagesArgs<ExtArgs>
@@ -3182,6 +3305,7 @@ export namespace Prisma {
       accounts: Prisma.$AccountPayload<ExtArgs>[]
       posts: Prisma.$PostPayload<ExtArgs>[]
       memberships: Prisma.$GroupMemberPayload<ExtArgs>[]
+      files: Prisma.$FilePayload<ExtArgs>[]
       invitationsReceived: Prisma.$GroupInvitationPayload<ExtArgs>[]
       invitationsSent: Prisma.$GroupInvitationPayload<ExtArgs>[]
       messages: Prisma.$MessagePayload<ExtArgs>[]
@@ -3594,6 +3718,7 @@ export namespace Prisma {
     accounts<T extends User$accountsArgs<ExtArgs> = {}>(args?: Subset<T, User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     posts<T extends User$postsArgs<ExtArgs> = {}>(args?: Subset<T, User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     memberships<T extends User$membershipsArgs<ExtArgs> = {}>(args?: Subset<T, User$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    files<T extends User$filesArgs<ExtArgs> = {}>(args?: Subset<T, User$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invitationsReceived<T extends User$invitationsReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$invitationsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invitationsSent<T extends User$invitationsSentArgs<ExtArgs> = {}>(args?: Subset<T, User$invitationsSentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     messages<T extends User$messagesArgs<ExtArgs> = {}>(args?: Subset<T, User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4116,6 +4241,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: GroupMemberScalarFieldEnum | GroupMemberScalarFieldEnum[]
+  }
+
+  /**
+   * User.files
+   */
+  export type User$filesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    where?: FileWhereInput
+    orderBy?: FileOrderByWithRelationInput | FileOrderByWithRelationInput[]
+    cursor?: FileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
   }
 
   /**
@@ -7675,6 +7824,7 @@ export namespace Prisma {
     members?: boolean | Group$membersArgs<ExtArgs>
     invitations?: boolean | Group$invitationsArgs<ExtArgs>
     channels?: boolean | Group$channelsArgs<ExtArgs>
+    files?: boolean | Group$filesArgs<ExtArgs>
     _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["group"]>
 
@@ -7701,6 +7851,7 @@ export namespace Prisma {
     members?: boolean | Group$membersArgs<ExtArgs>
     invitations?: boolean | Group$invitationsArgs<ExtArgs>
     channels?: boolean | Group$channelsArgs<ExtArgs>
+    files?: boolean | Group$filesArgs<ExtArgs>
     _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type GroupIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -7712,6 +7863,7 @@ export namespace Prisma {
       members: Prisma.$GroupMemberPayload<ExtArgs>[]
       invitations: Prisma.$GroupInvitationPayload<ExtArgs>[]
       channels: Prisma.$ChannelPayload<ExtArgs>[]
+      files: Prisma.$FilePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8114,6 +8266,7 @@ export namespace Prisma {
     members<T extends Group$membersArgs<ExtArgs> = {}>(args?: Subset<T, Group$membersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invitations<T extends Group$invitationsArgs<ExtArgs> = {}>(args?: Subset<T, Group$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     channels<T extends Group$channelsArgs<ExtArgs> = {}>(args?: Subset<T, Group$channelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    files<T extends Group$filesArgs<ExtArgs> = {}>(args?: Subset<T, Group$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8603,6 +8756,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ChannelScalarFieldEnum | ChannelScalarFieldEnum[]
+  }
+
+  /**
+   * Group.files
+   */
+  export type Group$filesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    where?: FileWhereInput
+    orderBy?: FileOrderByWithRelationInput | FileOrderByWithRelationInput[]
+    cursor?: FileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
   }
 
   /**
@@ -12986,6 +13163,1177 @@ export namespace Prisma {
 
 
   /**
+   * Model File
+   */
+
+  export type AggregateFile = {
+    _count: FileCountAggregateOutputType | null
+    _avg: FileAvgAggregateOutputType | null
+    _sum: FileSumAggregateOutputType | null
+    _min: FileMinAggregateOutputType | null
+    _max: FileMaxAggregateOutputType | null
+  }
+
+  export type FileAvgAggregateOutputType = {
+    size: number | null
+  }
+
+  export type FileSumAggregateOutputType = {
+    size: number | null
+  }
+
+  export type FileMinAggregateOutputType = {
+    id: string | null
+    storageKey: string | null
+    name: string | null
+    mimeType: string | null
+    size: number | null
+    status: $Enums.FileStatus | null
+    uploaderId: string | null
+    groupId: string | null
+    createdAt: Date | null
+  }
+
+  export type FileMaxAggregateOutputType = {
+    id: string | null
+    storageKey: string | null
+    name: string | null
+    mimeType: string | null
+    size: number | null
+    status: $Enums.FileStatus | null
+    uploaderId: string | null
+    groupId: string | null
+    createdAt: Date | null
+  }
+
+  export type FileCountAggregateOutputType = {
+    id: number
+    storageKey: number
+    name: number
+    mimeType: number
+    size: number
+    status: number
+    uploaderId: number
+    groupId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type FileAvgAggregateInputType = {
+    size?: true
+  }
+
+  export type FileSumAggregateInputType = {
+    size?: true
+  }
+
+  export type FileMinAggregateInputType = {
+    id?: true
+    storageKey?: true
+    name?: true
+    mimeType?: true
+    size?: true
+    status?: true
+    uploaderId?: true
+    groupId?: true
+    createdAt?: true
+  }
+
+  export type FileMaxAggregateInputType = {
+    id?: true
+    storageKey?: true
+    name?: true
+    mimeType?: true
+    size?: true
+    status?: true
+    uploaderId?: true
+    groupId?: true
+    createdAt?: true
+  }
+
+  export type FileCountAggregateInputType = {
+    id?: true
+    storageKey?: true
+    name?: true
+    mimeType?: true
+    size?: true
+    status?: true
+    uploaderId?: true
+    groupId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type FileAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which File to aggregate.
+     */
+    where?: FileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Files to fetch.
+     */
+    orderBy?: FileOrderByWithRelationInput | FileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Files from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Files.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Files
+    **/
+    _count?: true | FileCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: FileAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: FileSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FileMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FileMaxAggregateInputType
+  }
+
+  export type GetFileAggregateType<T extends FileAggregateArgs> = {
+        [P in keyof T & keyof AggregateFile]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFile[P]>
+      : GetScalarType<T[P], AggregateFile[P]>
+  }
+
+
+
+
+  export type FileGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FileWhereInput
+    orderBy?: FileOrderByWithAggregationInput | FileOrderByWithAggregationInput[]
+    by: FileScalarFieldEnum[] | FileScalarFieldEnum
+    having?: FileScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FileCountAggregateInputType | true
+    _avg?: FileAvgAggregateInputType
+    _sum?: FileSumAggregateInputType
+    _min?: FileMinAggregateInputType
+    _max?: FileMaxAggregateInputType
+  }
+
+  export type FileGroupByOutputType = {
+    id: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status: $Enums.FileStatus
+    uploaderId: string
+    groupId: string | null
+    createdAt: Date
+    _count: FileCountAggregateOutputType | null
+    _avg: FileAvgAggregateOutputType | null
+    _sum: FileSumAggregateOutputType | null
+    _min: FileMinAggregateOutputType | null
+    _max: FileMaxAggregateOutputType | null
+  }
+
+  type GetFileGroupByPayload<T extends FileGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FileGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FileGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FileGroupByOutputType[P]>
+            : GetScalarType<T[P], FileGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    storageKey?: boolean
+    name?: boolean
+    mimeType?: boolean
+    size?: boolean
+    status?: boolean
+    uploaderId?: boolean
+    groupId?: boolean
+    createdAt?: boolean
+    uploader?: boolean | UserDefaultArgs<ExtArgs>
+    group?: boolean | File$groupArgs<ExtArgs>
+  }, ExtArgs["result"]["file"]>
+
+  export type FileSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    storageKey?: boolean
+    name?: boolean
+    mimeType?: boolean
+    size?: boolean
+    status?: boolean
+    uploaderId?: boolean
+    groupId?: boolean
+    createdAt?: boolean
+    uploader?: boolean | UserDefaultArgs<ExtArgs>
+    group?: boolean | File$groupArgs<ExtArgs>
+  }, ExtArgs["result"]["file"]>
+
+  export type FileSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    storageKey?: boolean
+    name?: boolean
+    mimeType?: boolean
+    size?: boolean
+    status?: boolean
+    uploaderId?: boolean
+    groupId?: boolean
+    createdAt?: boolean
+    uploader?: boolean | UserDefaultArgs<ExtArgs>
+    group?: boolean | File$groupArgs<ExtArgs>
+  }, ExtArgs["result"]["file"]>
+
+  export type FileSelectScalar = {
+    id?: boolean
+    storageKey?: boolean
+    name?: boolean
+    mimeType?: boolean
+    size?: boolean
+    status?: boolean
+    uploaderId?: boolean
+    groupId?: boolean
+    createdAt?: boolean
+  }
+
+  export type FileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "storageKey" | "name" | "mimeType" | "size" | "status" | "uploaderId" | "groupId" | "createdAt", ExtArgs["result"]["file"]>
+  export type FileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    uploader?: boolean | UserDefaultArgs<ExtArgs>
+    group?: boolean | File$groupArgs<ExtArgs>
+  }
+  export type FileIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    uploader?: boolean | UserDefaultArgs<ExtArgs>
+    group?: boolean | File$groupArgs<ExtArgs>
+  }
+  export type FileIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    uploader?: boolean | UserDefaultArgs<ExtArgs>
+    group?: boolean | File$groupArgs<ExtArgs>
+  }
+
+  export type $FilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "File"
+    objects: {
+      uploader: Prisma.$UserPayload<ExtArgs>
+      group: Prisma.$GroupPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      storageKey: string
+      name: string
+      mimeType: string
+      size: number
+      status: $Enums.FileStatus
+      uploaderId: string
+      groupId: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["file"]>
+    composites: {}
+  }
+
+  type FileGetPayload<S extends boolean | null | undefined | FileDefaultArgs> = $Result.GetResult<Prisma.$FilePayload, S>
+
+  type FileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FileFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: FileCountAggregateInputType | true
+    }
+
+  export interface FileDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['File'], meta: { name: 'File' } }
+    /**
+     * Find zero or one File that matches the filter.
+     * @param {FileFindUniqueArgs} args - Arguments to find a File
+     * @example
+     * // Get one File
+     * const file = await prisma.file.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FileFindUniqueArgs>(args: SelectSubset<T, FileFindUniqueArgs<ExtArgs>>): Prisma__FileClient<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one File that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {FileFindUniqueOrThrowArgs} args - Arguments to find a File
+     * @example
+     * // Get one File
+     * const file = await prisma.file.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FileFindUniqueOrThrowArgs>(args: SelectSubset<T, FileFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FileClient<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first File that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FileFindFirstArgs} args - Arguments to find a File
+     * @example
+     * // Get one File
+     * const file = await prisma.file.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FileFindFirstArgs>(args?: SelectSubset<T, FileFindFirstArgs<ExtArgs>>): Prisma__FileClient<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first File that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FileFindFirstOrThrowArgs} args - Arguments to find a File
+     * @example
+     * // Get one File
+     * const file = await prisma.file.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FileFindFirstOrThrowArgs>(args?: SelectSubset<T, FileFindFirstOrThrowArgs<ExtArgs>>): Prisma__FileClient<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Files that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FileFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Files
+     * const files = await prisma.file.findMany()
+     * 
+     * // Get first 10 Files
+     * const files = await prisma.file.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const fileWithIdOnly = await prisma.file.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FileFindManyArgs>(args?: SelectSubset<T, FileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a File.
+     * @param {FileCreateArgs} args - Arguments to create a File.
+     * @example
+     * // Create one File
+     * const File = await prisma.file.create({
+     *   data: {
+     *     // ... data to create a File
+     *   }
+     * })
+     * 
+     */
+    create<T extends FileCreateArgs>(args: SelectSubset<T, FileCreateArgs<ExtArgs>>): Prisma__FileClient<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Files.
+     * @param {FileCreateManyArgs} args - Arguments to create many Files.
+     * @example
+     * // Create many Files
+     * const file = await prisma.file.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FileCreateManyArgs>(args?: SelectSubset<T, FileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Files and returns the data saved in the database.
+     * @param {FileCreateManyAndReturnArgs} args - Arguments to create many Files.
+     * @example
+     * // Create many Files
+     * const file = await prisma.file.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Files and only return the `id`
+     * const fileWithIdOnly = await prisma.file.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends FileCreateManyAndReturnArgs>(args?: SelectSubset<T, FileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a File.
+     * @param {FileDeleteArgs} args - Arguments to delete one File.
+     * @example
+     * // Delete one File
+     * const File = await prisma.file.delete({
+     *   where: {
+     *     // ... filter to delete one File
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FileDeleteArgs>(args: SelectSubset<T, FileDeleteArgs<ExtArgs>>): Prisma__FileClient<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one File.
+     * @param {FileUpdateArgs} args - Arguments to update one File.
+     * @example
+     * // Update one File
+     * const file = await prisma.file.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FileUpdateArgs>(args: SelectSubset<T, FileUpdateArgs<ExtArgs>>): Prisma__FileClient<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Files.
+     * @param {FileDeleteManyArgs} args - Arguments to filter Files to delete.
+     * @example
+     * // Delete a few Files
+     * const { count } = await prisma.file.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FileDeleteManyArgs>(args?: SelectSubset<T, FileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Files.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FileUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Files
+     * const file = await prisma.file.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FileUpdateManyArgs>(args: SelectSubset<T, FileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Files and returns the data updated in the database.
+     * @param {FileUpdateManyAndReturnArgs} args - Arguments to update many Files.
+     * @example
+     * // Update many Files
+     * const file = await prisma.file.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Files and only return the `id`
+     * const fileWithIdOnly = await prisma.file.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends FileUpdateManyAndReturnArgs>(args: SelectSubset<T, FileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one File.
+     * @param {FileUpsertArgs} args - Arguments to update or create a File.
+     * @example
+     * // Update or create a File
+     * const file = await prisma.file.upsert({
+     *   create: {
+     *     // ... data to create a File
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the File we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FileUpsertArgs>(args: SelectSubset<T, FileUpsertArgs<ExtArgs>>): Prisma__FileClient<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Files.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FileCountArgs} args - Arguments to filter Files to count.
+     * @example
+     * // Count the number of Files
+     * const count = await prisma.file.count({
+     *   where: {
+     *     // ... the filter for the Files we want to count
+     *   }
+     * })
+    **/
+    count<T extends FileCountArgs>(
+      args?: Subset<T, FileCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FileCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a File.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FileAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FileAggregateArgs>(args: Subset<T, FileAggregateArgs>): Prisma.PrismaPromise<GetFileAggregateType<T>>
+
+    /**
+     * Group by File.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FileGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FileGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FileGroupByArgs['orderBy'] }
+        : { orderBy?: FileGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FileGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFileGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the File model
+   */
+  readonly fields: FileFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for File.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    uploader<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    group<T extends File$groupArgs<ExtArgs> = {}>(args?: Subset<T, File$groupArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the File model
+   */
+  interface FileFieldRefs {
+    readonly id: FieldRef<"File", 'String'>
+    readonly storageKey: FieldRef<"File", 'String'>
+    readonly name: FieldRef<"File", 'String'>
+    readonly mimeType: FieldRef<"File", 'String'>
+    readonly size: FieldRef<"File", 'Int'>
+    readonly status: FieldRef<"File", 'FileStatus'>
+    readonly uploaderId: FieldRef<"File", 'String'>
+    readonly groupId: FieldRef<"File", 'String'>
+    readonly createdAt: FieldRef<"File", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * File findUnique
+   */
+  export type FileFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    /**
+     * Filter, which File to fetch.
+     */
+    where: FileWhereUniqueInput
+  }
+
+  /**
+   * File findUniqueOrThrow
+   */
+  export type FileFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    /**
+     * Filter, which File to fetch.
+     */
+    where: FileWhereUniqueInput
+  }
+
+  /**
+   * File findFirst
+   */
+  export type FileFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    /**
+     * Filter, which File to fetch.
+     */
+    where?: FileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Files to fetch.
+     */
+    orderBy?: FileOrderByWithRelationInput | FileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Files.
+     */
+    cursor?: FileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Files from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Files.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Files.
+     */
+    distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
+  }
+
+  /**
+   * File findFirstOrThrow
+   */
+  export type FileFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    /**
+     * Filter, which File to fetch.
+     */
+    where?: FileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Files to fetch.
+     */
+    orderBy?: FileOrderByWithRelationInput | FileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Files.
+     */
+    cursor?: FileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Files from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Files.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Files.
+     */
+    distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
+  }
+
+  /**
+   * File findMany
+   */
+  export type FileFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    /**
+     * Filter, which Files to fetch.
+     */
+    where?: FileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Files to fetch.
+     */
+    orderBy?: FileOrderByWithRelationInput | FileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Files.
+     */
+    cursor?: FileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Files from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Files.
+     */
+    skip?: number
+    distinct?: FileScalarFieldEnum | FileScalarFieldEnum[]
+  }
+
+  /**
+   * File create
+   */
+  export type FileCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    /**
+     * The data needed to create a File.
+     */
+    data: XOR<FileCreateInput, FileUncheckedCreateInput>
+  }
+
+  /**
+   * File createMany
+   */
+  export type FileCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Files.
+     */
+    data: FileCreateManyInput | FileCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * File createManyAndReturn
+   */
+  export type FileCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * The data used to create many Files.
+     */
+    data: FileCreateManyInput | FileCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * File update
+   */
+  export type FileUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    /**
+     * The data needed to update a File.
+     */
+    data: XOR<FileUpdateInput, FileUncheckedUpdateInput>
+    /**
+     * Choose, which File to update.
+     */
+    where: FileWhereUniqueInput
+  }
+
+  /**
+   * File updateMany
+   */
+  export type FileUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Files.
+     */
+    data: XOR<FileUpdateManyMutationInput, FileUncheckedUpdateManyInput>
+    /**
+     * Filter which Files to update
+     */
+    where?: FileWhereInput
+    /**
+     * Limit how many Files to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * File updateManyAndReturn
+   */
+  export type FileUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * The data used to update Files.
+     */
+    data: XOR<FileUpdateManyMutationInput, FileUncheckedUpdateManyInput>
+    /**
+     * Filter which Files to update
+     */
+    where?: FileWhereInput
+    /**
+     * Limit how many Files to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * File upsert
+   */
+  export type FileUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    /**
+     * The filter to search for the File to update in case it exists.
+     */
+    where: FileWhereUniqueInput
+    /**
+     * In case the File found by the `where` argument doesn't exist, create a new File with this data.
+     */
+    create: XOR<FileCreateInput, FileUncheckedCreateInput>
+    /**
+     * In case the File was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FileUpdateInput, FileUncheckedUpdateInput>
+  }
+
+  /**
+   * File delete
+   */
+  export type FileDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+    /**
+     * Filter which File to delete.
+     */
+    where: FileWhereUniqueInput
+  }
+
+  /**
+   * File deleteMany
+   */
+  export type FileDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Files to delete
+     */
+    where?: FileWhereInput
+    /**
+     * Limit how many Files to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * File.group
+   */
+  export type File$groupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Group
+     */
+    select?: GroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Group
+     */
+    omit?: GroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupInclude<ExtArgs> | null
+    where?: GroupWhereInput
+  }
+
+  /**
+   * File without action
+   */
+  export type FileDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the File
+     */
+    select?: FileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the File
+     */
+    omit?: FileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FileInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -13122,6 +14470,21 @@ export namespace Prisma {
   export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
 
 
+  export const FileScalarFieldEnum: {
+    id: 'id',
+    storageKey: 'storageKey',
+    name: 'name',
+    mimeType: 'mimeType',
+    size: 'size',
+    status: 'status',
+    uploaderId: 'uploaderId',
+    groupId: 'groupId',
+    createdAt: 'createdAt'
+  };
+
+  export type FileScalarFieldEnum = (typeof FileScalarFieldEnum)[keyof typeof FileScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -13212,6 +14575,34 @@ export namespace Prisma {
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
+
+
+  /**
+   * Reference to a field of type 'FileStatus'
+   */
+  export type EnumFileStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FileStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'FileStatus[]'
+   */
+  export type ListEnumFileStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FileStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
   /**
    * Deep Input Types
    */
@@ -13287,6 +14678,7 @@ export namespace Prisma {
     accounts?: AccountListRelationFilter
     posts?: PostListRelationFilter
     memberships?: GroupMemberListRelationFilter
+    files?: FileListRelationFilter
     invitationsReceived?: GroupInvitationListRelationFilter
     invitationsSent?: GroupInvitationListRelationFilter
     messages?: MessageListRelationFilter
@@ -13306,6 +14698,7 @@ export namespace Prisma {
     accounts?: AccountOrderByRelationAggregateInput
     posts?: PostOrderByRelationAggregateInput
     memberships?: GroupMemberOrderByRelationAggregateInput
+    files?: FileOrderByRelationAggregateInput
     invitationsReceived?: GroupInvitationOrderByRelationAggregateInput
     invitationsSent?: GroupInvitationOrderByRelationAggregateInput
     messages?: MessageOrderByRelationAggregateInput
@@ -13328,6 +14721,7 @@ export namespace Prisma {
     accounts?: AccountListRelationFilter
     posts?: PostListRelationFilter
     memberships?: GroupMemberListRelationFilter
+    files?: FileListRelationFilter
     invitationsReceived?: GroupInvitationListRelationFilter
     invitationsSent?: GroupInvitationListRelationFilter
     messages?: MessageListRelationFilter
@@ -13593,6 +14987,7 @@ export namespace Prisma {
     members?: GroupMemberListRelationFilter
     invitations?: GroupInvitationListRelationFilter
     channels?: ChannelListRelationFilter
+    files?: FileListRelationFilter
   }
 
   export type GroupOrderByWithRelationInput = {
@@ -13602,6 +14997,7 @@ export namespace Prisma {
     members?: GroupMemberOrderByRelationAggregateInput
     invitations?: GroupInvitationOrderByRelationAggregateInput
     channels?: ChannelOrderByRelationAggregateInput
+    files?: FileOrderByRelationAggregateInput
   }
 
   export type GroupWhereUniqueInput = Prisma.AtLeast<{
@@ -13614,6 +15010,7 @@ export namespace Prisma {
     members?: GroupMemberListRelationFilter
     invitations?: GroupInvitationListRelationFilter
     channels?: ChannelListRelationFilter
+    files?: FileListRelationFilter
   }, "id">
 
   export type GroupOrderByWithAggregationInput = {
@@ -13883,6 +15280,86 @@ export namespace Prisma {
     authorId?: StringWithAggregatesFilter<"Message"> | string
   }
 
+  export type FileWhereInput = {
+    AND?: FileWhereInput | FileWhereInput[]
+    OR?: FileWhereInput[]
+    NOT?: FileWhereInput | FileWhereInput[]
+    id?: StringFilter<"File"> | string
+    storageKey?: StringFilter<"File"> | string
+    name?: StringFilter<"File"> | string
+    mimeType?: StringFilter<"File"> | string
+    size?: IntFilter<"File"> | number
+    status?: EnumFileStatusFilter<"File"> | $Enums.FileStatus
+    uploaderId?: StringFilter<"File"> | string
+    groupId?: StringNullableFilter<"File"> | string | null
+    createdAt?: DateTimeFilter<"File"> | Date | string
+    uploader?: XOR<UserScalarRelationFilter, UserWhereInput>
+    group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
+  }
+
+  export type FileOrderByWithRelationInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    name?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    status?: SortOrder
+    uploaderId?: SortOrder
+    groupId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    uploader?: UserOrderByWithRelationInput
+    group?: GroupOrderByWithRelationInput
+  }
+
+  export type FileWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    storageKey?: string
+    AND?: FileWhereInput | FileWhereInput[]
+    OR?: FileWhereInput[]
+    NOT?: FileWhereInput | FileWhereInput[]
+    name?: StringFilter<"File"> | string
+    mimeType?: StringFilter<"File"> | string
+    size?: IntFilter<"File"> | number
+    status?: EnumFileStatusFilter<"File"> | $Enums.FileStatus
+    uploaderId?: StringFilter<"File"> | string
+    groupId?: StringNullableFilter<"File"> | string | null
+    createdAt?: DateTimeFilter<"File"> | Date | string
+    uploader?: XOR<UserScalarRelationFilter, UserWhereInput>
+    group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
+  }, "id" | "storageKey">
+
+  export type FileOrderByWithAggregationInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    name?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    status?: SortOrder
+    uploaderId?: SortOrder
+    groupId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: FileCountOrderByAggregateInput
+    _avg?: FileAvgOrderByAggregateInput
+    _max?: FileMaxOrderByAggregateInput
+    _min?: FileMinOrderByAggregateInput
+    _sum?: FileSumOrderByAggregateInput
+  }
+
+  export type FileScalarWhereWithAggregatesInput = {
+    AND?: FileScalarWhereWithAggregatesInput | FileScalarWhereWithAggregatesInput[]
+    OR?: FileScalarWhereWithAggregatesInput[]
+    NOT?: FileScalarWhereWithAggregatesInput | FileScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"File"> | string
+    storageKey?: StringWithAggregatesFilter<"File"> | string
+    name?: StringWithAggregatesFilter<"File"> | string
+    mimeType?: StringWithAggregatesFilter<"File"> | string
+    size?: IntWithAggregatesFilter<"File"> | number
+    status?: EnumFileStatusWithAggregatesFilter<"File"> | $Enums.FileStatus
+    uploaderId?: StringWithAggregatesFilter<"File"> | string
+    groupId?: StringNullableWithAggregatesFilter<"File"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"File"> | Date | string
+  }
+
   export type PostCreateInput = {
     id?: string
     name: string
@@ -13950,6 +15427,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -13969,6 +15447,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -13988,6 +15467,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -14007,6 +15487,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -14301,6 +15782,7 @@ export namespace Prisma {
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
+    files?: FileCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateInput = {
@@ -14310,6 +15792,7 @@ export namespace Prisma {
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
+    files?: FileUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUpdateInput = {
@@ -14319,6 +15802,7 @@ export namespace Prisma {
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
+    files?: FileUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateInput = {
@@ -14328,6 +15812,7 @@ export namespace Prisma {
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
+    files?: FileUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupCreateManyInput = {
@@ -14573,6 +16058,88 @@ export namespace Prisma {
     authorId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type FileCreateInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    createdAt?: Date | string
+    uploader: UserCreateNestedOneWithoutFilesInput
+    group?: GroupCreateNestedOneWithoutFilesInput
+  }
+
+  export type FileUncheckedCreateInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    uploaderId: string
+    groupId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FileUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploader?: UserUpdateOneRequiredWithoutFilesNestedInput
+    group?: GroupUpdateOneWithoutFilesNestedInput
+  }
+
+  export type FileUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    uploaderId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FileCreateManyInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    uploaderId: string
+    groupId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FileUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FileUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    uploaderId?: StringFieldUpdateOperationsInput | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -14704,6 +16271,12 @@ export namespace Prisma {
     none?: GroupMemberWhereInput
   }
 
+  export type FileListRelationFilter = {
+    every?: FileWhereInput
+    some?: FileWhereInput
+    none?: FileWhereInput
+  }
+
   export type GroupInvitationListRelationFilter = {
     every?: GroupInvitationWhereInput
     some?: GroupInvitationWhereInput
@@ -14740,6 +16313,10 @@ export namespace Prisma {
   }
 
   export type GroupMemberOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FileOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -15109,6 +16686,99 @@ export namespace Prisma {
     authorId?: SortOrder
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type EnumFileStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.FileStatus | EnumFileStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FileStatus[] | ListEnumFileStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FileStatus[] | ListEnumFileStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFileStatusFilter<$PrismaModel> | $Enums.FileStatus
+  }
+
+  export type GroupNullableScalarRelationFilter = {
+    is?: GroupWhereInput | null
+    isNot?: GroupWhereInput | null
+  }
+
+  export type FileCountOrderByAggregateInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    name?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    status?: SortOrder
+    uploaderId?: SortOrder
+    groupId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FileAvgOrderByAggregateInput = {
+    size?: SortOrder
+  }
+
+  export type FileMaxOrderByAggregateInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    name?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    status?: SortOrder
+    uploaderId?: SortOrder
+    groupId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FileMinOrderByAggregateInput = {
+    id?: SortOrder
+    storageKey?: SortOrder
+    name?: SortOrder
+    mimeType?: SortOrder
+    size?: SortOrder
+    status?: SortOrder
+    uploaderId?: SortOrder
+    groupId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type FileSumOrderByAggregateInput = {
+    size?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type EnumFileStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FileStatus | EnumFileStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FileStatus[] | ListEnumFileStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FileStatus[] | ListEnumFileStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFileStatusWithAggregatesFilter<$PrismaModel> | $Enums.FileStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumFileStatusFilter<$PrismaModel>
+    _max?: NestedEnumFileStatusFilter<$PrismaModel>
+  }
+
   export type UserCreateNestedOneWithoutPostsInput = {
     create?: XOR<UserCreateWithoutPostsInput, UserUncheckedCreateWithoutPostsInput>
     connectOrCreate?: UserCreateOrConnectWithoutPostsInput
@@ -15157,6 +16827,13 @@ export namespace Prisma {
     connectOrCreate?: GroupMemberCreateOrConnectWithoutUserInput | GroupMemberCreateOrConnectWithoutUserInput[]
     createMany?: GroupMemberCreateManyUserInputEnvelope
     connect?: GroupMemberWhereUniqueInput | GroupMemberWhereUniqueInput[]
+  }
+
+  export type FileCreateNestedManyWithoutUploaderInput = {
+    create?: XOR<FileCreateWithoutUploaderInput, FileUncheckedCreateWithoutUploaderInput> | FileCreateWithoutUploaderInput[] | FileUncheckedCreateWithoutUploaderInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutUploaderInput | FileCreateOrConnectWithoutUploaderInput[]
+    createMany?: FileCreateManyUploaderInputEnvelope
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
   }
 
   export type GroupInvitationCreateNestedManyWithoutInviteeInput = {
@@ -15220,6 +16897,13 @@ export namespace Prisma {
     connectOrCreate?: GroupMemberCreateOrConnectWithoutUserInput | GroupMemberCreateOrConnectWithoutUserInput[]
     createMany?: GroupMemberCreateManyUserInputEnvelope
     connect?: GroupMemberWhereUniqueInput | GroupMemberWhereUniqueInput[]
+  }
+
+  export type FileUncheckedCreateNestedManyWithoutUploaderInput = {
+    create?: XOR<FileCreateWithoutUploaderInput, FileUncheckedCreateWithoutUploaderInput> | FileCreateWithoutUploaderInput[] | FileUncheckedCreateWithoutUploaderInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutUploaderInput | FileCreateOrConnectWithoutUploaderInput[]
+    createMany?: FileCreateManyUploaderInputEnvelope
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
   }
 
   export type GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput = {
@@ -15319,6 +17003,20 @@ export namespace Prisma {
     update?: GroupMemberUpdateWithWhereUniqueWithoutUserInput | GroupMemberUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: GroupMemberUpdateManyWithWhereWithoutUserInput | GroupMemberUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: GroupMemberScalarWhereInput | GroupMemberScalarWhereInput[]
+  }
+
+  export type FileUpdateManyWithoutUploaderNestedInput = {
+    create?: XOR<FileCreateWithoutUploaderInput, FileUncheckedCreateWithoutUploaderInput> | FileCreateWithoutUploaderInput[] | FileUncheckedCreateWithoutUploaderInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutUploaderInput | FileCreateOrConnectWithoutUploaderInput[]
+    upsert?: FileUpsertWithWhereUniqueWithoutUploaderInput | FileUpsertWithWhereUniqueWithoutUploaderInput[]
+    createMany?: FileCreateManyUploaderInputEnvelope
+    set?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    disconnect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    delete?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    update?: FileUpdateWithWhereUniqueWithoutUploaderInput | FileUpdateWithWhereUniqueWithoutUploaderInput[]
+    updateMany?: FileUpdateManyWithWhereWithoutUploaderInput | FileUpdateManyWithWhereWithoutUploaderInput[]
+    deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
   }
 
   export type GroupInvitationUpdateManyWithoutInviteeNestedInput = {
@@ -15447,6 +17145,20 @@ export namespace Prisma {
     deleteMany?: GroupMemberScalarWhereInput | GroupMemberScalarWhereInput[]
   }
 
+  export type FileUncheckedUpdateManyWithoutUploaderNestedInput = {
+    create?: XOR<FileCreateWithoutUploaderInput, FileUncheckedCreateWithoutUploaderInput> | FileCreateWithoutUploaderInput[] | FileUncheckedCreateWithoutUploaderInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutUploaderInput | FileCreateOrConnectWithoutUploaderInput[]
+    upsert?: FileUpsertWithWhereUniqueWithoutUploaderInput | FileUpsertWithWhereUniqueWithoutUploaderInput[]
+    createMany?: FileCreateManyUploaderInputEnvelope
+    set?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    disconnect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    delete?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    update?: FileUpdateWithWhereUniqueWithoutUploaderInput | FileUpdateWithWhereUniqueWithoutUploaderInput[]
+    updateMany?: FileUpdateManyWithWhereWithoutUploaderInput | FileUpdateManyWithWhereWithoutUploaderInput[]
+    deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
+  }
+
   export type GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput = {
     create?: XOR<GroupInvitationCreateWithoutInviteeInput, GroupInvitationUncheckedCreateWithoutInviteeInput> | GroupInvitationCreateWithoutInviteeInput[] | GroupInvitationUncheckedCreateWithoutInviteeInput[]
     connectOrCreate?: GroupInvitationCreateOrConnectWithoutInviteeInput | GroupInvitationCreateOrConnectWithoutInviteeInput[]
@@ -15570,6 +17282,13 @@ export namespace Prisma {
     connect?: ChannelWhereUniqueInput | ChannelWhereUniqueInput[]
   }
 
+  export type FileCreateNestedManyWithoutGroupInput = {
+    create?: XOR<FileCreateWithoutGroupInput, FileUncheckedCreateWithoutGroupInput> | FileCreateWithoutGroupInput[] | FileUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutGroupInput | FileCreateOrConnectWithoutGroupInput[]
+    createMany?: FileCreateManyGroupInputEnvelope
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+  }
+
   export type GroupMemberUncheckedCreateNestedManyWithoutGroupInput = {
     create?: XOR<GroupMemberCreateWithoutGroupInput, GroupMemberUncheckedCreateWithoutGroupInput> | GroupMemberCreateWithoutGroupInput[] | GroupMemberUncheckedCreateWithoutGroupInput[]
     connectOrCreate?: GroupMemberCreateOrConnectWithoutGroupInput | GroupMemberCreateOrConnectWithoutGroupInput[]
@@ -15589,6 +17308,13 @@ export namespace Prisma {
     connectOrCreate?: ChannelCreateOrConnectWithoutGroupInput | ChannelCreateOrConnectWithoutGroupInput[]
     createMany?: ChannelCreateManyGroupInputEnvelope
     connect?: ChannelWhereUniqueInput | ChannelWhereUniqueInput[]
+  }
+
+  export type FileUncheckedCreateNestedManyWithoutGroupInput = {
+    create?: XOR<FileCreateWithoutGroupInput, FileUncheckedCreateWithoutGroupInput> | FileCreateWithoutGroupInput[] | FileUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutGroupInput | FileCreateOrConnectWithoutGroupInput[]
+    createMany?: FileCreateManyGroupInputEnvelope
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
   }
 
   export type GroupMemberUpdateManyWithoutGroupNestedInput = {
@@ -15633,6 +17359,20 @@ export namespace Prisma {
     deleteMany?: ChannelScalarWhereInput | ChannelScalarWhereInput[]
   }
 
+  export type FileUpdateManyWithoutGroupNestedInput = {
+    create?: XOR<FileCreateWithoutGroupInput, FileUncheckedCreateWithoutGroupInput> | FileCreateWithoutGroupInput[] | FileUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutGroupInput | FileCreateOrConnectWithoutGroupInput[]
+    upsert?: FileUpsertWithWhereUniqueWithoutGroupInput | FileUpsertWithWhereUniqueWithoutGroupInput[]
+    createMany?: FileCreateManyGroupInputEnvelope
+    set?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    disconnect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    delete?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    update?: FileUpdateWithWhereUniqueWithoutGroupInput | FileUpdateWithWhereUniqueWithoutGroupInput[]
+    updateMany?: FileUpdateManyWithWhereWithoutGroupInput | FileUpdateManyWithWhereWithoutGroupInput[]
+    deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
+  }
+
   export type GroupMemberUncheckedUpdateManyWithoutGroupNestedInput = {
     create?: XOR<GroupMemberCreateWithoutGroupInput, GroupMemberUncheckedCreateWithoutGroupInput> | GroupMemberCreateWithoutGroupInput[] | GroupMemberUncheckedCreateWithoutGroupInput[]
     connectOrCreate?: GroupMemberCreateOrConnectWithoutGroupInput | GroupMemberCreateOrConnectWithoutGroupInput[]
@@ -15673,6 +17413,20 @@ export namespace Prisma {
     update?: ChannelUpdateWithWhereUniqueWithoutGroupInput | ChannelUpdateWithWhereUniqueWithoutGroupInput[]
     updateMany?: ChannelUpdateManyWithWhereWithoutGroupInput | ChannelUpdateManyWithWhereWithoutGroupInput[]
     deleteMany?: ChannelScalarWhereInput | ChannelScalarWhereInput[]
+  }
+
+  export type FileUncheckedUpdateManyWithoutGroupNestedInput = {
+    create?: XOR<FileCreateWithoutGroupInput, FileUncheckedCreateWithoutGroupInput> | FileCreateWithoutGroupInput[] | FileUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: FileCreateOrConnectWithoutGroupInput | FileCreateOrConnectWithoutGroupInput[]
+    upsert?: FileUpsertWithWhereUniqueWithoutGroupInput | FileUpsertWithWhereUniqueWithoutGroupInput[]
+    createMany?: FileCreateManyGroupInputEnvelope
+    set?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    disconnect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    delete?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    connect?: FileWhereUniqueInput | FileWhereUniqueInput[]
+    update?: FileUpdateWithWhereUniqueWithoutGroupInput | FileUpdateWithWhereUniqueWithoutGroupInput[]
+    updateMany?: FileUpdateManyWithWhereWithoutGroupInput | FileUpdateManyWithWhereWithoutGroupInput[]
+    deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
   }
 
   export type GroupCreateNestedOneWithoutMembersInput = {
@@ -15865,6 +17619,48 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMessagesInput, UserUpdateWithoutMessagesInput>, UserUncheckedUpdateWithoutMessagesInput>
   }
 
+  export type UserCreateNestedOneWithoutFilesInput = {
+    create?: XOR<UserCreateWithoutFilesInput, UserUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFilesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type GroupCreateNestedOneWithoutFilesInput = {
+    create?: XOR<GroupCreateWithoutFilesInput, GroupUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutFilesInput
+    connect?: GroupWhereUniqueInput
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type EnumFileStatusFieldUpdateOperationsInput = {
+    set?: $Enums.FileStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutFilesNestedInput = {
+    create?: XOR<UserCreateWithoutFilesInput, UserUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFilesInput
+    upsert?: UserUpsertWithoutFilesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFilesInput, UserUpdateWithoutFilesInput>, UserUncheckedUpdateWithoutFilesInput>
+  }
+
+  export type GroupUpdateOneWithoutFilesNestedInput = {
+    create?: XOR<GroupCreateWithoutFilesInput, GroupUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutFilesInput
+    upsert?: GroupUpsertWithoutFilesInput
+    disconnect?: GroupWhereInput | boolean
+    delete?: GroupWhereInput | boolean
+    connect?: GroupWhereUniqueInput
+    update?: XOR<XOR<GroupUpdateToOneWithWhereWithoutFilesInput, GroupUpdateWithoutFilesInput>, GroupUncheckedUpdateWithoutFilesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -16029,6 +17825,50 @@ export namespace Prisma {
     _max?: NestedEnumGroupRoleFilter<$PrismaModel>
   }
 
+  export type NestedEnumFileStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.FileStatus | EnumFileStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FileStatus[] | ListEnumFileStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FileStatus[] | ListEnumFileStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFileStatusFilter<$PrismaModel> | $Enums.FileStatus
+  }
+
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedEnumFileStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FileStatus | EnumFileStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.FileStatus[] | ListEnumFileStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.FileStatus[] | ListEnumFileStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumFileStatusWithAggregatesFilter<$PrismaModel> | $Enums.FileStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumFileStatusFilter<$PrismaModel>
+    _max?: NestedEnumFileStatusFilter<$PrismaModel>
+  }
+
   export type UserCreateWithoutPostsInput = {
     id: string
     name: string
@@ -16040,6 +17880,7 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -16058,6 +17899,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -16092,6 +17934,7 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -16110,6 +17953,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -16228,6 +18072,38 @@ export namespace Prisma {
 
   export type GroupMemberCreateManyUserInputEnvelope = {
     data: GroupMemberCreateManyUserInput | GroupMemberCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FileCreateWithoutUploaderInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    createdAt?: Date | string
+    group?: GroupCreateNestedOneWithoutFilesInput
+  }
+
+  export type FileUncheckedCreateWithoutUploaderInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    groupId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type FileCreateOrConnectWithoutUploaderInput = {
+    where: FileWhereUniqueInput
+    create: XOR<FileCreateWithoutUploaderInput, FileUncheckedCreateWithoutUploaderInput>
+  }
+
+  export type FileCreateManyUploaderInputEnvelope = {
+    data: FileCreateManyUploaderInput | FileCreateManyUploaderInput[]
     skipDuplicates?: boolean
   }
 
@@ -16484,6 +18360,37 @@ export namespace Prisma {
     role?: EnumGroupRoleFilter<"GroupMember"> | $Enums.GroupRole
   }
 
+  export type FileUpsertWithWhereUniqueWithoutUploaderInput = {
+    where: FileWhereUniqueInput
+    update: XOR<FileUpdateWithoutUploaderInput, FileUncheckedUpdateWithoutUploaderInput>
+    create: XOR<FileCreateWithoutUploaderInput, FileUncheckedCreateWithoutUploaderInput>
+  }
+
+  export type FileUpdateWithWhereUniqueWithoutUploaderInput = {
+    where: FileWhereUniqueInput
+    data: XOR<FileUpdateWithoutUploaderInput, FileUncheckedUpdateWithoutUploaderInput>
+  }
+
+  export type FileUpdateManyWithWhereWithoutUploaderInput = {
+    where: FileScalarWhereInput
+    data: XOR<FileUpdateManyMutationInput, FileUncheckedUpdateManyWithoutUploaderInput>
+  }
+
+  export type FileScalarWhereInput = {
+    AND?: FileScalarWhereInput | FileScalarWhereInput[]
+    OR?: FileScalarWhereInput[]
+    NOT?: FileScalarWhereInput | FileScalarWhereInput[]
+    id?: StringFilter<"File"> | string
+    storageKey?: StringFilter<"File"> | string
+    name?: StringFilter<"File"> | string
+    mimeType?: StringFilter<"File"> | string
+    size?: IntFilter<"File"> | number
+    status?: EnumFileStatusFilter<"File"> | $Enums.FileStatus
+    uploaderId?: StringFilter<"File"> | string
+    groupId?: StringNullableFilter<"File"> | string | null
+    createdAt?: DateTimeFilter<"File"> | Date | string
+  }
+
   export type GroupInvitationUpsertWithWhereUniqueWithoutInviteeInput = {
     where: GroupInvitationWhereUniqueInput
     update: XOR<GroupInvitationUpdateWithoutInviteeInput, GroupInvitationUncheckedUpdateWithoutInviteeInput>
@@ -16611,6 +18518,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -16629,6 +18537,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -16663,6 +18572,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -16681,6 +18591,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -16699,6 +18610,7 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -16717,6 +18629,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -16751,6 +18664,7 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -16769,6 +18683,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -16852,6 +18767,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type FileCreateWithoutGroupInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    createdAt?: Date | string
+    uploader: UserCreateNestedOneWithoutFilesInput
+  }
+
+  export type FileUncheckedCreateWithoutGroupInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    uploaderId: string
+    createdAt?: Date | string
+  }
+
+  export type FileCreateOrConnectWithoutGroupInput = {
+    where: FileWhereUniqueInput
+    create: XOR<FileCreateWithoutGroupInput, FileUncheckedCreateWithoutGroupInput>
+  }
+
+  export type FileCreateManyGroupInputEnvelope = {
+    data: FileCreateManyGroupInput | FileCreateManyGroupInput[]
+    skipDuplicates?: boolean
+  }
+
   export type GroupMemberUpsertWithWhereUniqueWithoutGroupInput = {
     where: GroupMemberWhereUniqueInput
     update: XOR<GroupMemberUpdateWithoutGroupInput, GroupMemberUncheckedUpdateWithoutGroupInput>
@@ -16900,12 +18847,29 @@ export namespace Prisma {
     data: XOR<ChannelUpdateManyMutationInput, ChannelUncheckedUpdateManyWithoutGroupInput>
   }
 
+  export type FileUpsertWithWhereUniqueWithoutGroupInput = {
+    where: FileWhereUniqueInput
+    update: XOR<FileUpdateWithoutGroupInput, FileUncheckedUpdateWithoutGroupInput>
+    create: XOR<FileCreateWithoutGroupInput, FileUncheckedCreateWithoutGroupInput>
+  }
+
+  export type FileUpdateWithWhereUniqueWithoutGroupInput = {
+    where: FileWhereUniqueInput
+    data: XOR<FileUpdateWithoutGroupInput, FileUncheckedUpdateWithoutGroupInput>
+  }
+
+  export type FileUpdateManyWithWhereWithoutGroupInput = {
+    where: FileScalarWhereInput
+    data: XOR<FileUpdateManyMutationInput, FileUncheckedUpdateManyWithoutGroupInput>
+  }
+
   export type GroupCreateWithoutMembersInput = {
     id?: string
     name: string
     description?: string | null
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
+    files?: FileCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutMembersInput = {
@@ -16914,6 +18878,7 @@ export namespace Prisma {
     description?: string | null
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
+    files?: FileUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutMembersInput = {
@@ -16932,6 +18897,7 @@ export namespace Prisma {
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -16950,6 +18916,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -16979,6 +18946,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
+    files?: FileUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutMembersInput = {
@@ -16987,6 +18955,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
+    files?: FileUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutMembershipsInput = {
@@ -17011,6 +18980,7 @@ export namespace Prisma {
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -17029,6 +18999,7 @@ export namespace Prisma {
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -17042,6 +19013,7 @@ export namespace Prisma {
     description?: string | null
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
+    files?: FileCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutInvitationsInput = {
@@ -17050,6 +19022,7 @@ export namespace Prisma {
     description?: string | null
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
+    files?: FileUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutInvitationsInput = {
@@ -17069,6 +19042,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
@@ -17087,6 +19061,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
@@ -17110,6 +19085,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
@@ -17128,6 +19104,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
@@ -17156,6 +19133,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
+    files?: FileUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutInvitationsInput = {
@@ -17164,6 +19142,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
+    files?: FileUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutInvitationsReceivedInput = {
@@ -17189,6 +19168,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
@@ -17207,6 +19187,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
@@ -17236,6 +19217,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
@@ -17254,6 +19236,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
@@ -17290,6 +19273,7 @@ export namespace Prisma {
     description?: string | null
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
+    files?: FileCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutChannelsInput = {
@@ -17298,6 +19282,7 @@ export namespace Prisma {
     description?: string | null
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
+    files?: FileUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutChannelsInput = {
@@ -17317,6 +19302,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -17335,6 +19321,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -17358,6 +19345,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
@@ -17376,6 +19364,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
@@ -17420,6 +19409,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
+    files?: FileUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutChannelsInput = {
@@ -17428,6 +19418,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
+    files?: FileUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutDmsAsUserOneInput = {
@@ -17453,6 +19444,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -17471,6 +19463,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -17500,6 +19493,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
@@ -17518,6 +19512,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
@@ -17561,6 +19556,7 @@ export namespace Prisma {
     accounts?: AccountCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
@@ -17579,6 +19575,7 @@ export namespace Prisma {
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
     memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
@@ -17644,6 +19641,7 @@ export namespace Prisma {
     accounts?: AccountUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
@@ -17662,10 +19660,155 @@ export namespace Prisma {
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
     memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+  }
+
+  export type UserCreateWithoutFilesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
+    messages?: MessageCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+  }
+
+  export type UserUncheckedCreateWithoutFilesInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+    messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+  }
+
+  export type UserCreateOrConnectWithoutFilesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutFilesInput, UserUncheckedCreateWithoutFilesInput>
+  }
+
+  export type GroupCreateWithoutFilesInput = {
+    id?: string
+    name: string
+    description?: string | null
+    members?: GroupMemberCreateNestedManyWithoutGroupInput
+    invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
+    channels?: ChannelCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupUncheckedCreateWithoutFilesInput = {
+    id?: string
+    name: string
+    description?: string | null
+    members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
+    invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
+    channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupCreateOrConnectWithoutFilesInput = {
+    where: GroupWhereUniqueInput
+    create: XOR<GroupCreateWithoutFilesInput, GroupUncheckedCreateWithoutFilesInput>
+  }
+
+  export type UserUpsertWithoutFilesInput = {
+    update: XOR<UserUpdateWithoutFilesInput, UserUncheckedUpdateWithoutFilesInput>
+    create: XOR<UserCreateWithoutFilesInput, UserUncheckedCreateWithoutFilesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutFilesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutFilesInput, UserUncheckedUpdateWithoutFilesInput>
+  }
+
+  export type UserUpdateWithoutFilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
+    messages?: MessageUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutFilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+  }
+
+  export type GroupUpsertWithoutFilesInput = {
+    update: XOR<GroupUpdateWithoutFilesInput, GroupUncheckedUpdateWithoutFilesInput>
+    create: XOR<GroupCreateWithoutFilesInput, GroupUncheckedCreateWithoutFilesInput>
+    where?: GroupWhereInput
+  }
+
+  export type GroupUpdateToOneWithWhereWithoutFilesInput = {
+    where?: GroupWhereInput
+    data: XOR<GroupUpdateWithoutFilesInput, GroupUncheckedUpdateWithoutFilesInput>
+  }
+
+  export type GroupUpdateWithoutFilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    members?: GroupMemberUpdateManyWithoutGroupNestedInput
+    invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
+    channels?: ChannelUpdateManyWithoutGroupNestedInput
+  }
+
+  export type GroupUncheckedUpdateWithoutFilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
+    invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
+    channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type SessionCreateManyUserInput = {
@@ -17703,6 +19846,17 @@ export namespace Prisma {
   export type GroupMemberCreateManyUserInput = {
     groupId: string
     role?: $Enums.GroupRole
+  }
+
+  export type FileCreateManyUploaderInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    groupId?: string | null
+    createdAt?: Date | string
   }
 
   export type GroupInvitationCreateManyInviteeInput = {
@@ -17857,6 +20011,39 @@ export namespace Prisma {
     role?: EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
   }
 
+  export type FileUpdateWithoutUploaderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    group?: GroupUpdateOneWithoutFilesNestedInput
+  }
+
+  export type FileUncheckedUpdateWithoutUploaderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FileUncheckedUpdateManyWithoutUploaderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type GroupInvitationUpdateWithoutInviteeInput = {
     id?: StringFieldUpdateOperationsInput | string
     message?: NullableStringFieldUpdateOperationsInput | string | null
@@ -18006,6 +20193,17 @@ export namespace Prisma {
     userTwoId?: string | null
   }
 
+  export type FileCreateManyGroupInput = {
+    id?: string
+    storageKey: string
+    name: string
+    mimeType: string
+    size: number
+    status?: $Enums.FileStatus
+    uploaderId: string
+    createdAt?: Date | string
+  }
+
   export type GroupMemberUpdateWithoutGroupInput = {
     role?: EnumGroupRoleFieldUpdateOperationsInput | $Enums.GroupRole
     user?: UserUpdateOneRequiredWithoutMembershipsNestedInput
@@ -18072,6 +20270,39 @@ export namespace Prisma {
     isDM?: BoolFieldUpdateOperationsInput | boolean
     userOneId?: NullableStringFieldUpdateOperationsInput | string | null
     userTwoId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type FileUpdateWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploader?: UserUpdateOneRequiredWithoutFilesNestedInput
+  }
+
+  export type FileUncheckedUpdateWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    uploaderId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FileUncheckedUpdateManyWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    storageKey?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    size?: IntFieldUpdateOperationsInput | number
+    status?: EnumFileStatusFieldUpdateOperationsInput | $Enums.FileStatus
+    uploaderId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MessageCreateManyChannelInput = {

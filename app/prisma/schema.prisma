@@ -39,6 +39,7 @@ model User {
     accounts            Account[]
     posts               Post[]
     memberships         GroupMember[]
+    files               File[]
     invitationsReceived GroupInvitation[] @relation("InvitationRecipient")
     invitationsSent     GroupInvitation[] @relation("InvitationSender")
     messages Message[]
@@ -101,6 +102,7 @@ model Group {
     members     GroupMember[]
     invitations GroupInvitation[]
     channels Channel[]
+    files File[]
 }
 
 enum GroupRole {
@@ -169,3 +171,27 @@ model Message {
 
     @@index([channelId, createdAt])
 }
+
+enum FileStatus {
+    PENDING
+    READY
+}
+
+model File {
+    id String @id @default(cuid())
+    storageKey String @unique
+    name String
+    mimeType String
+    size Int
+    status FileStatus @default(PENDING)
+    uploaderId String 
+    groupId String?
+    createdAt DateTime @default(now())
+
+    uploader User @relation(fields: [uploaderId], references: [id])
+    group Group? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+    @@index([groupId, createdAt])
+    @@index([uploaderId, createdAt])
+}
+
