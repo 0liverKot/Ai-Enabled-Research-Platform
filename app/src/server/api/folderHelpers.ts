@@ -30,17 +30,18 @@ export const requireFolderAccess = async (db: PrismaClient, folderId: string, us
 
     if (folder.groupId === null) {
         if (folder.ownerId !== userId) throw notFound;
-        return { folder, canManage: true };
+        return { folder, canManage: true, isAdmin: false };
     }
 
     const membership = await getMembership(db, folder.groupId, userId);
     if (!membership) throw notFound;
 
-    return { folder, canManage: folder.createdById === userId || membership.role === "ADMIN" };
+    const isAdmin = membership.role === "ADMIN";
+    return { folder, canManage: isAdmin || folder.createdById === userId, isAdmin };
 };
 
 export const requireManageableFolder = async (db: PrismaClient, folderId: string, userId: string) => {
-    const { folder, canManage } = await requireFolderAccess(db, folderId, userId);
+    const { folder, canManage, isAdmin } = await requireFolderAccess(db, folderId, userId);
 
     if (folder.masterKey !== null) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Master folders can't be changed" });
@@ -48,7 +49,7 @@ export const requireManageableFolder = async (db: PrismaClient, folderId: string
     if (!canManage) {
         throw new TRPCError({ code: "FORBIDDEN", message: "Only the folder's creator or a group admin can do this" });
     }
-    return folder;
+    return { folder, isAdmin };
 };
 
 export const isSameSpace = (a: Folder, b: Folder) => a.groupId === b.groupId && a.ownerId === b.ownerId;

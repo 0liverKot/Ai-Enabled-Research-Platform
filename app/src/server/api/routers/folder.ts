@@ -95,7 +95,7 @@ export const folderRouter = createTRPCRouter({
     rename: protectedProcedure
         .input(z.object({ folderId: z.string(), name: folderName }))
         .mutation(async ({ ctx, input }) => {
-            const folder = await requireManageableFolder(ctx.db, input.folderId, ctx.session.user.id)
+            const { folder } = await requireManageableFolder(ctx.db, input.folderId, ctx.session.user.id)
 
             return ctx.db.folder.update({
                 where: { id: folder.id },
@@ -107,7 +107,7 @@ export const folderRouter = createTRPCRouter({
     move: protectedProcedure
         .input(z.object({ folderId: z.string(), parentId: z.string() }))
         .mutation(async ({ ctx, input }) => {
-            const folder = await requireManageableFolder(ctx.db, input.folderId, ctx.session.user.id)
+            const { folder } = await requireManageableFolder(ctx.db, input.folderId, ctx.session.user.id)
             const { folder: parent } = await requireFolderAccess(ctx.db, input.parentId, ctx.session.user.id)
 
             if (!isSameSpace(folder, parent)) {
@@ -132,12 +132,21 @@ export const folderRouter = createTRPCRouter({
     delete: protectedProcedure
         .input(z.object({ folderId: z.string() }))
         .mutation(async ({ ctx, input }) => {
-            const folder = await requireManageableFolder(ctx.db, input.folderId, ctx.session.user.id)
+            const userId = ctx.session.user.id
+            const { folder, isAdmin } = await requireManageableFolder(ctx.db, input.folderId, userId)
 
             const files = await ctx.db.file.findMany({
                 where: { folderId: { in: await getSubtreeIds(ctx.db, folder) } },
-                select: { storageKey: true },
+                select: { storageKey: true, uploaderId: true },
             })
+
+            if (!isAdmin && files.some((file) => file.uploaderId !== userId)) {
+                throw new TRPCError({
+                    code: "FORBIDDEN",
+                    message: "Only a group admin can delete a folder containing other people's files",
+                })
+            }
+
             await deleteObjects(files.map((file) => file.storageKey))
 
             await ctx.db.folder.deleteMany({ where: { id: folder.id } })

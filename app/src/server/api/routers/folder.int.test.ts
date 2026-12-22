@@ -152,14 +152,43 @@ describe("folder router", () => {
         expect(results.map((r) => r.status).sort()).toEqual(["fulfilled", "rejected"]);
     });
 
+    it("won't let the creator delete a folder with other people's files, at any depth", async () => {
+        const { ada, bob, cat, master } = await setup();
+        const a = await create(bob, master, "A");
+        const b = await create(bob, a.id, "B");
+        await uploadTo(bob, a.id);
+        const catsFile = await uploadTo(cat, b.id);
+
+        await expect(createTestCaller(bob).folder.delete({ folderId: a.id })).rejects.toMatchObject({ code: "FORBIDDEN" });
+        expect(await statObject(catsFile.storageKey)).not.toBeNull();
+        expect(await db.file.count()).toBe(2);
+
+        await createTestCaller(ada).folder.delete({ folderId: a.id });
+        expect(await db.file.count()).toBe(0);
+        expect(await statObject(catsFile.storageKey)).toBeNull();
+    });
+
+    it("lets the creator delete a folder holding only their own files", async () => {
+        const { bob, master } = await setup();
+        const personal = await masterFolderId(bob);
+
+        for (const parentId of [master, personal]) {
+            const { id: folderId } = await create(bob, parentId, "Mine");
+            const file = await uploadTo(bob, folderId);
+            await createTestCaller(bob).folder.delete({ folderId });
+            expect(await statObject(file.storageKey)).toBeNull();
+        }
+        expect(await db.file.count()).toBe(0);
+    });
+
     it("deletes everything inside, including stored objects", async () => {
-        const { bob, cat, master } = await setup();
+        const { ada, bob, cat, master } = await setup();
         const a = await create(bob, master, "A");
         const b = await create(cat, a.id, "B");
         const files = [await uploadTo(bob, a.id), await uploadTo(cat, b.id)];
         const kept = await uploadTo(bob, master);
 
-        await createTestCaller(bob).folder.delete({ folderId: a.id });
+        await createTestCaller(ada).folder.delete({ folderId: a.id });
 
         for (const { storageKey } of files) expect(await statObject(storageKey)).toBeNull();
         expect(await statObject(kept.storageKey)).not.toBeNull();
