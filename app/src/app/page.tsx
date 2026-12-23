@@ -7,7 +7,7 @@ const Page = async () => {
         redirect("/auth/sign-in")
         }
         else {
-            redirect("/project/chat")
+            redirect("/project/home")
         }
 }
 

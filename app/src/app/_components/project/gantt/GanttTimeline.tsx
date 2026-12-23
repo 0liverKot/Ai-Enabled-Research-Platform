@@ -101,6 +101,7 @@ const GanttTimeline = ({
     return (
         <div
             ref={scrollRef}
+            data-gantt-scroll
             onScroll={(e) => {
                 scrollLeftRef.current = e.currentTarget.scrollLeft;
             }}

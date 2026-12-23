@@ -56,7 +56,7 @@ const SignInForm = ({className}: SignInFormProps) => {
                 setFormError("Something went wrong. Please try again")
             }
         } else {
-            redirect("/project/chat")
+            redirect("/project/home")
         }
     }
 

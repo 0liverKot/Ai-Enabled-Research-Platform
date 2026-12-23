@@ -11,13 +11,6 @@ type TasksOverviewProps = {
     currentUserId: string;
 };
 
-type Scope = "mine" | "everyone";
-
-const SCOPES: { id: Scope; label: string }[] = [
-    { id: "mine", label: "My tasks" },
-    { id: "everyone", label: "Everyone's" },
-];
-
 const DAYS_BEFORE = 4;
 const DAYS_SHOWN = 21;
 const MAX_COLLAPSED = 6;
@@ -33,7 +26,6 @@ const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ?
 const TasksOverview = ({ className, currentUserId }: TasksOverviewProps) => {
     // the server can't know the user's local date, so the chart is dated after mounting
     const [today, setToday] = useState<number | null>(null);
-    const [scope, setScope] = useState<Scope>("mine");
     const [showAll, setShowAll] = useState(false);
 
     useEffect(() => {
@@ -53,19 +45,21 @@ const TasksOverview = ({ className, currentUserId }: TasksOverviewProps) => {
         charts.map((chart) => t.gantt.list({ groupId: chart.id, ...range }, { enabled: today !== null })),
     );
 
-    const allTasks = queries.flatMap((query, index) =>
-        (query.data ?? []).map((task) => ({
-            id: task.id,
-            name: task.name,
-            start: toDay(task.startDate),
-            end: toDay(task.endDate),
-            source: charts[index]!.name,
-            href: task.groupId === null ? undefined : `/project/chat/${task.groupId}/gantt`,
-            isMine: task.groupId === null || task.assignees.some((assignee) => assignee.id === currentUserId),
-        })),
-    );
-    const tasks = allTasks
-        .filter((task) => scope === "everyone" || task.isMine)
+    const tasks = queries
+        .flatMap((query, index) =>
+            (query.data ?? [])
+                .filter(
+                    (task) => task.groupId === null || task.assignees.some((assignee) => assignee.id === currentUserId),
+                )
+                .map((task) => ({
+                    id: task.id,
+                    name: task.name,
+                    start: toDay(task.startDate),
+                    end: toDay(task.endDate),
+                    source: charts[index]!.name,
+                    href: task.groupId === null ? undefined : `/project/chat/${task.groupId}/gantt`,
+                })),
+        )
         .sort(compareTasks(today ?? 0));
     const visibleTasks = showAll ? tasks : tasks.slice(0, MAX_COLLAPSED);
 
@@ -99,27 +93,10 @@ const TasksOverview = ({ className, currentUserId }: TasksOverviewProps) => {
                     </h1>
                 )}
 
-                <div className="flex flex-col items-end gap-2">
+                <div>
                     <h2 id="tasks-heading" className="sr-only">
-                        Tasks
+                        Your tasks
                     </h2>
-                    {groups.length > 0 && (
-                        <div role="group" aria-label="Tasks to show" className="border-plate-line flex border">
-                            {SCOPES.map(({ id, label }) => (
-                                <button
-                                    key={id}
-                                    type="button"
-                                    aria-pressed={scope === id}
-                                    onClick={() => setScope(id)}
-                                    className={`focus-visible:outline-signal h-8 px-3 text-sm font-semibold transition-colors focus-visible:outline-2 ${
-                                        scope === id ? "bg-text-inverted text-ink" : "text-plate-muted hover:bg-plate-elapsed"
-                                    }`}
-                                >
-                                    {label}
-                                </button>
-                            ))}
-                        </div>
-                    )}
                     <p className="text-plate-muted text-sm" aria-live="polite">
                         {!isPending && !isError && tasks.length > 0 && `${runningCount} in progress, ${upcomingCount} coming up`}
                     </p>

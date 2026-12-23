@@ -2,13 +2,13 @@
 
 import { usePathname } from "next/navigation";
 import { useMyGroups } from "./groups/useMyGroups";
-import { CalendarIcon, FolderIcon, GroupsIcon, HomeIcon, MessagesIcon } from "./Icons";
+import { CalendarIcon, FolderIcon, GanttIcon, HomeIcon, MessagesIcon } from "./Icons";
 import MainSideBarElement from "./MainSideBarElement";
 
 const PAGES = [
     { label: "Home", href: "/project/home", Icon: HomeIcon },
-    { label: "Group chats", href: "/project/chat", Icon: GroupsIcon },
     { label: "Messages", href: "/project/messages", Icon: MessagesIcon },
+    { label: "Chart", href: "/project/chart", Icon: GanttIcon },
     { label: "Calendar", href: "/project/calendar", Icon: CalendarIcon },
     { label: "Files", href: "/project/files", Icon: FolderIcon },
 ];
@@ -27,8 +27,7 @@ const MainSideBarNav = () => {
     const { groups } = useMyGroups();
 
     const groupIndex = groups.findIndex((group) => isWithin(pathname, `/project/chat/${group.id}`));
-    // an open group is marked on its own entry instead of on "Group chats"
-    const pageIndex = groupIndex === -1 ? PAGES.findIndex((page) => isWithin(pathname, page.href)) : -1;
+    const pageIndex = PAGES.findIndex((page) => isWithin(pathname, page.href));
 
     const getMarker = () => {
         if (groupIndex !== -1) return { top: GROUPS_TOP + groupIndex * GROUP_HEIGHT, height: GROUP_HEIGHT };

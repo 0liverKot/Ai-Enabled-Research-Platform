@@ -20,7 +20,6 @@ const createIcon = (path: string) => {
 };
 
 export const HomeIcon = createIcon("M3 11 12 3.5 21 11M5.5 9v11.5h13V9M10 20.5V14h4v6.5");
-export const GroupsIcon = createIcon("M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 20.5V18a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2.5M4.5 5.5a3 3 0 0 0 0 5M19.5 5.5a3 3 0 0 1 0 5");
 export const MessagesIcon = createIcon("M3.5 4.5h17v12H11l-5 4v-4H3.5ZM8 9h8M8 12.5h5");
 export const CalendarIcon = createIcon("M3.5 5.5h17v15h-17ZM3.5 10h17M8 3v5M16 3v5M8 14h3");
 export const FolderIcon = createIcon("M3 5h6.5l2 2.5H21v12H3Z");

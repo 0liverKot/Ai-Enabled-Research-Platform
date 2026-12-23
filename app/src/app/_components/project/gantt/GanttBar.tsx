@@ -1,10 +1,12 @@
-import type { KeyboardEvent, PointerEvent } from "react";
+import type { CSSProperties, KeyboardEvent, PointerEvent, SyntheticEvent } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { dragRange, formatDay, toDay, type DayRange, type DragMode } from "~/app/lib/days";
 import type { GanttTask } from "./GanttChart";
 
 // movement (px) below this still counts as a click
 const CLICK_TOLERANCE_PX = 4;
+// matches px-2 on the name, plus a pixel for rounding
+const NAME_PADDING_PX = 17;
 
 type GanttBarProps = {
     task: GanttTask;
@@ -36,6 +38,27 @@ const GanttBar = ({ task, rangeStart, dayWidth, canManage, onOpen, onReschedule 
 
     const { start, end } = preview ?? saved;
     const width = (end - start + 1) * dayWidth;
+    const nameRef = useRef<HTMLSpanElement>(null);
+    const [nameWidth, setNameWidth] = useState(0);
+    useLayoutEffect(() => {
+        // an inline element's width covers all of its text, even while the button around it truncates
+        setNameWidth(Math.ceil(nameRef.current?.getBoundingClientRect().width ?? 0));
+    }, [task.name]);
+    const expandedWidth = nameWidth + NAME_PADDING_PX;
+    const isTruncated = expandedWidth > width;
+
+    // how far left the expanded name moves to stay on screen
+    const [shift, setShift] = useState(0);
+    const updateShift = (e: SyntheticEvent<HTMLButtonElement>) => {
+        const chart = e.currentTarget.closest("[data-gantt-scroll]");
+        if (!chart) return;
+        const room = chart.getBoundingClientRect().left + chart.clientWidth - e.currentTarget.getBoundingClientRect().left;
+        setShift(Math.max(0, expandedWidth - room));
+    };
+
+    const textColor = getTextColor(task.color);
+    const extensionColor = `color-mix(in srgb, ${task.color} 75%, ${textColor === "#ffffff" ? "black" : "white"})`;
+
     const handleWidth = Math.min(8, width / 4);
     const dates = `${formatDate(start)} – ${formatDate(end)}`;
 
@@ -86,48 +109,69 @@ const GanttBar = ({ task, rangeStart, dayWidth, canManage, onOpen, onReschedule 
     };
 
     return (
-        <button
-            type="button"
-            title={`${task.name}\n${dates}`}
-            aria-label={`${task.name}, ${dates}`}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={cancelDrag}
-            onKeyDown={handleKeyDown}
-            onClick={handleClick}
-            className={`focus-visible:outline-accent-main absolute top-2 h-8 overflow-clip rounded-md text-left text-sm shadow-sm select-none focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                canManage ? "cursor-grab touch-none active:cursor-grabbing" : "cursor-pointer"
-            } ${preview ? "opacity-80 shadow-lg" : "hover:brightness-95"}`}
-            style={{
-                left: (start - rangeStart) * dayWidth,
-                width,
-                backgroundColor: task.color,
-                color: getTextColor(task.color),
-            }}
-        >
-            {/* sticky so the name stays readable when the bar's start is scrolled out of view */}
-            {width >= 40 && (
-                <span className="pointer-events-none sticky left-60 inline-block max-w-full truncate px-3 align-top leading-8">
+        <>
+            <button
+                type="button"
+                title={`${task.name}\n${dates}`}
+                aria-label={`${task.name}, ${dates}`}
+                onPointerEnter={updateShift}
+                onFocus={updateShift}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={cancelDrag}
+                onKeyDown={handleKeyDown}
+                onClick={handleClick}
+                className={`peer focus-visible:outline-accent-main absolute top-2 h-8 overflow-clip rounded-md text-left text-sm shadow-sm select-none focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                    canManage ? "cursor-grab touch-none active:cursor-grabbing" : "cursor-pointer"
+                } ${preview ? "opacity-80 shadow-lg" : "hover:brightness-95"}`}
+                style={{
+                    left: (start - rangeStart) * dayWidth,
+                    width,
+                    backgroundColor: task.color,
+                    color: textColor,
+                }}
+            >
+                {/* sticky so the name stays readable when the bar's start is scrolled out of view */}
+                <span className="pointer-events-none sticky left-60 inline-block max-w-full truncate px-2 align-top leading-8">
+                    <span ref={nameRef}>{task.name}</span>
+                </span>
+
+                {canManage && (
+                    <>
+                        <span
+                            data-mode="start"
+                            className="absolute inset-y-0 left-0 cursor-ew-resize hover:bg-black/20"
+                            style={{ width: handleWidth }}
+                        />
+                        <span
+                            data-mode="end"
+                            className="absolute inset-y-0 right-0 cursor-ew-resize hover:bg-black/20"
+                            style={{ width: handleWidth }}
+                        />
+                    </>
+                )}
+            </button>
+
+            {/* the part beyond the bar is a different shade, so its real end stays visible */}
+            {isTruncated && !preview && (
+                <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2 h-8 w-(--width) overflow-clip rounded-md px-2 text-sm leading-8 whitespace-nowrap opacity-0 peer-hover:w-(--expanded-width) peer-hover:opacity-100 peer-focus-visible:w-(--expanded-width) peer-focus-visible:opacity-100 motion-safe:transition-[width,opacity] motion-safe:duration-200"
+                    style={
+                        {
+                            "--width": `${width}px`,
+                            "--expanded-width": `${expandedWidth}px`,
+                            left: (start - rangeStart) * dayWidth - shift,
+                            color: textColor,
+                            background: `linear-gradient(to right, ${extensionColor} ${shift}px, ${task.color} ${shift}px ${shift + width}px, ${extensionColor} ${shift + width}px)`,
+                        } as CSSProperties
+                    }
+                >
                     {task.name}
                 </span>
             )}
-
-            {canManage && (
-                <>
-                    <span
-                        data-mode="start"
-                        className="absolute inset-y-0 left-0 cursor-ew-resize hover:bg-black/20"
-                        style={{ width: handleWidth }}
-                    />
-                    <span
-                        data-mode="end"
-                        className="absolute inset-y-0 right-0 cursor-ew-resize hover:bg-black/20"
-                        style={{ width: handleWidth }}
-                    />
-                </>
-            )}
-        </button>
+        </>
     );
 };
 

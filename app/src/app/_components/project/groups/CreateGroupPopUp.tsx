@@ -1,14 +1,17 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import TextField from "../../ui/TextField";
 import { api } from "~/trpc/react";
-import { primaryButton, secondaryButton } from "./buttonStyles";
-import GroupDialog from "./GroupDialog";
+import { useDismiss } from "./useDismiss";
 
 type CreateGroupPopUpProps = {
     onClose: () => void;
 };
 
 const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
+    
+    const ref = useRef<HTMLDivElement>(null)
+    
     const utils = api.useUtils()
     const createMutation = api.group.create.useMutation({
         onSuccess: async () => {
@@ -20,68 +23,85 @@ const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
 
     const [groupName, setGroupName] = useState("")
     const [groupDescription, setGroupDescription] = useState("")
-    const [nameError, setNameError] = useState<string | null>(null)
 
-    const createGroup = (e: FormEvent) => {
-        e.preventDefault()
+    const createGroup = () => {
+        if (!groupName.trim()) return
 
         const trimmedName = groupName.trim()
         const trimmedDescription = groupDescription.trim()
-        if (!trimmedName) {
-            setNameError("Give the group a name")
-            return
-        }
-
         createMutation.mutate({
             name: trimmedName,
             description: trimmedDescription === "" ? undefined : trimmedDescription
         })
     }
 
-    return (
-        <GroupDialog title="Create a group" onClose={onClose}>
-            <form noValidate onSubmit={createGroup} className="flex flex-col gap-1">
-                <TextField
-                    id="group-name"
-                    label="Name"
-                    className="font-medium"
-                    maxLength={50}
-                    autoFocus
-                    error={nameError}
-                    value={groupName}
-                    onChange={(e) => {
-                        setGroupName(e.target.value)
-                        setNameError(null)
-                    }}
-                />
-                <TextField
-                    id="group-description"
-                    label="Description (optional)"
-                    className="font-medium"
-                    multiline
-                    maxLength={250}
-                    value={groupDescription}
-                    onChange={(e) => setGroupDescription(e.target.value)}
-                />
+    useDismiss(ref, onClose)
 
-                <p className="text-text-muted text-sm">
-                    You can invite people from Invitations once the group exists. Group images are coming soon.
-                </p>
-
-                {createMutation.error && (
-                    <p role="alert" className="mt-2 text-sm text-red-700">{createMutation.error.message}</p>
-                )}
-
-                <div className="mt-5 flex justify-end gap-2">
-                    <button type="button" className={secondaryButton} onClick={onClose}>
-                        Cancel
-                    </button>
-                    <button type="submit" className={primaryButton} disabled={createMutation.isPending}>
-                        {createMutation.isPending ? "Creating" : "Create group"}
+    // rendered in body, outside the home page's own font
+    return createPortal(
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+            <div ref={ref} className="relative flex h-1/2 w-1/2 flex-col overflow-hidden rounded-xl border-t-6 border-accent-main bg-primary-main p-10 shadow-xl">
+                <div className="flex justify-between">
+                    <h2 className="text-xl underline">Create a group</h2>
+                    <button className="text-xl hover:scale-105" type="button" onClick={onClose}>
+                        X
                     </button>
                 </div>
-            </form>
-        </GroupDialog>
+
+                <div className="flex flex-row h-full w-full gap-4 mt-4">
+                    <div className="flex flex-col bg-primary-secondary h-full w-1/2 p-2 rounded-md">
+                        <TextField
+                            id="group-name"
+                            label="Group Name:"
+                            className="mt-2 text-text-muted"
+                            value={groupName}
+                            onChange={(e) => setGroupName(e.target.value)}
+                        />
+
+                        <label className="text-text-muted">
+                            Group Description
+                            <label className="text-sm">{" (optional)"}</label>
+                            :
+                        </label>
+                        <TextField
+                            id="group-description"
+                            label=""
+                            className="min-h-0 flex-1"
+                            multiline
+                            value={groupDescription}
+                            onChange={(e) => setGroupDescription(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="flex flex-col w-1/2 gap-2">
+                        <div className="text-text-muted bg-primary-secondary h-1/2 rounded-md">
+                            Add an Image
+                        </div>
+                        
+                        <div className="text-text-muted bg-primary-secondary h-1/4">
+                            Invite Users
+                        </div>
+
+                        {createMutation.error && (
+                            <span role="alert" className="text-sm text-red-500">{createMutation.error.message}</span>
+                        )}
+
+                        <button 
+                        type="button"
+                        disabled={createMutation.isPending}
+                        className="bg-accent-main rounded-md w-1/2 h-10 text-text-accent-secondary m-auto hover:scale-105"
+                        onClick={createGroup}
+                        >
+                            Create Group
+                        </button>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>,
+        document.body,
     );
 };
 
