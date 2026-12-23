@@ -47,6 +47,8 @@ model User {
   messages            Message[]
   dmsAsUserOne        Channel[]         @relation("DMUserOne")
   dmsAsUserTwo        Channel[]         @relation("DMUserTwo")
+  createdGanttTasks   GanttTask[]       @relation("GanttTaskCreator")
+  assignedGanttTasks  GanttTask[]       @relation("GanttTaskAssignees")
 
   @@unique([email])
   @@map("user")
@@ -106,6 +108,7 @@ model Group {
   channels    Channel[]
   files       File[]
   folders     Folder[]
+  ganttTasks  GanttTask[]
 }
 
 enum GroupRole {
@@ -222,4 +225,24 @@ model Folder {
   @@unique([parentId, name])
   @@index([groupId])
   @@index([ownerId])
+}
+
+// personal to its creator when groupId is null
+model GanttTask {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  color       String
+  startDate   DateTime @db.Date
+  endDate     DateTime @db.Date
+  groupId     String?
+  createdById String
+  createdAt   DateTime @default(now())
+
+  group     Group? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  createdBy User   @relation("GanttTaskCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  assignees User[] @relation("GanttTaskAssignees")
+
+  @@index([groupId, startDate])
+  @@index([createdById])
 }

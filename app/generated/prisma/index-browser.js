@@ -238,6 +238,18 @@ exports.Prisma.FolderScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.GanttTaskScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  color: 'color',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  groupId: 'groupId',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -274,7 +286,8 @@ exports.Prisma.ModelName = {
   Channel: 'Channel',
   Message: 'Message',
   File: 'File',
-  Folder: 'Folder'
+  Folder: 'Folder',
+  GanttTask: 'GanttTask'
 };
 
 /**

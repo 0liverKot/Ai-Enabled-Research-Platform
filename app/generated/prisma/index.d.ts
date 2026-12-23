@@ -73,6 +73,11 @@ export type File = $Result.DefaultSelection<Prisma.$FilePayload>
  * 
  */
 export type Folder = $Result.DefaultSelection<Prisma.$FolderPayload>
+/**
+ * Model GanttTask
+ * 
+ */
+export type GanttTask = $Result.DefaultSelection<Prisma.$GanttTaskPayload>
 
 /**
  * Enums
@@ -340,6 +345,16 @@ export class PrismaClient<
     * ```
     */
   get folder(): Prisma.FolderDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.ganttTask`: Exposes CRUD operations for the **GanttTask** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more GanttTasks
+    * const ganttTasks = await prisma.ganttTask.findMany()
+    * ```
+    */
+  get ganttTask(): Prisma.GanttTaskDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -792,7 +807,8 @@ export namespace Prisma {
     Channel: 'Channel',
     Message: 'Message',
     File: 'File',
-    Folder: 'Folder'
+    Folder: 'Folder',
+    GanttTask: 'GanttTask'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -811,7 +827,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "post" | "user" | "session" | "account" | "verification" | "group" | "groupMember" | "groupInvitation" | "channel" | "message" | "file" | "folder"
+      modelProps: "post" | "user" | "session" | "account" | "verification" | "group" | "groupMember" | "groupInvitation" | "channel" | "message" | "file" | "folder" | "ganttTask"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1703,6 +1719,80 @@ export namespace Prisma {
           }
         }
       }
+      GanttTask: {
+        payload: Prisma.$GanttTaskPayload<ExtArgs>
+        fields: Prisma.GanttTaskFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GanttTaskFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GanttTaskFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload>
+          }
+          findFirst: {
+            args: Prisma.GanttTaskFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GanttTaskFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload>
+          }
+          findMany: {
+            args: Prisma.GanttTaskFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload>[]
+          }
+          create: {
+            args: Prisma.GanttTaskCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload>
+          }
+          createMany: {
+            args: Prisma.GanttTaskCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.GanttTaskCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload>[]
+          }
+          delete: {
+            args: Prisma.GanttTaskDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload>
+          }
+          update: {
+            args: Prisma.GanttTaskUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload>
+          }
+          deleteMany: {
+            args: Prisma.GanttTaskDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GanttTaskUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.GanttTaskUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload>[]
+          }
+          upsert: {
+            args: Prisma.GanttTaskUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GanttTaskPayload>
+          }
+          aggregate: {
+            args: Prisma.GanttTaskAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGanttTask>
+          }
+          groupBy: {
+            args: Prisma.GanttTaskGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GanttTaskGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GanttTaskCountArgs<ExtArgs>
+            result: $Utils.Optional<GanttTaskCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1811,6 +1901,7 @@ export namespace Prisma {
     message?: MessageOmit
     file?: FileOmit
     folder?: FolderOmit
+    ganttTask?: GanttTaskOmit
   }
 
   /* Types for Logging */
@@ -1903,6 +1994,8 @@ export namespace Prisma {
     messages: number
     dmsAsUserOne: number
     dmsAsUserTwo: number
+    createdGanttTasks: number
+    assignedGanttTasks: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1918,6 +2011,8 @@ export namespace Prisma {
     messages?: boolean | UserCountOutputTypeCountMessagesArgs
     dmsAsUserOne?: boolean | UserCountOutputTypeCountDmsAsUserOneArgs
     dmsAsUserTwo?: boolean | UserCountOutputTypeCountDmsAsUserTwoArgs
+    createdGanttTasks?: boolean | UserCountOutputTypeCountCreatedGanttTasksArgs
+    assignedGanttTasks?: boolean | UserCountOutputTypeCountAssignedGanttTasksArgs
   }
 
   // Custom InputTypes
@@ -2015,6 +2110,20 @@ export namespace Prisma {
     where?: ChannelWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCreatedGanttTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GanttTaskWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAssignedGanttTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GanttTaskWhereInput
+  }
+
 
   /**
    * Count Type GroupCountOutputType
@@ -2026,6 +2135,7 @@ export namespace Prisma {
     channels: number
     files: number
     folders: number
+    ganttTasks: number
   }
 
   export type GroupCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2034,6 +2144,7 @@ export namespace Prisma {
     channels?: boolean | GroupCountOutputTypeCountChannelsArgs
     files?: boolean | GroupCountOutputTypeCountFilesArgs
     folders?: boolean | GroupCountOutputTypeCountFoldersArgs
+    ganttTasks?: boolean | GroupCountOutputTypeCountGanttTasksArgs
   }
 
   // Custom InputTypes
@@ -2080,6 +2191,13 @@ export namespace Prisma {
    */
   export type GroupCountOutputTypeCountFoldersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FolderWhereInput
+  }
+
+  /**
+   * GroupCountOutputType without action
+   */
+  export type GroupCountOutputTypeCountGanttTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GanttTaskWhereInput
   }
 
 
@@ -2151,6 +2269,37 @@ export namespace Prisma {
    */
   export type FolderCountOutputTypeCountFilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FileWhereInput
+  }
+
+
+  /**
+   * Count Type GanttTaskCountOutputType
+   */
+
+  export type GanttTaskCountOutputType = {
+    assignees: number
+  }
+
+  export type GanttTaskCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    assignees?: boolean | GanttTaskCountOutputTypeCountAssigneesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * GanttTaskCountOutputType without action
+   */
+  export type GanttTaskCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTaskCountOutputType
+     */
+    select?: GanttTaskCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * GanttTaskCountOutputType without action
+   */
+  export type GanttTaskCountOutputTypeCountAssigneesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserWhereInput
   }
 
 
@@ -3408,6 +3557,8 @@ export namespace Prisma {
     messages?: boolean | User$messagesArgs<ExtArgs>
     dmsAsUserOne?: boolean | User$dmsAsUserOneArgs<ExtArgs>
     dmsAsUserTwo?: boolean | User$dmsAsUserTwoArgs<ExtArgs>
+    createdGanttTasks?: boolean | User$createdGanttTasksArgs<ExtArgs>
+    assignedGanttTasks?: boolean | User$assignedGanttTasksArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -3455,6 +3606,8 @@ export namespace Prisma {
     messages?: boolean | User$messagesArgs<ExtArgs>
     dmsAsUserOne?: boolean | User$dmsAsUserOneArgs<ExtArgs>
     dmsAsUserTwo?: boolean | User$dmsAsUserTwoArgs<ExtArgs>
+    createdGanttTasks?: boolean | User$createdGanttTasksArgs<ExtArgs>
+    assignedGanttTasks?: boolean | User$assignedGanttTasksArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3475,6 +3628,8 @@ export namespace Prisma {
       messages: Prisma.$MessagePayload<ExtArgs>[]
       dmsAsUserOne: Prisma.$ChannelPayload<ExtArgs>[]
       dmsAsUserTwo: Prisma.$ChannelPayload<ExtArgs>[]
+      createdGanttTasks: Prisma.$GanttTaskPayload<ExtArgs>[]
+      assignedGanttTasks: Prisma.$GanttTaskPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -3890,6 +4045,8 @@ export namespace Prisma {
     messages<T extends User$messagesArgs<ExtArgs> = {}>(args?: Subset<T, User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dmsAsUserOne<T extends User$dmsAsUserOneArgs<ExtArgs> = {}>(args?: Subset<T, User$dmsAsUserOneArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dmsAsUserTwo<T extends User$dmsAsUserTwoArgs<ExtArgs> = {}>(args?: Subset<T, User$dmsAsUserTwoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    createdGanttTasks<T extends User$createdGanttTasksArgs<ExtArgs> = {}>(args?: Subset<T, User$createdGanttTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    assignedGanttTasks<T extends User$assignedGanttTasksArgs<ExtArgs> = {}>(args?: Subset<T, User$assignedGanttTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4599,6 +4756,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ChannelScalarFieldEnum | ChannelScalarFieldEnum[]
+  }
+
+  /**
+   * User.createdGanttTasks
+   */
+  export type User$createdGanttTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    where?: GanttTaskWhereInput
+    orderBy?: GanttTaskOrderByWithRelationInput | GanttTaskOrderByWithRelationInput[]
+    cursor?: GanttTaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GanttTaskScalarFieldEnum | GanttTaskScalarFieldEnum[]
+  }
+
+  /**
+   * User.assignedGanttTasks
+   */
+  export type User$assignedGanttTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    where?: GanttTaskWhereInput
+    orderBy?: GanttTaskOrderByWithRelationInput | GanttTaskOrderByWithRelationInput[]
+    cursor?: GanttTaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GanttTaskScalarFieldEnum | GanttTaskScalarFieldEnum[]
   }
 
   /**
@@ -8040,6 +8245,7 @@ export namespace Prisma {
     channels?: boolean | Group$channelsArgs<ExtArgs>
     files?: boolean | Group$filesArgs<ExtArgs>
     folders?: boolean | Group$foldersArgs<ExtArgs>
+    ganttTasks?: boolean | Group$ganttTasksArgs<ExtArgs>
     _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["group"]>
 
@@ -8068,6 +8274,7 @@ export namespace Prisma {
     channels?: boolean | Group$channelsArgs<ExtArgs>
     files?: boolean | Group$filesArgs<ExtArgs>
     folders?: boolean | Group$foldersArgs<ExtArgs>
+    ganttTasks?: boolean | Group$ganttTasksArgs<ExtArgs>
     _count?: boolean | GroupCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type GroupIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8081,6 +8288,7 @@ export namespace Prisma {
       channels: Prisma.$ChannelPayload<ExtArgs>[]
       files: Prisma.$FilePayload<ExtArgs>[]
       folders: Prisma.$FolderPayload<ExtArgs>[]
+      ganttTasks: Prisma.$GanttTaskPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8485,6 +8693,7 @@ export namespace Prisma {
     channels<T extends Group$channelsArgs<ExtArgs> = {}>(args?: Subset<T, Group$channelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     files<T extends Group$filesArgs<ExtArgs> = {}>(args?: Subset<T, Group$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     folders<T extends Group$foldersArgs<ExtArgs> = {}>(args?: Subset<T, Group$foldersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ganttTasks<T extends Group$ganttTasksArgs<ExtArgs> = {}>(args?: Subset<T, Group$ganttTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9022,6 +9231,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: FolderScalarFieldEnum | FolderScalarFieldEnum[]
+  }
+
+  /**
+   * Group.ganttTasks
+   */
+  export type Group$ganttTasksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    where?: GanttTaskWhereInput
+    orderBy?: GanttTaskOrderByWithRelationInput | GanttTaskOrderByWithRelationInput[]
+    cursor?: GanttTaskWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GanttTaskScalarFieldEnum | GanttTaskScalarFieldEnum[]
   }
 
   /**
@@ -15852,6 +16085,1173 @@ export namespace Prisma {
 
 
   /**
+   * Model GanttTask
+   */
+
+  export type AggregateGanttTask = {
+    _count: GanttTaskCountAggregateOutputType | null
+    _min: GanttTaskMinAggregateOutputType | null
+    _max: GanttTaskMaxAggregateOutputType | null
+  }
+
+  export type GanttTaskMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    color: string | null
+    startDate: Date | null
+    endDate: Date | null
+    groupId: string | null
+    createdById: string | null
+    createdAt: Date | null
+  }
+
+  export type GanttTaskMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    color: string | null
+    startDate: Date | null
+    endDate: Date | null
+    groupId: string | null
+    createdById: string | null
+    createdAt: Date | null
+  }
+
+  export type GanttTaskCountAggregateOutputType = {
+    id: number
+    name: number
+    description: number
+    color: number
+    startDate: number
+    endDate: number
+    groupId: number
+    createdById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type GanttTaskMinAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    color?: true
+    startDate?: true
+    endDate?: true
+    groupId?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type GanttTaskMaxAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    color?: true
+    startDate?: true
+    endDate?: true
+    groupId?: true
+    createdById?: true
+    createdAt?: true
+  }
+
+  export type GanttTaskCountAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    color?: true
+    startDate?: true
+    endDate?: true
+    groupId?: true
+    createdById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type GanttTaskAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GanttTask to aggregate.
+     */
+    where?: GanttTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GanttTasks to fetch.
+     */
+    orderBy?: GanttTaskOrderByWithRelationInput | GanttTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GanttTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GanttTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GanttTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned GanttTasks
+    **/
+    _count?: true | GanttTaskCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GanttTaskMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GanttTaskMaxAggregateInputType
+  }
+
+  export type GetGanttTaskAggregateType<T extends GanttTaskAggregateArgs> = {
+        [P in keyof T & keyof AggregateGanttTask]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGanttTask[P]>
+      : GetScalarType<T[P], AggregateGanttTask[P]>
+  }
+
+
+
+
+  export type GanttTaskGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GanttTaskWhereInput
+    orderBy?: GanttTaskOrderByWithAggregationInput | GanttTaskOrderByWithAggregationInput[]
+    by: GanttTaskScalarFieldEnum[] | GanttTaskScalarFieldEnum
+    having?: GanttTaskScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GanttTaskCountAggregateInputType | true
+    _min?: GanttTaskMinAggregateInputType
+    _max?: GanttTaskMaxAggregateInputType
+  }
+
+  export type GanttTaskGroupByOutputType = {
+    id: string
+    name: string
+    description: string | null
+    color: string
+    startDate: Date
+    endDate: Date
+    groupId: string | null
+    createdById: string
+    createdAt: Date
+    _count: GanttTaskCountAggregateOutputType | null
+    _min: GanttTaskMinAggregateOutputType | null
+    _max: GanttTaskMaxAggregateOutputType | null
+  }
+
+  type GetGanttTaskGroupByPayload<T extends GanttTaskGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GanttTaskGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GanttTaskGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GanttTaskGroupByOutputType[P]>
+            : GetScalarType<T[P], GanttTaskGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GanttTaskSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    color?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    groupId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    group?: boolean | GanttTask$groupArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    assignees?: boolean | GanttTask$assigneesArgs<ExtArgs>
+    _count?: boolean | GanttTaskCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ganttTask"]>
+
+  export type GanttTaskSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    color?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    groupId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    group?: boolean | GanttTask$groupArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ganttTask"]>
+
+  export type GanttTaskSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    color?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    groupId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+    group?: boolean | GanttTask$groupArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["ganttTask"]>
+
+  export type GanttTaskSelectScalar = {
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    color?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    groupId?: boolean
+    createdById?: boolean
+    createdAt?: boolean
+  }
+
+  export type GanttTaskOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "color" | "startDate" | "endDate" | "groupId" | "createdById" | "createdAt", ExtArgs["result"]["ganttTask"]>
+  export type GanttTaskInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    group?: boolean | GanttTask$groupArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+    assignees?: boolean | GanttTask$assigneesArgs<ExtArgs>
+    _count?: boolean | GanttTaskCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type GanttTaskIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    group?: boolean | GanttTask$groupArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type GanttTaskIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    group?: boolean | GanttTask$groupArgs<ExtArgs>
+    createdBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $GanttTaskPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GanttTask"
+    objects: {
+      group: Prisma.$GroupPayload<ExtArgs> | null
+      createdBy: Prisma.$UserPayload<ExtArgs>
+      assignees: Prisma.$UserPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      description: string | null
+      color: string
+      startDate: Date
+      endDate: Date
+      groupId: string | null
+      createdById: string
+      createdAt: Date
+    }, ExtArgs["result"]["ganttTask"]>
+    composites: {}
+  }
+
+  type GanttTaskGetPayload<S extends boolean | null | undefined | GanttTaskDefaultArgs> = $Result.GetResult<Prisma.$GanttTaskPayload, S>
+
+  type GanttTaskCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<GanttTaskFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: GanttTaskCountAggregateInputType | true
+    }
+
+  export interface GanttTaskDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GanttTask'], meta: { name: 'GanttTask' } }
+    /**
+     * Find zero or one GanttTask that matches the filter.
+     * @param {GanttTaskFindUniqueArgs} args - Arguments to find a GanttTask
+     * @example
+     * // Get one GanttTask
+     * const ganttTask = await prisma.ganttTask.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GanttTaskFindUniqueArgs>(args: SelectSubset<T, GanttTaskFindUniqueArgs<ExtArgs>>): Prisma__GanttTaskClient<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one GanttTask that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {GanttTaskFindUniqueOrThrowArgs} args - Arguments to find a GanttTask
+     * @example
+     * // Get one GanttTask
+     * const ganttTask = await prisma.ganttTask.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GanttTaskFindUniqueOrThrowArgs>(args: SelectSubset<T, GanttTaskFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GanttTaskClient<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first GanttTask that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GanttTaskFindFirstArgs} args - Arguments to find a GanttTask
+     * @example
+     * // Get one GanttTask
+     * const ganttTask = await prisma.ganttTask.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GanttTaskFindFirstArgs>(args?: SelectSubset<T, GanttTaskFindFirstArgs<ExtArgs>>): Prisma__GanttTaskClient<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first GanttTask that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GanttTaskFindFirstOrThrowArgs} args - Arguments to find a GanttTask
+     * @example
+     * // Get one GanttTask
+     * const ganttTask = await prisma.ganttTask.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GanttTaskFindFirstOrThrowArgs>(args?: SelectSubset<T, GanttTaskFindFirstOrThrowArgs<ExtArgs>>): Prisma__GanttTaskClient<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more GanttTasks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GanttTaskFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all GanttTasks
+     * const ganttTasks = await prisma.ganttTask.findMany()
+     * 
+     * // Get first 10 GanttTasks
+     * const ganttTasks = await prisma.ganttTask.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const ganttTaskWithIdOnly = await prisma.ganttTask.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends GanttTaskFindManyArgs>(args?: SelectSubset<T, GanttTaskFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a GanttTask.
+     * @param {GanttTaskCreateArgs} args - Arguments to create a GanttTask.
+     * @example
+     * // Create one GanttTask
+     * const GanttTask = await prisma.ganttTask.create({
+     *   data: {
+     *     // ... data to create a GanttTask
+     *   }
+     * })
+     * 
+     */
+    create<T extends GanttTaskCreateArgs>(args: SelectSubset<T, GanttTaskCreateArgs<ExtArgs>>): Prisma__GanttTaskClient<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many GanttTasks.
+     * @param {GanttTaskCreateManyArgs} args - Arguments to create many GanttTasks.
+     * @example
+     * // Create many GanttTasks
+     * const ganttTask = await prisma.ganttTask.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GanttTaskCreateManyArgs>(args?: SelectSubset<T, GanttTaskCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many GanttTasks and returns the data saved in the database.
+     * @param {GanttTaskCreateManyAndReturnArgs} args - Arguments to create many GanttTasks.
+     * @example
+     * // Create many GanttTasks
+     * const ganttTask = await prisma.ganttTask.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many GanttTasks and only return the `id`
+     * const ganttTaskWithIdOnly = await prisma.ganttTask.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends GanttTaskCreateManyAndReturnArgs>(args?: SelectSubset<T, GanttTaskCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a GanttTask.
+     * @param {GanttTaskDeleteArgs} args - Arguments to delete one GanttTask.
+     * @example
+     * // Delete one GanttTask
+     * const GanttTask = await prisma.ganttTask.delete({
+     *   where: {
+     *     // ... filter to delete one GanttTask
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GanttTaskDeleteArgs>(args: SelectSubset<T, GanttTaskDeleteArgs<ExtArgs>>): Prisma__GanttTaskClient<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one GanttTask.
+     * @param {GanttTaskUpdateArgs} args - Arguments to update one GanttTask.
+     * @example
+     * // Update one GanttTask
+     * const ganttTask = await prisma.ganttTask.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GanttTaskUpdateArgs>(args: SelectSubset<T, GanttTaskUpdateArgs<ExtArgs>>): Prisma__GanttTaskClient<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more GanttTasks.
+     * @param {GanttTaskDeleteManyArgs} args - Arguments to filter GanttTasks to delete.
+     * @example
+     * // Delete a few GanttTasks
+     * const { count } = await prisma.ganttTask.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GanttTaskDeleteManyArgs>(args?: SelectSubset<T, GanttTaskDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GanttTasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GanttTaskUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many GanttTasks
+     * const ganttTask = await prisma.ganttTask.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GanttTaskUpdateManyArgs>(args: SelectSubset<T, GanttTaskUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GanttTasks and returns the data updated in the database.
+     * @param {GanttTaskUpdateManyAndReturnArgs} args - Arguments to update many GanttTasks.
+     * @example
+     * // Update many GanttTasks
+     * const ganttTask = await prisma.ganttTask.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more GanttTasks and only return the `id`
+     * const ganttTaskWithIdOnly = await prisma.ganttTask.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends GanttTaskUpdateManyAndReturnArgs>(args: SelectSubset<T, GanttTaskUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one GanttTask.
+     * @param {GanttTaskUpsertArgs} args - Arguments to update or create a GanttTask.
+     * @example
+     * // Update or create a GanttTask
+     * const ganttTask = await prisma.ganttTask.upsert({
+     *   create: {
+     *     // ... data to create a GanttTask
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the GanttTask we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GanttTaskUpsertArgs>(args: SelectSubset<T, GanttTaskUpsertArgs<ExtArgs>>): Prisma__GanttTaskClient<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of GanttTasks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GanttTaskCountArgs} args - Arguments to filter GanttTasks to count.
+     * @example
+     * // Count the number of GanttTasks
+     * const count = await prisma.ganttTask.count({
+     *   where: {
+     *     // ... the filter for the GanttTasks we want to count
+     *   }
+     * })
+    **/
+    count<T extends GanttTaskCountArgs>(
+      args?: Subset<T, GanttTaskCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GanttTaskCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a GanttTask.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GanttTaskAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GanttTaskAggregateArgs>(args: Subset<T, GanttTaskAggregateArgs>): Prisma.PrismaPromise<GetGanttTaskAggregateType<T>>
+
+    /**
+     * Group by GanttTask.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GanttTaskGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GanttTaskGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GanttTaskGroupByArgs['orderBy'] }
+        : { orderBy?: GanttTaskGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GanttTaskGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGanttTaskGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the GanttTask model
+   */
+  readonly fields: GanttTaskFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for GanttTask.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GanttTaskClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    group<T extends GanttTask$groupArgs<ExtArgs> = {}>(args?: Subset<T, GanttTask$groupArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    assignees<T extends GanttTask$assigneesArgs<ExtArgs> = {}>(args?: Subset<T, GanttTask$assigneesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the GanttTask model
+   */
+  interface GanttTaskFieldRefs {
+    readonly id: FieldRef<"GanttTask", 'String'>
+    readonly name: FieldRef<"GanttTask", 'String'>
+    readonly description: FieldRef<"GanttTask", 'String'>
+    readonly color: FieldRef<"GanttTask", 'String'>
+    readonly startDate: FieldRef<"GanttTask", 'DateTime'>
+    readonly endDate: FieldRef<"GanttTask", 'DateTime'>
+    readonly groupId: FieldRef<"GanttTask", 'String'>
+    readonly createdById: FieldRef<"GanttTask", 'String'>
+    readonly createdAt: FieldRef<"GanttTask", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * GanttTask findUnique
+   */
+  export type GanttTaskFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which GanttTask to fetch.
+     */
+    where: GanttTaskWhereUniqueInput
+  }
+
+  /**
+   * GanttTask findUniqueOrThrow
+   */
+  export type GanttTaskFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which GanttTask to fetch.
+     */
+    where: GanttTaskWhereUniqueInput
+  }
+
+  /**
+   * GanttTask findFirst
+   */
+  export type GanttTaskFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which GanttTask to fetch.
+     */
+    where?: GanttTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GanttTasks to fetch.
+     */
+    orderBy?: GanttTaskOrderByWithRelationInput | GanttTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GanttTasks.
+     */
+    cursor?: GanttTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GanttTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GanttTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GanttTasks.
+     */
+    distinct?: GanttTaskScalarFieldEnum | GanttTaskScalarFieldEnum[]
+  }
+
+  /**
+   * GanttTask findFirstOrThrow
+   */
+  export type GanttTaskFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which GanttTask to fetch.
+     */
+    where?: GanttTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GanttTasks to fetch.
+     */
+    orderBy?: GanttTaskOrderByWithRelationInput | GanttTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GanttTasks.
+     */
+    cursor?: GanttTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GanttTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GanttTasks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GanttTasks.
+     */
+    distinct?: GanttTaskScalarFieldEnum | GanttTaskScalarFieldEnum[]
+  }
+
+  /**
+   * GanttTask findMany
+   */
+  export type GanttTaskFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    /**
+     * Filter, which GanttTasks to fetch.
+     */
+    where?: GanttTaskWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GanttTasks to fetch.
+     */
+    orderBy?: GanttTaskOrderByWithRelationInput | GanttTaskOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing GanttTasks.
+     */
+    cursor?: GanttTaskWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GanttTasks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GanttTasks.
+     */
+    skip?: number
+    distinct?: GanttTaskScalarFieldEnum | GanttTaskScalarFieldEnum[]
+  }
+
+  /**
+   * GanttTask create
+   */
+  export type GanttTaskCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    /**
+     * The data needed to create a GanttTask.
+     */
+    data: XOR<GanttTaskCreateInput, GanttTaskUncheckedCreateInput>
+  }
+
+  /**
+   * GanttTask createMany
+   */
+  export type GanttTaskCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many GanttTasks.
+     */
+    data: GanttTaskCreateManyInput | GanttTaskCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GanttTask createManyAndReturn
+   */
+  export type GanttTaskCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * The data used to create many GanttTasks.
+     */
+    data: GanttTaskCreateManyInput | GanttTaskCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GanttTask update
+   */
+  export type GanttTaskUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    /**
+     * The data needed to update a GanttTask.
+     */
+    data: XOR<GanttTaskUpdateInput, GanttTaskUncheckedUpdateInput>
+    /**
+     * Choose, which GanttTask to update.
+     */
+    where: GanttTaskWhereUniqueInput
+  }
+
+  /**
+   * GanttTask updateMany
+   */
+  export type GanttTaskUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update GanttTasks.
+     */
+    data: XOR<GanttTaskUpdateManyMutationInput, GanttTaskUncheckedUpdateManyInput>
+    /**
+     * Filter which GanttTasks to update
+     */
+    where?: GanttTaskWhereInput
+    /**
+     * Limit how many GanttTasks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * GanttTask updateManyAndReturn
+   */
+  export type GanttTaskUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * The data used to update GanttTasks.
+     */
+    data: XOR<GanttTaskUpdateManyMutationInput, GanttTaskUncheckedUpdateManyInput>
+    /**
+     * Filter which GanttTasks to update
+     */
+    where?: GanttTaskWhereInput
+    /**
+     * Limit how many GanttTasks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GanttTask upsert
+   */
+  export type GanttTaskUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    /**
+     * The filter to search for the GanttTask to update in case it exists.
+     */
+    where: GanttTaskWhereUniqueInput
+    /**
+     * In case the GanttTask found by the `where` argument doesn't exist, create a new GanttTask with this data.
+     */
+    create: XOR<GanttTaskCreateInput, GanttTaskUncheckedCreateInput>
+    /**
+     * In case the GanttTask was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GanttTaskUpdateInput, GanttTaskUncheckedUpdateInput>
+  }
+
+  /**
+   * GanttTask delete
+   */
+  export type GanttTaskDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+    /**
+     * Filter which GanttTask to delete.
+     */
+    where: GanttTaskWhereUniqueInput
+  }
+
+  /**
+   * GanttTask deleteMany
+   */
+  export type GanttTaskDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GanttTasks to delete
+     */
+    where?: GanttTaskWhereInput
+    /**
+     * Limit how many GanttTasks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * GanttTask.group
+   */
+  export type GanttTask$groupArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Group
+     */
+    select?: GroupSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Group
+     */
+    omit?: GroupOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GroupInclude<ExtArgs> | null
+    where?: GroupWhereInput
+  }
+
+  /**
+   * GanttTask.assignees
+   */
+  export type GanttTask$assigneesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    cursor?: UserWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * GanttTask without action
+   */
+  export type GanttTaskDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GanttTask
+     */
+    select?: GanttTaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GanttTask
+     */
+    omit?: GanttTaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GanttTaskInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -16016,6 +17416,21 @@ export namespace Prisma {
   };
 
   export type FolderScalarFieldEnum = (typeof FolderScalarFieldEnum)[keyof typeof FolderScalarFieldEnum]
+
+
+  export const GanttTaskScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    color: 'color',
+    startDate: 'startDate',
+    endDate: 'endDate',
+    groupId: 'groupId',
+    createdById: 'createdById',
+    createdAt: 'createdAt'
+  };
+
+  export type GanttTaskScalarFieldEnum = (typeof GanttTaskScalarFieldEnum)[keyof typeof GanttTaskScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -16219,6 +17634,8 @@ export namespace Prisma {
     messages?: MessageListRelationFilter
     dmsAsUserOne?: ChannelListRelationFilter
     dmsAsUserTwo?: ChannelListRelationFilter
+    createdGanttTasks?: GanttTaskListRelationFilter
+    assignedGanttTasks?: GanttTaskListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -16241,6 +17658,8 @@ export namespace Prisma {
     messages?: MessageOrderByRelationAggregateInput
     dmsAsUserOne?: ChannelOrderByRelationAggregateInput
     dmsAsUserTwo?: ChannelOrderByRelationAggregateInput
+    createdGanttTasks?: GanttTaskOrderByRelationAggregateInput
+    assignedGanttTasks?: GanttTaskOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -16266,6 +17685,8 @@ export namespace Prisma {
     messages?: MessageListRelationFilter
     dmsAsUserOne?: ChannelListRelationFilter
     dmsAsUserTwo?: ChannelListRelationFilter
+    createdGanttTasks?: GanttTaskListRelationFilter
+    assignedGanttTasks?: GanttTaskListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -16528,6 +17949,7 @@ export namespace Prisma {
     channels?: ChannelListRelationFilter
     files?: FileListRelationFilter
     folders?: FolderListRelationFilter
+    ganttTasks?: GanttTaskListRelationFilter
   }
 
   export type GroupOrderByWithRelationInput = {
@@ -16539,6 +17961,7 @@ export namespace Prisma {
     channels?: ChannelOrderByRelationAggregateInput
     files?: FileOrderByRelationAggregateInput
     folders?: FolderOrderByRelationAggregateInput
+    ganttTasks?: GanttTaskOrderByRelationAggregateInput
   }
 
   export type GroupWhereUniqueInput = Prisma.AtLeast<{
@@ -16553,6 +17976,7 @@ export namespace Prisma {
     channels?: ChannelListRelationFilter
     files?: FileListRelationFilter
     folders?: FolderListRelationFilter
+    ganttTasks?: GanttTaskListRelationFilter
   }, "id">
 
   export type GroupOrderByWithAggregationInput = {
@@ -16996,6 +18420,87 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Folder"> | Date | string
   }
 
+  export type GanttTaskWhereInput = {
+    AND?: GanttTaskWhereInput | GanttTaskWhereInput[]
+    OR?: GanttTaskWhereInput[]
+    NOT?: GanttTaskWhereInput | GanttTaskWhereInput[]
+    id?: StringFilter<"GanttTask"> | string
+    name?: StringFilter<"GanttTask"> | string
+    description?: StringNullableFilter<"GanttTask"> | string | null
+    color?: StringFilter<"GanttTask"> | string
+    startDate?: DateTimeFilter<"GanttTask"> | Date | string
+    endDate?: DateTimeFilter<"GanttTask"> | Date | string
+    groupId?: StringNullableFilter<"GanttTask"> | string | null
+    createdById?: StringFilter<"GanttTask"> | string
+    createdAt?: DateTimeFilter<"GanttTask"> | Date | string
+    group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    assignees?: UserListRelationFilter
+  }
+
+  export type GanttTaskOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    color?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    groupId?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+    group?: GroupOrderByWithRelationInput
+    createdBy?: UserOrderByWithRelationInput
+    assignees?: UserOrderByRelationAggregateInput
+  }
+
+  export type GanttTaskWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: GanttTaskWhereInput | GanttTaskWhereInput[]
+    OR?: GanttTaskWhereInput[]
+    NOT?: GanttTaskWhereInput | GanttTaskWhereInput[]
+    name?: StringFilter<"GanttTask"> | string
+    description?: StringNullableFilter<"GanttTask"> | string | null
+    color?: StringFilter<"GanttTask"> | string
+    startDate?: DateTimeFilter<"GanttTask"> | Date | string
+    endDate?: DateTimeFilter<"GanttTask"> | Date | string
+    groupId?: StringNullableFilter<"GanttTask"> | string | null
+    createdById?: StringFilter<"GanttTask"> | string
+    createdAt?: DateTimeFilter<"GanttTask"> | Date | string
+    group?: XOR<GroupNullableScalarRelationFilter, GroupWhereInput> | null
+    createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+    assignees?: UserListRelationFilter
+  }, "id">
+
+  export type GanttTaskOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    color?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    groupId?: SortOrderInput | SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+    _count?: GanttTaskCountOrderByAggregateInput
+    _max?: GanttTaskMaxOrderByAggregateInput
+    _min?: GanttTaskMinOrderByAggregateInput
+  }
+
+  export type GanttTaskScalarWhereWithAggregatesInput = {
+    AND?: GanttTaskScalarWhereWithAggregatesInput | GanttTaskScalarWhereWithAggregatesInput[]
+    OR?: GanttTaskScalarWhereWithAggregatesInput[]
+    NOT?: GanttTaskScalarWhereWithAggregatesInput | GanttTaskScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"GanttTask"> | string
+    name?: StringWithAggregatesFilter<"GanttTask"> | string
+    description?: StringNullableWithAggregatesFilter<"GanttTask"> | string | null
+    color?: StringWithAggregatesFilter<"GanttTask"> | string
+    startDate?: DateTimeWithAggregatesFilter<"GanttTask"> | Date | string
+    endDate?: DateTimeWithAggregatesFilter<"GanttTask"> | Date | string
+    groupId?: StringNullableWithAggregatesFilter<"GanttTask"> | string | null
+    createdById?: StringWithAggregatesFilter<"GanttTask"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"GanttTask"> | Date | string
+  }
+
   export type PostCreateInput = {
     id?: string
     name: string
@@ -17071,6 +18576,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -17093,6 +18600,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUpdateInput = {
@@ -17115,6 +18624,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -17137,6 +18648,8 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -17428,6 +18941,7 @@ export namespace Prisma {
     channels?: ChannelCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
     folders?: FolderCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateInput = {
@@ -17439,6 +18953,7 @@ export namespace Prisma {
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
     folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUpdateInput = {
@@ -17450,6 +18965,7 @@ export namespace Prisma {
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
     folders?: FolderUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateInput = {
@@ -17461,6 +18977,7 @@ export namespace Prisma {
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
     folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupCreateManyInput = {
@@ -17875,6 +19392,92 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type GanttTaskCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    createdAt?: Date | string
+    group?: GroupCreateNestedOneWithoutGanttTasksInput
+    createdBy: UserCreateNestedOneWithoutCreatedGanttTasksInput
+    assignees?: UserCreateNestedManyWithoutAssignedGanttTasksInput
+  }
+
+  export type GanttTaskUncheckedCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    groupId?: string | null
+    createdById: string
+    createdAt?: Date | string
+    assignees?: UserUncheckedCreateNestedManyWithoutAssignedGanttTasksInput
+  }
+
+  export type GanttTaskUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    group?: GroupUpdateOneWithoutGanttTasksNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedGanttTasksNestedInput
+    assignees?: UserUpdateManyWithoutAssignedGanttTasksNestedInput
+  }
+
+  export type GanttTaskUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignees?: UserUncheckedUpdateManyWithoutAssignedGanttTasksNestedInput
+  }
+
+  export type GanttTaskCreateManyInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    groupId?: string | null
+    createdById: string
+    createdAt?: Date | string
+  }
+
+  export type GanttTaskUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GanttTaskUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -18036,6 +19639,12 @@ export namespace Prisma {
     none?: ChannelWhereInput
   }
 
+  export type GanttTaskListRelationFilter = {
+    every?: GanttTaskWhereInput
+    some?: GanttTaskWhereInput
+    none?: GanttTaskWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -18074,6 +19683,10 @@ export namespace Prisma {
   }
 
   export type ChannelOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type GanttTaskOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -18575,6 +20188,52 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type UserListRelationFilter = {
+    every?: UserWhereInput
+    some?: UserWhereInput
+    none?: UserWhereInput
+  }
+
+  export type UserOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type GanttTaskCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    color?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    groupId?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type GanttTaskMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    color?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    groupId?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type GanttTaskMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    color?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    groupId?: SortOrder
+    createdById?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type UserCreateNestedOneWithoutPostsInput = {
     create?: XOR<UserCreateWithoutPostsInput, UserUncheckedCreateWithoutPostsInput>
     connectOrCreate?: UserCreateOrConnectWithoutPostsInput
@@ -18681,6 +20340,19 @@ export namespace Prisma {
     connect?: ChannelWhereUniqueInput | ChannelWhereUniqueInput[]
   }
 
+  export type GanttTaskCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<GanttTaskCreateWithoutCreatedByInput, GanttTaskUncheckedCreateWithoutCreatedByInput> | GanttTaskCreateWithoutCreatedByInput[] | GanttTaskUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutCreatedByInput | GanttTaskCreateOrConnectWithoutCreatedByInput[]
+    createMany?: GanttTaskCreateManyCreatedByInputEnvelope
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+  }
+
+  export type GanttTaskCreateNestedManyWithoutAssigneesInput = {
+    create?: XOR<GanttTaskCreateWithoutAssigneesInput, GanttTaskUncheckedCreateWithoutAssigneesInput> | GanttTaskCreateWithoutAssigneesInput[] | GanttTaskUncheckedCreateWithoutAssigneesInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutAssigneesInput | GanttTaskCreateOrConnectWithoutAssigneesInput[]
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+  }
+
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -18763,6 +20435,19 @@ export namespace Prisma {
     connectOrCreate?: ChannelCreateOrConnectWithoutUserTwoInput | ChannelCreateOrConnectWithoutUserTwoInput[]
     createMany?: ChannelCreateManyUserTwoInputEnvelope
     connect?: ChannelWhereUniqueInput | ChannelWhereUniqueInput[]
+  }
+
+  export type GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput = {
+    create?: XOR<GanttTaskCreateWithoutCreatedByInput, GanttTaskUncheckedCreateWithoutCreatedByInput> | GanttTaskCreateWithoutCreatedByInput[] | GanttTaskUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutCreatedByInput | GanttTaskCreateOrConnectWithoutCreatedByInput[]
+    createMany?: GanttTaskCreateManyCreatedByInputEnvelope
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+  }
+
+  export type GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput = {
+    create?: XOR<GanttTaskCreateWithoutAssigneesInput, GanttTaskUncheckedCreateWithoutAssigneesInput> | GanttTaskCreateWithoutAssigneesInput[] | GanttTaskUncheckedCreateWithoutAssigneesInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutAssigneesInput | GanttTaskCreateOrConnectWithoutAssigneesInput[]
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -18941,6 +20626,33 @@ export namespace Prisma {
     deleteMany?: ChannelScalarWhereInput | ChannelScalarWhereInput[]
   }
 
+  export type GanttTaskUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<GanttTaskCreateWithoutCreatedByInput, GanttTaskUncheckedCreateWithoutCreatedByInput> | GanttTaskCreateWithoutCreatedByInput[] | GanttTaskUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutCreatedByInput | GanttTaskCreateOrConnectWithoutCreatedByInput[]
+    upsert?: GanttTaskUpsertWithWhereUniqueWithoutCreatedByInput | GanttTaskUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: GanttTaskCreateManyCreatedByInputEnvelope
+    set?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    disconnect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    delete?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    update?: GanttTaskUpdateWithWhereUniqueWithoutCreatedByInput | GanttTaskUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: GanttTaskUpdateManyWithWhereWithoutCreatedByInput | GanttTaskUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: GanttTaskScalarWhereInput | GanttTaskScalarWhereInput[]
+  }
+
+  export type GanttTaskUpdateManyWithoutAssigneesNestedInput = {
+    create?: XOR<GanttTaskCreateWithoutAssigneesInput, GanttTaskUncheckedCreateWithoutAssigneesInput> | GanttTaskCreateWithoutAssigneesInput[] | GanttTaskUncheckedCreateWithoutAssigneesInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutAssigneesInput | GanttTaskCreateOrConnectWithoutAssigneesInput[]
+    upsert?: GanttTaskUpsertWithWhereUniqueWithoutAssigneesInput | GanttTaskUpsertWithWhereUniqueWithoutAssigneesInput[]
+    set?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    disconnect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    delete?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    update?: GanttTaskUpdateWithWhereUniqueWithoutAssigneesInput | GanttTaskUpdateWithWhereUniqueWithoutAssigneesInput[]
+    updateMany?: GanttTaskUpdateManyWithWhereWithoutAssigneesInput | GanttTaskUpdateManyWithWhereWithoutAssigneesInput[]
+    deleteMany?: GanttTaskScalarWhereInput | GanttTaskScalarWhereInput[]
+  }
+
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -19109,6 +20821,33 @@ export namespace Prisma {
     deleteMany?: ChannelScalarWhereInput | ChannelScalarWhereInput[]
   }
 
+  export type GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput = {
+    create?: XOR<GanttTaskCreateWithoutCreatedByInput, GanttTaskUncheckedCreateWithoutCreatedByInput> | GanttTaskCreateWithoutCreatedByInput[] | GanttTaskUncheckedCreateWithoutCreatedByInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutCreatedByInput | GanttTaskCreateOrConnectWithoutCreatedByInput[]
+    upsert?: GanttTaskUpsertWithWhereUniqueWithoutCreatedByInput | GanttTaskUpsertWithWhereUniqueWithoutCreatedByInput[]
+    createMany?: GanttTaskCreateManyCreatedByInputEnvelope
+    set?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    disconnect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    delete?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    update?: GanttTaskUpdateWithWhereUniqueWithoutCreatedByInput | GanttTaskUpdateWithWhereUniqueWithoutCreatedByInput[]
+    updateMany?: GanttTaskUpdateManyWithWhereWithoutCreatedByInput | GanttTaskUpdateManyWithWhereWithoutCreatedByInput[]
+    deleteMany?: GanttTaskScalarWhereInput | GanttTaskScalarWhereInput[]
+  }
+
+  export type GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput = {
+    create?: XOR<GanttTaskCreateWithoutAssigneesInput, GanttTaskUncheckedCreateWithoutAssigneesInput> | GanttTaskCreateWithoutAssigneesInput[] | GanttTaskUncheckedCreateWithoutAssigneesInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutAssigneesInput | GanttTaskCreateOrConnectWithoutAssigneesInput[]
+    upsert?: GanttTaskUpsertWithWhereUniqueWithoutAssigneesInput | GanttTaskUpsertWithWhereUniqueWithoutAssigneesInput[]
+    set?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    disconnect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    delete?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    update?: GanttTaskUpdateWithWhereUniqueWithoutAssigneesInput | GanttTaskUpdateWithWhereUniqueWithoutAssigneesInput[]
+    updateMany?: GanttTaskUpdateManyWithWhereWithoutAssigneesInput | GanttTaskUpdateManyWithWhereWithoutAssigneesInput[]
+    deleteMany?: GanttTaskScalarWhereInput | GanttTaskScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutSessionsInput = {
     create?: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutSessionsInput
@@ -19176,6 +20915,13 @@ export namespace Prisma {
     connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
   }
 
+  export type GanttTaskCreateNestedManyWithoutGroupInput = {
+    create?: XOR<GanttTaskCreateWithoutGroupInput, GanttTaskUncheckedCreateWithoutGroupInput> | GanttTaskCreateWithoutGroupInput[] | GanttTaskUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutGroupInput | GanttTaskCreateOrConnectWithoutGroupInput[]
+    createMany?: GanttTaskCreateManyGroupInputEnvelope
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+  }
+
   export type GroupMemberUncheckedCreateNestedManyWithoutGroupInput = {
     create?: XOR<GroupMemberCreateWithoutGroupInput, GroupMemberUncheckedCreateWithoutGroupInput> | GroupMemberCreateWithoutGroupInput[] | GroupMemberUncheckedCreateWithoutGroupInput[]
     connectOrCreate?: GroupMemberCreateOrConnectWithoutGroupInput | GroupMemberCreateOrConnectWithoutGroupInput[]
@@ -19209,6 +20955,13 @@ export namespace Prisma {
     connectOrCreate?: FolderCreateOrConnectWithoutGroupInput | FolderCreateOrConnectWithoutGroupInput[]
     createMany?: FolderCreateManyGroupInputEnvelope
     connect?: FolderWhereUniqueInput | FolderWhereUniqueInput[]
+  }
+
+  export type GanttTaskUncheckedCreateNestedManyWithoutGroupInput = {
+    create?: XOR<GanttTaskCreateWithoutGroupInput, GanttTaskUncheckedCreateWithoutGroupInput> | GanttTaskCreateWithoutGroupInput[] | GanttTaskUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutGroupInput | GanttTaskCreateOrConnectWithoutGroupInput[]
+    createMany?: GanttTaskCreateManyGroupInputEnvelope
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
   }
 
   export type GroupMemberUpdateManyWithoutGroupNestedInput = {
@@ -19281,6 +21034,20 @@ export namespace Prisma {
     deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
   }
 
+  export type GanttTaskUpdateManyWithoutGroupNestedInput = {
+    create?: XOR<GanttTaskCreateWithoutGroupInput, GanttTaskUncheckedCreateWithoutGroupInput> | GanttTaskCreateWithoutGroupInput[] | GanttTaskUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutGroupInput | GanttTaskCreateOrConnectWithoutGroupInput[]
+    upsert?: GanttTaskUpsertWithWhereUniqueWithoutGroupInput | GanttTaskUpsertWithWhereUniqueWithoutGroupInput[]
+    createMany?: GanttTaskCreateManyGroupInputEnvelope
+    set?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    disconnect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    delete?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    update?: GanttTaskUpdateWithWhereUniqueWithoutGroupInput | GanttTaskUpdateWithWhereUniqueWithoutGroupInput[]
+    updateMany?: GanttTaskUpdateManyWithWhereWithoutGroupInput | GanttTaskUpdateManyWithWhereWithoutGroupInput[]
+    deleteMany?: GanttTaskScalarWhereInput | GanttTaskScalarWhereInput[]
+  }
+
   export type GroupMemberUncheckedUpdateManyWithoutGroupNestedInput = {
     create?: XOR<GroupMemberCreateWithoutGroupInput, GroupMemberUncheckedCreateWithoutGroupInput> | GroupMemberCreateWithoutGroupInput[] | GroupMemberUncheckedCreateWithoutGroupInput[]
     connectOrCreate?: GroupMemberCreateOrConnectWithoutGroupInput | GroupMemberCreateOrConnectWithoutGroupInput[]
@@ -19349,6 +21116,20 @@ export namespace Prisma {
     update?: FolderUpdateWithWhereUniqueWithoutGroupInput | FolderUpdateWithWhereUniqueWithoutGroupInput[]
     updateMany?: FolderUpdateManyWithWhereWithoutGroupInput | FolderUpdateManyWithWhereWithoutGroupInput[]
     deleteMany?: FolderScalarWhereInput | FolderScalarWhereInput[]
+  }
+
+  export type GanttTaskUncheckedUpdateManyWithoutGroupNestedInput = {
+    create?: XOR<GanttTaskCreateWithoutGroupInput, GanttTaskUncheckedCreateWithoutGroupInput> | GanttTaskCreateWithoutGroupInput[] | GanttTaskUncheckedCreateWithoutGroupInput[]
+    connectOrCreate?: GanttTaskCreateOrConnectWithoutGroupInput | GanttTaskCreateOrConnectWithoutGroupInput[]
+    upsert?: GanttTaskUpsertWithWhereUniqueWithoutGroupInput | GanttTaskUpsertWithWhereUniqueWithoutGroupInput[]
+    createMany?: GanttTaskCreateManyGroupInputEnvelope
+    set?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    disconnect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    delete?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    connect?: GanttTaskWhereUniqueInput | GanttTaskWhereUniqueInput[]
+    update?: GanttTaskUpdateWithWhereUniqueWithoutGroupInput | GanttTaskUpdateWithWhereUniqueWithoutGroupInput[]
+    updateMany?: GanttTaskUpdateManyWithWhereWithoutGroupInput | GanttTaskUpdateManyWithWhereWithoutGroupInput[]
+    deleteMany?: GanttTaskScalarWhereInput | GanttTaskScalarWhereInput[]
   }
 
   export type GroupCreateNestedOneWithoutMembersInput = {
@@ -19745,6 +21526,74 @@ export namespace Prisma {
     deleteMany?: FileScalarWhereInput | FileScalarWhereInput[]
   }
 
+  export type GroupCreateNestedOneWithoutGanttTasksInput = {
+    create?: XOR<GroupCreateWithoutGanttTasksInput, GroupUncheckedCreateWithoutGanttTasksInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutGanttTasksInput
+    connect?: GroupWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCreatedGanttTasksInput = {
+    create?: XOR<UserCreateWithoutCreatedGanttTasksInput, UserUncheckedCreateWithoutCreatedGanttTasksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreatedGanttTasksInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserCreateNestedManyWithoutAssignedGanttTasksInput = {
+    create?: XOR<UserCreateWithoutAssignedGanttTasksInput, UserUncheckedCreateWithoutAssignedGanttTasksInput> | UserCreateWithoutAssignedGanttTasksInput[] | UserUncheckedCreateWithoutAssignedGanttTasksInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutAssignedGanttTasksInput | UserCreateOrConnectWithoutAssignedGanttTasksInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type UserUncheckedCreateNestedManyWithoutAssignedGanttTasksInput = {
+    create?: XOR<UserCreateWithoutAssignedGanttTasksInput, UserUncheckedCreateWithoutAssignedGanttTasksInput> | UserCreateWithoutAssignedGanttTasksInput[] | UserUncheckedCreateWithoutAssignedGanttTasksInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutAssignedGanttTasksInput | UserCreateOrConnectWithoutAssignedGanttTasksInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type GroupUpdateOneWithoutGanttTasksNestedInput = {
+    create?: XOR<GroupCreateWithoutGanttTasksInput, GroupUncheckedCreateWithoutGanttTasksInput>
+    connectOrCreate?: GroupCreateOrConnectWithoutGanttTasksInput
+    upsert?: GroupUpsertWithoutGanttTasksInput
+    disconnect?: GroupWhereInput | boolean
+    delete?: GroupWhereInput | boolean
+    connect?: GroupWhereUniqueInput
+    update?: XOR<XOR<GroupUpdateToOneWithWhereWithoutGanttTasksInput, GroupUpdateWithoutGanttTasksInput>, GroupUncheckedUpdateWithoutGanttTasksInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutCreatedGanttTasksNestedInput = {
+    create?: XOR<UserCreateWithoutCreatedGanttTasksInput, UserUncheckedCreateWithoutCreatedGanttTasksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCreatedGanttTasksInput
+    upsert?: UserUpsertWithoutCreatedGanttTasksInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCreatedGanttTasksInput, UserUpdateWithoutCreatedGanttTasksInput>, UserUncheckedUpdateWithoutCreatedGanttTasksInput>
+  }
+
+  export type UserUpdateManyWithoutAssignedGanttTasksNestedInput = {
+    create?: XOR<UserCreateWithoutAssignedGanttTasksInput, UserUncheckedCreateWithoutAssignedGanttTasksInput> | UserCreateWithoutAssignedGanttTasksInput[] | UserUncheckedCreateWithoutAssignedGanttTasksInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutAssignedGanttTasksInput | UserCreateOrConnectWithoutAssignedGanttTasksInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutAssignedGanttTasksInput | UserUpsertWithWhereUniqueWithoutAssignedGanttTasksInput[]
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutAssignedGanttTasksInput | UserUpdateWithWhereUniqueWithoutAssignedGanttTasksInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutAssignedGanttTasksInput | UserUpdateManyWithWhereWithoutAssignedGanttTasksInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type UserUncheckedUpdateManyWithoutAssignedGanttTasksNestedInput = {
+    create?: XOR<UserCreateWithoutAssignedGanttTasksInput, UserUncheckedCreateWithoutAssignedGanttTasksInput> | UserCreateWithoutAssignedGanttTasksInput[] | UserUncheckedCreateWithoutAssignedGanttTasksInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutAssignedGanttTasksInput | UserCreateOrConnectWithoutAssignedGanttTasksInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutAssignedGanttTasksInput | UserUpsertWithWhereUniqueWithoutAssignedGanttTasksInput[]
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutAssignedGanttTasksInput | UserUpdateWithWhereUniqueWithoutAssignedGanttTasksInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutAssignedGanttTasksInput | UserUpdateManyWithWhereWithoutAssignedGanttTasksInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -19972,6 +21821,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutPostsInput = {
@@ -19993,6 +21844,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutPostsInput = {
@@ -20030,6 +21883,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPostsInput = {
@@ -20051,6 +21906,8 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type SessionCreateWithoutUserInput = {
@@ -20405,6 +22262,69 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type GanttTaskCreateWithoutCreatedByInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    createdAt?: Date | string
+    group?: GroupCreateNestedOneWithoutGanttTasksInput
+    assignees?: UserCreateNestedManyWithoutAssignedGanttTasksInput
+  }
+
+  export type GanttTaskUncheckedCreateWithoutCreatedByInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    groupId?: string | null
+    createdAt?: Date | string
+    assignees?: UserUncheckedCreateNestedManyWithoutAssignedGanttTasksInput
+  }
+
+  export type GanttTaskCreateOrConnectWithoutCreatedByInput = {
+    where: GanttTaskWhereUniqueInput
+    create: XOR<GanttTaskCreateWithoutCreatedByInput, GanttTaskUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type GanttTaskCreateManyCreatedByInputEnvelope = {
+    data: GanttTaskCreateManyCreatedByInput | GanttTaskCreateManyCreatedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type GanttTaskCreateWithoutAssigneesInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    createdAt?: Date | string
+    group?: GroupCreateNestedOneWithoutGanttTasksInput
+    createdBy: UserCreateNestedOneWithoutCreatedGanttTasksInput
+  }
+
+  export type GanttTaskUncheckedCreateWithoutAssigneesInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    groupId?: string | null
+    createdById: string
+    createdAt?: Date | string
+  }
+
+  export type GanttTaskCreateOrConnectWithoutAssigneesInput = {
+    where: GanttTaskWhereUniqueInput
+    create: XOR<GanttTaskCreateWithoutAssigneesInput, GanttTaskUncheckedCreateWithoutAssigneesInput>
+  }
+
   export type SessionUpsertWithWhereUniqueWithoutUserInput = {
     where: SessionWhereUniqueInput
     update: XOR<SessionUpdateWithoutUserInput, SessionUncheckedUpdateWithoutUserInput>
@@ -20716,6 +22636,53 @@ export namespace Prisma {
     data: XOR<ChannelUpdateManyMutationInput, ChannelUncheckedUpdateManyWithoutUserTwoInput>
   }
 
+  export type GanttTaskUpsertWithWhereUniqueWithoutCreatedByInput = {
+    where: GanttTaskWhereUniqueInput
+    update: XOR<GanttTaskUpdateWithoutCreatedByInput, GanttTaskUncheckedUpdateWithoutCreatedByInput>
+    create: XOR<GanttTaskCreateWithoutCreatedByInput, GanttTaskUncheckedCreateWithoutCreatedByInput>
+  }
+
+  export type GanttTaskUpdateWithWhereUniqueWithoutCreatedByInput = {
+    where: GanttTaskWhereUniqueInput
+    data: XOR<GanttTaskUpdateWithoutCreatedByInput, GanttTaskUncheckedUpdateWithoutCreatedByInput>
+  }
+
+  export type GanttTaskUpdateManyWithWhereWithoutCreatedByInput = {
+    where: GanttTaskScalarWhereInput
+    data: XOR<GanttTaskUpdateManyMutationInput, GanttTaskUncheckedUpdateManyWithoutCreatedByInput>
+  }
+
+  export type GanttTaskScalarWhereInput = {
+    AND?: GanttTaskScalarWhereInput | GanttTaskScalarWhereInput[]
+    OR?: GanttTaskScalarWhereInput[]
+    NOT?: GanttTaskScalarWhereInput | GanttTaskScalarWhereInput[]
+    id?: StringFilter<"GanttTask"> | string
+    name?: StringFilter<"GanttTask"> | string
+    description?: StringNullableFilter<"GanttTask"> | string | null
+    color?: StringFilter<"GanttTask"> | string
+    startDate?: DateTimeFilter<"GanttTask"> | Date | string
+    endDate?: DateTimeFilter<"GanttTask"> | Date | string
+    groupId?: StringNullableFilter<"GanttTask"> | string | null
+    createdById?: StringFilter<"GanttTask"> | string
+    createdAt?: DateTimeFilter<"GanttTask"> | Date | string
+  }
+
+  export type GanttTaskUpsertWithWhereUniqueWithoutAssigneesInput = {
+    where: GanttTaskWhereUniqueInput
+    update: XOR<GanttTaskUpdateWithoutAssigneesInput, GanttTaskUncheckedUpdateWithoutAssigneesInput>
+    create: XOR<GanttTaskCreateWithoutAssigneesInput, GanttTaskUncheckedCreateWithoutAssigneesInput>
+  }
+
+  export type GanttTaskUpdateWithWhereUniqueWithoutAssigneesInput = {
+    where: GanttTaskWhereUniqueInput
+    data: XOR<GanttTaskUpdateWithoutAssigneesInput, GanttTaskUncheckedUpdateWithoutAssigneesInput>
+  }
+
+  export type GanttTaskUpdateManyWithWhereWithoutAssigneesInput = {
+    where: GanttTaskScalarWhereInput
+    data: XOR<GanttTaskUpdateManyMutationInput, GanttTaskUncheckedUpdateManyWithoutAssigneesInput>
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id: string
     name: string
@@ -20735,6 +22702,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -20756,6 +22725,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -20793,6 +22764,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -20814,6 +22787,8 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
@@ -20835,6 +22810,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
@@ -20856,6 +22833,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -20893,6 +22872,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -20914,6 +22895,8 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type GroupMemberCreateWithoutGroupInput = {
@@ -21060,6 +23043,40 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type GanttTaskCreateWithoutGroupInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    createdAt?: Date | string
+    createdBy: UserCreateNestedOneWithoutCreatedGanttTasksInput
+    assignees?: UserCreateNestedManyWithoutAssignedGanttTasksInput
+  }
+
+  export type GanttTaskUncheckedCreateWithoutGroupInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    createdById: string
+    createdAt?: Date | string
+    assignees?: UserUncheckedCreateNestedManyWithoutAssignedGanttTasksInput
+  }
+
+  export type GanttTaskCreateOrConnectWithoutGroupInput = {
+    where: GanttTaskWhereUniqueInput
+    create: XOR<GanttTaskCreateWithoutGroupInput, GanttTaskUncheckedCreateWithoutGroupInput>
+  }
+
+  export type GanttTaskCreateManyGroupInputEnvelope = {
+    data: GanttTaskCreateManyGroupInput | GanttTaskCreateManyGroupInput[]
+    skipDuplicates?: boolean
+  }
+
   export type GroupMemberUpsertWithWhereUniqueWithoutGroupInput = {
     where: GroupMemberWhereUniqueInput
     update: XOR<GroupMemberUpdateWithoutGroupInput, GroupMemberUncheckedUpdateWithoutGroupInput>
@@ -21140,6 +23157,22 @@ export namespace Prisma {
     data: XOR<FolderUpdateManyMutationInput, FolderUncheckedUpdateManyWithoutGroupInput>
   }
 
+  export type GanttTaskUpsertWithWhereUniqueWithoutGroupInput = {
+    where: GanttTaskWhereUniqueInput
+    update: XOR<GanttTaskUpdateWithoutGroupInput, GanttTaskUncheckedUpdateWithoutGroupInput>
+    create: XOR<GanttTaskCreateWithoutGroupInput, GanttTaskUncheckedCreateWithoutGroupInput>
+  }
+
+  export type GanttTaskUpdateWithWhereUniqueWithoutGroupInput = {
+    where: GanttTaskWhereUniqueInput
+    data: XOR<GanttTaskUpdateWithoutGroupInput, GanttTaskUncheckedUpdateWithoutGroupInput>
+  }
+
+  export type GanttTaskUpdateManyWithWhereWithoutGroupInput = {
+    where: GanttTaskScalarWhereInput
+    data: XOR<GanttTaskUpdateManyMutationInput, GanttTaskUncheckedUpdateManyWithoutGroupInput>
+  }
+
   export type GroupCreateWithoutMembersInput = {
     id?: string
     name: string
@@ -21148,6 +23181,7 @@ export namespace Prisma {
     channels?: ChannelCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
     folders?: FolderCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutMembersInput = {
@@ -21158,6 +23192,7 @@ export namespace Prisma {
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
     folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutMembersInput = {
@@ -21184,6 +23219,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -21205,6 +23242,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -21231,6 +23270,7 @@ export namespace Prisma {
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
     folders?: FolderUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutMembersInput = {
@@ -21241,6 +23281,7 @@ export namespace Prisma {
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
     folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutMembershipsInput = {
@@ -21273,6 +23314,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -21294,6 +23337,8 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type GroupCreateWithoutInvitationsInput = {
@@ -21304,6 +23349,7 @@ export namespace Prisma {
     channels?: ChannelCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
     folders?: FolderCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutInvitationsInput = {
@@ -21314,6 +23360,7 @@ export namespace Prisma {
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
     folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutInvitationsInput = {
@@ -21340,6 +23387,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutInvitationsReceivedInput = {
@@ -21361,6 +23410,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutInvitationsReceivedInput = {
@@ -21387,6 +23438,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutInvitationsSentInput = {
@@ -21408,6 +23461,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutInvitationsSentInput = {
@@ -21434,6 +23489,7 @@ export namespace Prisma {
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
     folders?: FolderUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutInvitationsInput = {
@@ -21444,6 +23500,7 @@ export namespace Prisma {
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
     folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutInvitationsReceivedInput = {
@@ -21476,6 +23533,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInvitationsReceivedInput = {
@@ -21497,6 +23556,8 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUpsertWithoutInvitationsSentInput = {
@@ -21529,6 +23590,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutInvitationsSentInput = {
@@ -21550,6 +23613,8 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type MessageCreateWithoutChannelInput = {
@@ -21584,6 +23649,7 @@ export namespace Prisma {
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
     folders?: FolderCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutChannelsInput = {
@@ -21594,6 +23660,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
     folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutChannelsInput = {
@@ -21620,6 +23687,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutDmsAsUserOneInput = {
@@ -21641,6 +23710,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutDmsAsUserOneInput = {
@@ -21667,6 +23738,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutDmsAsUserTwoInput = {
@@ -21688,6 +23761,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutDmsAsUserTwoInput = {
@@ -21730,6 +23805,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
     folders?: FolderUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutChannelsInput = {
@@ -21740,6 +23816,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
     folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutDmsAsUserOneInput = {
@@ -21772,6 +23849,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutDmsAsUserOneInput = {
@@ -21793,6 +23872,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUpsertWithoutDmsAsUserTwoInput = {
@@ -21825,6 +23906,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutDmsAsUserTwoInput = {
@@ -21846,6 +23929,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type ChannelCreateWithoutMessagesInput = {
@@ -21892,6 +23977,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutMessagesInput = {
@@ -21913,6 +24000,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutMessagesInput = {
@@ -21981,6 +24070,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMessagesInput = {
@@ -22002,6 +24093,8 @@ export namespace Prisma {
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserCreateWithoutFilesInput = {
@@ -22023,6 +24116,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutFilesInput = {
@@ -22044,6 +24139,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutFilesInput = {
@@ -22059,6 +24156,7 @@ export namespace Prisma {
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
     folders?: FolderCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutFilesInput = {
@@ -22069,6 +24167,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutFilesInput = {
@@ -22135,6 +24234,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutFilesInput = {
@@ -22156,6 +24257,8 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type GroupUpsertWithoutFilesInput = {
@@ -22177,6 +24280,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     folders?: FolderUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutFilesInput = {
@@ -22187,6 +24291,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type FolderUpsertWithoutFilesInput = {
@@ -22329,6 +24434,7 @@ export namespace Prisma {
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskCreateNestedManyWithoutGroupInput
   }
 
   export type GroupUncheckedCreateWithoutFoldersInput = {
@@ -22339,6 +24445,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
+    ganttTasks?: GanttTaskUncheckedCreateNestedManyWithoutGroupInput
   }
 
   export type GroupCreateOrConnectWithoutFoldersInput = {
@@ -22365,6 +24472,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutOwnedFoldersInput = {
@@ -22386,6 +24495,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutOwnedFoldersInput = {
@@ -22412,6 +24523,8 @@ export namespace Prisma {
     messages?: MessageCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserUncheckedCreateWithoutCreatedFoldersInput = {
@@ -22433,6 +24546,8 @@ export namespace Prisma {
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
   }
 
   export type UserCreateOrConnectWithoutCreatedFoldersInput = {
@@ -22526,6 +24641,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUpdateManyWithoutGroupNestedInput
   }
 
   export type GroupUncheckedUpdateWithoutFoldersInput = {
@@ -22536,6 +24652,7 @@ export namespace Prisma {
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
+    ganttTasks?: GanttTaskUncheckedUpdateManyWithoutGroupNestedInput
   }
 
   export type UserUpsertWithoutOwnedFoldersInput = {
@@ -22568,6 +24685,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOwnedFoldersInput = {
@@ -22589,6 +24708,8 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUpsertWithoutCreatedFoldersInput = {
@@ -22621,6 +24742,8 @@ export namespace Prisma {
     messages?: MessageUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCreatedFoldersInput = {
@@ -22642,6 +24765,256 @@ export namespace Prisma {
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
+  }
+
+  export type GroupCreateWithoutGanttTasksInput = {
+    id?: string
+    name: string
+    description?: string | null
+    members?: GroupMemberCreateNestedManyWithoutGroupInput
+    invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
+    channels?: ChannelCreateNestedManyWithoutGroupInput
+    files?: FileCreateNestedManyWithoutGroupInput
+    folders?: FolderCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupUncheckedCreateWithoutGanttTasksInput = {
+    id?: string
+    name: string
+    description?: string | null
+    members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
+    invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
+    channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
+    files?: FileUncheckedCreateNestedManyWithoutGroupInput
+    folders?: FolderUncheckedCreateNestedManyWithoutGroupInput
+  }
+
+  export type GroupCreateOrConnectWithoutGanttTasksInput = {
+    where: GroupWhereUniqueInput
+    create: XOR<GroupCreateWithoutGanttTasksInput, GroupUncheckedCreateWithoutGanttTasksInput>
+  }
+
+  export type UserCreateWithoutCreatedGanttTasksInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
+    invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
+    messages?: MessageCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
+  }
+
+  export type UserUncheckedCreateWithoutCreatedGanttTasksInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
+    invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+    messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
+  }
+
+  export type UserCreateOrConnectWithoutCreatedGanttTasksInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCreatedGanttTasksInput, UserUncheckedCreateWithoutCreatedGanttTasksInput>
+  }
+
+  export type UserCreateWithoutAssignedGanttTasksInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
+    invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
+    messages?: MessageCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserUncheckedCreateWithoutAssignedGanttTasksInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
+    invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+    messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+  }
+
+  export type UserCreateOrConnectWithoutAssignedGanttTasksInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAssignedGanttTasksInput, UserUncheckedCreateWithoutAssignedGanttTasksInput>
+  }
+
+  export type GroupUpsertWithoutGanttTasksInput = {
+    update: XOR<GroupUpdateWithoutGanttTasksInput, GroupUncheckedUpdateWithoutGanttTasksInput>
+    create: XOR<GroupCreateWithoutGanttTasksInput, GroupUncheckedCreateWithoutGanttTasksInput>
+    where?: GroupWhereInput
+  }
+
+  export type GroupUpdateToOneWithWhereWithoutGanttTasksInput = {
+    where?: GroupWhereInput
+    data: XOR<GroupUpdateWithoutGanttTasksInput, GroupUncheckedUpdateWithoutGanttTasksInput>
+  }
+
+  export type GroupUpdateWithoutGanttTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    members?: GroupMemberUpdateManyWithoutGroupNestedInput
+    invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
+    channels?: ChannelUpdateManyWithoutGroupNestedInput
+    files?: FileUpdateManyWithoutGroupNestedInput
+    folders?: FolderUpdateManyWithoutGroupNestedInput
+  }
+
+  export type GroupUncheckedUpdateWithoutGanttTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
+    invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
+    channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
+    files?: FileUncheckedUpdateManyWithoutGroupNestedInput
+    folders?: FolderUncheckedUpdateManyWithoutGroupNestedInput
+  }
+
+  export type UserUpsertWithoutCreatedGanttTasksInput = {
+    update: XOR<UserUpdateWithoutCreatedGanttTasksInput, UserUncheckedUpdateWithoutCreatedGanttTasksInput>
+    create: XOR<UserCreateWithoutCreatedGanttTasksInput, UserUncheckedCreateWithoutCreatedGanttTasksInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCreatedGanttTasksInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCreatedGanttTasksInput, UserUncheckedUpdateWithoutCreatedGanttTasksInput>
+  }
+
+  export type UserUpdateWithoutCreatedGanttTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
+    invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
+    messages?: MessageUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCreatedGanttTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
+    invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
+  }
+
+  export type UserUpsertWithWhereUniqueWithoutAssignedGanttTasksInput = {
+    where: UserWhereUniqueInput
+    update: XOR<UserUpdateWithoutAssignedGanttTasksInput, UserUncheckedUpdateWithoutAssignedGanttTasksInput>
+    create: XOR<UserCreateWithoutAssignedGanttTasksInput, UserUncheckedCreateWithoutAssignedGanttTasksInput>
+  }
+
+  export type UserUpdateWithWhereUniqueWithoutAssignedGanttTasksInput = {
+    where: UserWhereUniqueInput
+    data: XOR<UserUpdateWithoutAssignedGanttTasksInput, UserUncheckedUpdateWithoutAssignedGanttTasksInput>
+  }
+
+  export type UserUpdateManyWithWhereWithoutAssignedGanttTasksInput = {
+    where: UserScalarWhereInput
+    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutAssignedGanttTasksInput>
+  }
+
+  export type UserScalarWhereInput = {
+    AND?: UserScalarWhereInput | UserScalarWhereInput[]
+    OR?: UserScalarWhereInput[]
+    NOT?: UserScalarWhereInput | UserScalarWhereInput[]
+    id?: StringFilter<"User"> | string
+    name?: StringFilter<"User"> | string
+    email?: StringFilter<"User"> | string
+    emailVerified?: BoolFilter<"User"> | boolean
+    image?: StringNullableFilter<"User"> | string | null
+    createdAt?: DateTimeFilter<"User"> | Date | string
+    updatedAt?: DateTimeFilter<"User"> | Date | string
   }
 
   export type SessionCreateManyUserInput = {
@@ -22752,6 +25125,17 @@ export namespace Prisma {
     groupId: string
     isDM?: boolean
     userOneId?: string | null
+  }
+
+  export type GanttTaskCreateManyCreatedByInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    groupId?: string | null
+    createdAt?: Date | string
   }
 
   export type SessionUpdateWithoutUserInput = {
@@ -23096,6 +25480,77 @@ export namespace Prisma {
     userOneId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type GanttTaskUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    group?: GroupUpdateOneWithoutGanttTasksNestedInput
+    assignees?: UserUpdateManyWithoutAssignedGanttTasksNestedInput
+  }
+
+  export type GanttTaskUncheckedUpdateWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignees?: UserUncheckedUpdateManyWithoutAssignedGanttTasksNestedInput
+  }
+
+  export type GanttTaskUncheckedUpdateManyWithoutCreatedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GanttTaskUpdateWithoutAssigneesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    group?: GroupUpdateOneWithoutGanttTasksNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutCreatedGanttTasksNestedInput
+  }
+
+  export type GanttTaskUncheckedUpdateWithoutAssigneesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GanttTaskUncheckedUpdateManyWithoutAssigneesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type GroupMemberCreateManyGroupInput = {
     userId: string
     role?: $Enums.GroupRole
@@ -23137,6 +25592,17 @@ export namespace Prisma {
     parentId?: string | null
     ownerId?: string | null
     createdById?: string | null
+    createdAt?: Date | string
+  }
+
+  export type GanttTaskCreateManyGroupInput = {
+    id?: string
+    name: string
+    description?: string | null
+    color: string
+    startDate: Date | string
+    endDate: Date | string
+    createdById: string
     createdAt?: Date | string
   }
 
@@ -23278,6 +25744,41 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type GanttTaskUpdateWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: UserUpdateOneRequiredWithoutCreatedGanttTasksNestedInput
+    assignees?: UserUpdateManyWithoutAssignedGanttTasksNestedInput
+  }
+
+  export type GanttTaskUncheckedUpdateWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignees?: UserUncheckedUpdateManyWithoutAssignedGanttTasksNestedInput
+  }
+
+  export type GanttTaskUncheckedUpdateManyWithoutGroupInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    color?: StringFieldUpdateOperationsInput | string
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MessageCreateManyChannelInput = {
     id?: string
     content: string
@@ -23396,6 +25897,62 @@ export namespace Prisma {
     uploaderId?: StringFieldUpdateOperationsInput | string
     groupId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpdateWithoutAssignedGanttTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
+    invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
+    messages?: MessageUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAssignedGanttTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
+    invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+  }
+
+  export type UserUncheckedUpdateManyWithoutAssignedGanttTasksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

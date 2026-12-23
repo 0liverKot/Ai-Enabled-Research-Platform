@@ -5,6 +5,7 @@ import { channelRouter } from "./routers/channel";
 import { messageRouter } from "./routers/message";
 import { fileRouter } from "./routers/file";
 import { folderRouter } from "./routers/folder";
+import { ganttRouter } from "./routers/gantt";
 
 /**
  * This is the primary router for your server.
@@ -17,7 +18,8 @@ export const appRouter = createTRPCRouter({
     channel: channelRouter,
     message: messageRouter,
     file: fileRouter,
-    folder: folderRouter
+    folder: folderRouter,
+    gantt: ganttRouter,
 });
 
 // export type definition of API
