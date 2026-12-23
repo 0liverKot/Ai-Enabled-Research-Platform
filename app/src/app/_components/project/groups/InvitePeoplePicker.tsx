@@ -1,6 +1,6 @@
 import { keepPreviousData } from "@tanstack/react-query";
 import { useEffect, useState, type KeyboardEvent } from "react";
-import { MAX_INVITES_ON_CREATE } from "~/app/lib/groupLimits";
+import { MAX_INVITES_AT_ONCE } from "~/app/lib/groupLimits";
 import { api, type RouterOutputs } from "~/trpc/react";
 import PersonAvatar from "./PersonAvatar";
 
@@ -9,11 +9,17 @@ const SEARCH_DELAY_MS = 200;
 export type InvitePerson = RouterOutputs["user"]["search"][number];
 
 type InvitePeoplePickerProps = {
+    label: string;
+    // shown until someone is searched for or picked
+    hint: string;
+    // leaves out people already in this group or invited to it
+    groupId?: string;
+    disabled?: boolean;
     selected: InvitePerson[];
     onChange: (selected: InvitePerson[]) => void;
 };
 
-const InvitePeoplePicker = ({ selected, onChange }: InvitePeoplePickerProps) => {
+const InvitePeoplePicker = ({ label, hint, groupId, disabled, selected, onChange }: InvitePeoplePickerProps) => {
     const [text, setText] = useState("");
     const [query, setQuery] = useState("");
 
@@ -22,11 +28,15 @@ const InvitePeoplePicker = ({ selected, onChange }: InvitePeoplePickerProps) => 
         return () => clearTimeout(timeout);
     }, [text]);
 
-    const search = api.user.search.useQuery({ query }, { enabled: query !== "", placeholderData: keepPreviousData });
+    const search = api.user.search.useQuery(
+        { query, groupId },
+        // always refetched, since who can be invited changes as invitations are sent and cancelled
+        { enabled: query !== "", placeholderData: keepPreviousData, staleTime: 0 },
+    );
 
     const isSearching = text.trim() !== "";
     const isSettled = query === text.trim() && !search.isPlaceholderData;
-    const isFull = selected.length >= MAX_INVITES_ON_CREATE;
+    const isFull = selected.length >= MAX_INVITES_AT_ONCE;
     const isSelected = (person: InvitePerson) => selected.some(({ id }) => id === person.id);
 
     const add = (person: InvitePerson) => {
@@ -45,9 +55,9 @@ const InvitePeoplePicker = ({ selected, onChange }: InvitePeoplePickerProps) => 
     const people = isSearching ? (search.data ?? []) : selected;
 
     const getNote = () => {
-        if (isFull && isSearching) return `You can invite up to ${MAX_INVITES_ON_CREATE} people at once.`;
+        if (isFull && isSearching) return `You can invite up to ${MAX_INVITES_AT_ONCE} people at once.`;
         if (people.length > 0) return null;
-        if (!isSearching) return "Search for someone to invite. They'll get an invitation once the group is created.";
+        if (!isSearching) return hint;
         if (search.isError) return "Couldn't search for people.";
         return isSettled && search.isSuccess ? "No one found with that name." : "Searching...";
     };
@@ -56,7 +66,7 @@ const InvitePeoplePicker = ({ selected, onChange }: InvitePeoplePickerProps) => 
     return (
         <div>
             <div className="flex items-baseline justify-between gap-4">
-                <label htmlFor="invite-search">Invite people (optional)</label>
+                <label htmlFor="invite-search">{label}</label>
                 <span className="text-text-muted text-sm" aria-live="polite">
                     {selected.length > 0 && `${selected.length} selected`}
                 </span>
@@ -69,10 +79,11 @@ const InvitePeoplePicker = ({ selected, onChange }: InvitePeoplePickerProps) => 
                     autoComplete="off"
                     placeholder="Search by name"
                     maxLength={50}
+                    disabled={disabled}
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    className="w-full border-b bg-transparent px-3 py-2 focus:outline-none"
+                    className="w-full border-b bg-transparent px-3 py-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                 />
 
                 {/* fixed height, so the popup doesn't jump while searching */}

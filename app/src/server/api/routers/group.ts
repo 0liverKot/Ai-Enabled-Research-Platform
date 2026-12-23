@@ -1,13 +1,12 @@
 import { TRPCError } from "@trpc/server";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { z } from "zod";
-import { Prisma } from "generated/prisma";
-import { getMembership, getMembersIds, requireAdmin, requireMember } from "../groupHelpers";
+import { getMembersIds, requireAdmin, requireMember } from "../groupHelpers";
 import { createChannel, createDM } from "../channelHelpers";
 import { ensureGroupMasterFolder } from "../folderHelpers";
 import { createUploadUrl, deleteObject, deleteObjects, deletePrefix, statObject } from "~/server/garage/storage";
 import { GROUP_IMAGE_TYPES, isGroupImageType, MAX_GROUP_IMAGE_BYTES } from "~/app/lib/groupImage";
-import { MAX_GROUP_DESCRIPTION_LENGTH, MAX_GROUP_NAME_LENGTH, MAX_INVITES_ON_CREATE } from "~/app/lib/groupLimits";
+import { MAX_GROUP_DESCRIPTION_LENGTH, MAX_GROUP_NAME_LENGTH, MAX_INVITE_MESSAGE_LENGTH, MAX_INVITES_AT_ONCE } from "~/app/lib/groupLimits";
 import { randomUUID } from "crypto";
 
 const groupImagePrefix = (groupId: string) => `groups/${groupId}/images/`;
@@ -17,7 +16,7 @@ export const groupRouter = createTRPCRouter({
         .input(z.object({
             name: z.string().trim().min(1).max(MAX_GROUP_NAME_LENGTH),
             description: z.string().trim().min(1).max(MAX_GROUP_DESCRIPTION_LENGTH).optional(),
-            inviteeIds: z.array(z.string()).max(MAX_INVITES_ON_CREATE).default([]),
+            inviteeIds: z.array(z.string()).max(MAX_INVITES_AT_ONCE).default([]),
         }))
         .mutation(({ ctx, input }) => 
             ctx.db.$transaction(async (tx) => {
@@ -132,31 +131,31 @@ export const groupRouter = createTRPCRouter({
         }),
 
     invite: protectedProcedure
-        .input(z.object({ inviteeId: z.string(), groupId: z.string(), message: z.string().trim().min(1).max(150).optional()}))
+        .input(z.object({
+            groupId: z.string(),
+            inviteeIds: z.array(z.string()).min(1).max(MAX_INVITES_AT_ONCE),
+            message: z.string().trim().min(1).max(MAX_INVITE_MESSAGE_LENGTH).optional(),
+        }))
         .mutation(async ({ ctx, input }) => {
-            await requireAdmin(ctx.db, input.groupId, ctx.session.user.id)
-            
-            if (await getMembership(ctx.db, input.groupId, input.inviteeId)) {
-                throw new TRPCError({ code: "BAD_REQUEST", message: "This user is already a member"})
-            }
+            const { groupId, inviteeIds, message } = input
+            const inviterId = ctx.session.user.id
+            await requireAdmin(ctx.db, groupId, inviterId)
 
-            try {
-                return await ctx.db.groupInvitation.create({
-                    data: {
-                        inviterId: ctx.session.user.id,
-                        inviteeId: input.inviteeId,
-                        groupId: input.groupId,
-                        message: input.message,
-                    }
-                })
-            } catch (e) {
-                if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
-                    throw new TRPCError({ code: "CONFLICT", message: "This user has already been invited"});
-                }
-                throw e
-            }}
-        ),
-    
+            // skips anyone who joined or was invited since they were picked
+            const invitees = await ctx.db.user.findMany({
+                where: { id: { in: inviteeIds }, memberships: { none: { groupId } } },
+                select: { id: true },
+            })
+            const { count } = await ctx.db.groupInvitation.createMany({
+                data: invitees.map(({ id }) => ({ groupId, inviterId, inviteeId: id, message })),
+                skipDuplicates: true,
+            })
+            if (count === 0) {
+                throw new TRPCError({ code: "CONFLICT", message: "Everyone you picked is already in the group or invited" })
+            }
+            return { count }
+        }),
+
     accept: protectedProcedure
         .input(z.object({ inviteId: z.string() }))
         .mutation(({ ctx, input }) => 

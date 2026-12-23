@@ -103,7 +103,12 @@ const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
                             </div>
 
                             <div className="mt-3">
-                                <InvitePeoplePicker selected={invitees} onChange={setInvitees} />
+                                <InvitePeoplePicker
+                                    label="Invite people (optional)"
+                                    hint="Search for someone to invite. They'll get an invitation once the group is created."
+                                    selected={invitees}
+                                    onChange={setInvitees}
+                                />
                             </div>
                         </fieldset>
                     </div>

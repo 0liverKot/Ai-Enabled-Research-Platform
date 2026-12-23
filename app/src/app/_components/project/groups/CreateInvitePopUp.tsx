@@ -1,11 +1,11 @@
 import { useState } from "react";
+import { MAX_INVITE_MESSAGE_LENGTH } from "~/app/lib/groupLimits";
 import ImageSelect from "../../ui/ImageSelect";
 import type { OverviewGroup } from "../home/GroupOverviewElement";
 import { api } from "~/trpc/react";
 import TextField from "../../ui/TextField";
 import { primaryButton, secondaryButton } from "./buttonStyles";
-
-const MAX_MESSAGE_LENGTH = 150;
+import InvitePeoplePicker, { type InvitePerson } from "./InvitePeoplePicker";
 
 type CreateInvitePopUpProps = {
     groups: OverviewGroup[];
@@ -14,107 +14,100 @@ type CreateInvitePopUpProps = {
 }
 
 const CreateInvitePopUp = ({ groups, onClose, onSent }: CreateInvitePopUpProps) => {
+    const [groupId, setGroupId] = useState<string | null>(null)
+    const [invitees, setInvitees] = useState<InvitePerson[]>([])
+    const [message, setMessage] = useState("")
+
     const utils = api.useUtils()
     const inviteMutation = api.group.invite.useMutation({
         onSuccess: async () => {
-            await utils.user.notInGroup.invalidate()
             await utils.group.mySentInvites.invalidate()
             onSent()
         },
     })
+    const { data: group, isError } = api.group.get.useQuery({ groupId: groupId! }, { enabled: groupId !== null })
 
-    const [selectedGroupOption, setSelectedGroupOption] = useState<string | null>(null)
-    const [selectedUserOption, setSelectedUserOption] = useState<string | null>(null)
-    const [message, setMessage] = useState("")
+    const groupOptions = groups.map((option) => ({ value: option.id, label: option.name, image: option.image }))
 
-    const groupOptions = groups.map((group) => ({
-        value: group.id,
-        label: group.name,
-        image: group.image
-    }))
-
-    const { data: users, error: usersError } = api.user.notInGroup.useQuery(
-        { groupId: selectedGroupOption! },
-        { enabled: selectedGroupOption !== null, retry: false } // locks selected users till you select a group
-    )
-
-    const userOptions = (users ?? []).map((user) => ({
-        value: user.id,
-        label: user.name,
-        image: user.image ?? "/images/user.png"
-    }))
-
-    const sendInvite = () => {
-        if(!selectedGroupOption || !selectedUserOption) return
-
-        const trimmedMessage = message.trim()
-        inviteMutation.mutate({
-            groupId: selectedGroupOption,
-            inviteeId: selectedUserOption,
-            message: trimmedMessage === "" ? undefined : trimmedMessage
-        })
-
+    const getHint = () => {
+        if (groupId === null) return "Choose a group first."
+        if (isError) return "Couldn't load this group."
+        if (group && !group.isAdmin) return "Only admins of this group can invite people."
+        return "Search for someone to invite."
     }
 
-    const error = usersError ?? inviteMutation.error
+    const sendInvites = () => {
+        if (groupId === null || invitees.length === 0) return
+        inviteMutation.mutate({
+            groupId,
+            inviteeIds: invitees.map(({ id }) => id),
+            message: message.trim() || undefined,
+        })
+    }
 
     return (
         <div className="flex min-h-full flex-col">
-            <div className="grid grid-cols-2 gap-4">
-                <div className="min-w-0">
+            <div className="grid grid-cols-2 gap-6">
+                <div className="flex min-w-0 flex-col">
                     <span className="mb-1 block">Group</span>
                     <ImageSelect
                         className="relative"
                         placeholder="Choose a group"
-                        value={selectedGroupOption}
+                        value={groupId}
                         options={groupOptions}
                         onChange={(value) => {
-                            setSelectedGroupOption(value)
-                            setSelectedUserOption(null) // previous user may already be in the new group
+                            if (value === groupId) return
+                            setGroupId(value)
+                            setInvitees([]) // they may already be in the new group
+                            inviteMutation.reset()
                         }}
                     />
+
+                    <TextField
+                        id="message"
+                        label="Message (optional)"
+                        className="mt-3 min-h-0 flex-1"
+                        multiline
+                        rows={3}
+                        maxLength={MAX_INVITE_MESSAGE_LENGTH}
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                    />
+                    <span className="text-text-muted self-end text-sm tabular-nums">
+                        {message.length}/{MAX_INVITE_MESSAGE_LENGTH}
+                    </span>
                 </div>
 
                 <div className="min-w-0">
-                    <span className="mb-1 block">Person</span>
-                    <ImageSelect
-                        className="relative"
-                        placeholder={selectedGroupOption === null ? "Choose a group first" : "Choose a person"}
-                        value={selectedUserOption}
-                        options={userOptions}
-                        onChange={(value) => setSelectedUserOption(value)}
-                        disabled={selectedGroupOption === null || !!usersError}
+                    <InvitePeoplePicker
+                        key={groupId}
+                        label="People"
+                        hint={getHint()}
+                        groupId={groupId ?? undefined}
+                        disabled={!group?.isAdmin}
+                        selected={invitees}
+                        onChange={(people) => {
+                            setInvitees(people)
+                            inviteMutation.reset()
+                        }}
                     />
                 </div>
             </div>
 
-            <TextField
-                id="message"
-                label="Message (optional)"
-                className="mt-5"
-                multiline
-                rows={4}
-                maxLength={MAX_MESSAGE_LENGTH}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-            />
-            <span className="text-text-muted self-end text-sm tabular-nums">
-                {message.length}/{MAX_MESSAGE_LENGTH}
-            </span>
-
-            {error && <p role="alert" className="mt-2 text-sm text-red-700">{error.message}</p>}
-
-            <div className="mt-auto flex justify-end gap-2 pt-4">
+            <div className="mt-auto flex items-center justify-end gap-2 pt-4">
+                {inviteMutation.error && (
+                    <p role="alert" className="mr-auto min-w-0 pr-4 text-sm text-red-700">{inviteMutation.error.message}</p>
+                )}
                 <button type="button" className={`${secondaryButton} rounded-lg`} onClick={onClose}>
                     Back
                 </button>
                 <button
                     type="button"
                     className={`${primaryButton} rounded-lg`}
-                    disabled={!selectedGroupOption || !selectedUserOption || inviteMutation.isPending}
-                    onClick={sendInvite}
+                    disabled={invitees.length === 0 || inviteMutation.isPending}
+                    onClick={sendInvites}
                 >
-                    {inviteMutation.isPending ? "Sending..." : "Send invite"}
+                    {inviteMutation.isPending ? "Sending..." : invitees.length > 1 ? `Send ${invitees.length} invites` : "Send invite"}
                 </button>
             </div>
         </div>

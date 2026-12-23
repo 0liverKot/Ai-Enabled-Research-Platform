@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { MAX_INVITES_ON_CREATE } from "~/app/lib/groupLimits";
+import { MAX_INVITES_AT_ONCE } from "~/app/lib/groupLimits";
 import { db } from "~/server/db";
 import { createUser } from "~/test/factories";
 import { createTestCaller } from "~/test/trpc";
@@ -40,7 +40,7 @@ describe("group.create", () => {
 
     it("rejects too many invites without creating the group", async () => {
         const { ada } = await setup();
-        const inviteeIds = Array.from({ length: MAX_INVITES_ON_CREATE + 1 }, (_, index) => `user-${index}`);
+        const inviteeIds = Array.from({ length: MAX_INVITES_AT_ONCE + 1 }, (_, index) => `user-${index}`);
         await expect(createTestCaller(ada).group.create({ name: "Lab", inviteeIds })).rejects.toMatchObject({ code: "BAD_REQUEST" });
         expect(await db.group.count()).toBe(0);
     });
