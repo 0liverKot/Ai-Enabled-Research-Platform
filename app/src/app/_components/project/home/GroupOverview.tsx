@@ -22,7 +22,7 @@ const GroupOverview = ({ className }: GroupOverviewProps) => {
     const { groups: myGroups, isPending, isError } = useMyGroups()
     const groups: OverviewGroup[] = myGroups.map((group) => ({
         ...group,
-        image: getGroupImageUrl(group),
+        image: getGroupImageUrl(group) ?? "/images/group-chat.png",
     }))
 
     return (
