@@ -1,31 +1,39 @@
+import { redirect } from "next/navigation";
+import { getSession } from "~/server/better-auth/server";
 import { api, HydrateClient } from "~/trpc/server";
 
 import FilesOverview from "~/app/_components/project/home/FilesOverview";
 import GroupOverview from "~/app/_components/project/home/GroupOverview";
 import MessagesOverview from "~/app/_components/project/home/MessagesOverview";
+import { mockConversations } from "~/app/_components/project/home/mockData";
 import TasksOverview from "~/app/_components/project/home/TasksOverview";
 
 const projectHomePage = async () => {
-    
-    // starts on the server, then streams into the client cache for useQuery
-    void api.group.myReceivedInvites.prefetch();
-    void api.group.mySentInvites.prefetch();
-    void api.group.mine.prefetch();
+    const session = await getSession();
+    if (!session) redirect("/auth/sign-in");
 
     // awaited, since data arriving mid-render causes a hydration mismatch
-    await api.folder.masters.prefetch();
+    const [groups] = await Promise.all([
+        api.group.mine(),
+        api.group.mine.prefetch(),
+        api.group.myReceivedInvites.prefetch(),
+        api.group.mySentInvites.prefetch(),
+        api.folder.masters.prefetch(),
+    ]);
 
     return (
         <HydrateClient>
-            <div className="grid h-full min-h-0 grid-cols-3 grid-rows-[repeat(3,minmax(0,1fr))] gap-4 overflow-hidden p-15">
-                <GroupOverview 
-                className="col-start-1 row-span-1 row-start-1 border-2 rounded-xl  bg-primary-secondary shadow-md"/>
-                <FilesOverview 
-                className="col-start-1 row-span-2 row-start-2 border-2 rounded-xl bg-primary-secondary shadow-md"/>
-                <MessagesOverview 
-                className="col-start-2 row-span-3 row-start-1 border-2 rounded-xl bg-primary-secondary shadow-md"/>
-                <TasksOverview 
-                className="col-start-3 row-span-3 row-start-1 border-2 rounded-xl bg-primary-secondary shadow-md" />
+            <div className="font-gauge bg-primary-main h-full overflow-y-auto">
+                <TasksOverview currentUserId={session.user.id} />
+                <div className="grid gap-x-8 gap-y-10 px-6 py-6 lg:grid-cols-[5fr_4fr_3fr]">
+                    <GroupOverview className="min-w-0" />
+                    <MessagesOverview
+                        className="min-w-0"
+                        conversations={groups.length > 0 ? mockConversations : []}
+                        isPreview
+                    />
+                    <FilesOverview className="min-w-0" />
+                </div>
             </div>
         </HydrateClient>
     );

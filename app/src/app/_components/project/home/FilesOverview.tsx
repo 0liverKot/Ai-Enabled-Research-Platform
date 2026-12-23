@@ -11,19 +11,18 @@ const FilesOverview = ({ className }: FilesOverviewProps) => {
     const { data: folders, isError } = api.folder.masters.useQuery()
 
     return (
-        <div className={`${className ?? ""} flex min-h-0 flex-col overflow-hidden p-2`}>
-            <span className="p-2 text-xl">Your Files</span>
-
-            <div className="border"></div>
-            <div className="min-h-0 flex-1 overflow-y-auto scrollbar-none">
-                <ul className="py-2">
-                    {folders?.map((folder) => (
-                        <FolderItem key={folder.id} id={folder.id} name={folder.name} />
-                    ))}
-                </ul>
-                {isError && <span className="block px-2 text-text-muted">{"Couldn't load your files"}</span>}
+        <section aria-labelledby="files-heading" className={className}>
+            <div className="flex h-10 items-center">
+                <h2 id="files-heading" className="text-xl font-bold font-stretch-125%">Files</h2>
             </div>
-        </div>
+
+            <ul className="mt-3 border-t pt-1">
+                {folders?.map((folder) => (
+                    <FolderItem key={folder.id} id={folder.id} name={folder.name} />
+                ))}
+            </ul>
+            {isError && <p className="text-text-muted py-2 text-sm">{"Couldn't load your files"}</p>}
+        </section>
     )
 }
 

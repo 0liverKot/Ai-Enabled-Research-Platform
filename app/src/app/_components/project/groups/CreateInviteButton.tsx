@@ -1,21 +1,19 @@
-'use client'
+"use client";
+
+import { PlusIcon } from "../Icons";
+import { secondaryButton } from "./buttonStyles";
 
 type CreateInviteButtonProps = {
-    buttonClassName?: string;
-    imageClassName?: string;
     onClick?: () => void;
 };
 
-const CreateInviteButton = ({
-    buttonClassName,
-    imageClassName,
-    onClick
-}: CreateInviteButtonProps) => {
+const CreateInviteButton = ({ onClick }: CreateInviteButtonProps) => {
     return (
-        <button className={buttonClassName} onClick={onClick}>
-            <img src="/images/add-user.png" className={imageClassName}/>
+        <button type="button" className={secondaryButton} onClick={onClick}>
+            <PlusIcon className="h-4 w-4" />
+            Invite someone
         </button>
-    )
-}
+    );
+};
 
 export default CreateInviteButton;

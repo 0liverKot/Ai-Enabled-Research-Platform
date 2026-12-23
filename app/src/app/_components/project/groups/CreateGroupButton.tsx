@@ -1,19 +1,17 @@
 "use client";
 
+import { PlusIcon } from "../Icons";
+import { primaryButton } from "./buttonStyles";
+
 type CreateGroupButtonProps = {
-    buttonClassName?: string;
-    imageClassName?: string;
     onClick?: () => void;
 };
 
-const CreateGroupButton = ({
-    buttonClassName,
-    imageClassName,
-    onClick,
-}: CreateGroupButtonProps) => {
+const CreateGroupButton = ({ onClick }: CreateGroupButtonProps) => {
     return (
-        <button type="button" className={buttonClassName} onClick={onClick}>
-            <img src="/images/plus.png" className={imageClassName}></img>
+        <button type="button" className={primaryButton} onClick={onClick}>
+            <PlusIcon className="h-4 w-4" />
+            New group
         </button>
     );
 };

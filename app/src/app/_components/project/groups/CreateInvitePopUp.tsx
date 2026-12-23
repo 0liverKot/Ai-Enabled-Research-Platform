@@ -1,25 +1,25 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import ImageSelect from "../../ui/ImageSelect";
 import type { OverviewGroup } from "../home/GroupOverviewElement";
 import { api } from "~/trpc/react";
 import TextField from "../../ui/TextField";
+import { primaryButton, secondaryButton } from "./buttonStyles";
 
 type CreateInvitePopUpProps = {
     className?: string;
     groups: OverviewGroup[];
     onClose: () => void;
+    onSent: () => void;
 }
 
-const CreateInvitePopUp = ({className, groups, onClose}: CreateInvitePopUpProps) => {
-    const ref = useRef<HTMLDivElement>(null)
-
+const CreateInvitePopUp = ({ className, groups, onClose, onSent }: CreateInvitePopUpProps) => {
     const utils = api.useUtils()
-    const inivteMutation = api.group.invite.useMutation({
+    const inviteMutation = api.group.invite.useMutation({
         onSuccess: async () => {
             await utils.user.notInGroup.invalidate()
-            onClose()
+            await utils.group.mySentInvites.invalidate()
+            onSent()
         },
-        onError: (err) => alert(err.message)
     })
 
     const [selectedGroupOption, setSelectedGroupOption] = useState<string | null>(null)
@@ -32,9 +32,9 @@ const CreateInvitePopUp = ({className, groups, onClose}: CreateInvitePopUpProps)
         image: group.image
     }))
 
-    const { data: users } = api.user.notInGroup.useQuery(
+    const { data: users, error: usersError } = api.user.notInGroup.useQuery(
         { groupId: selectedGroupOption! },
-        { enabled: selectedGroupOption !== null } // locks selected users till you select a group
+        { enabled: selectedGroupOption !== null, retry: false } // locks selected users till you select a group
     )
 
     const userOptions = (users ?? []).map((user) => ({
@@ -47,7 +47,7 @@ const CreateInvitePopUp = ({className, groups, onClose}: CreateInvitePopUpProps)
         if(!selectedGroupOption || !selectedUserOption) return
 
         const trimmedMessage = message.trim()
-        inivteMutation.mutate({
+        inviteMutation.mutate({
             groupId: selectedGroupOption,
             inviteeId: selectedUserOption,
             message: trimmedMessage === "" ? undefined : trimmedMessage
@@ -55,67 +55,64 @@ const CreateInvitePopUp = ({className, groups, onClose}: CreateInvitePopUpProps)
 
     }
 
-    useEffect(() => {
-        const handleClick = (e: MouseEvent) => {
-            if (ref.current && !ref.current.contains(e.target as Node)) {
-                onClose()
-            }
-        }   
-        document.addEventListener("mousedown", handleClick)
-        return () => document.removeEventListener("mousedown", handleClick)
-    }, [onClose])
-    
-    return (
-        <div ref={ref} className={className}>
-                 
-            <div className="flex justify-between">
-                <span className="text-xl underline">Send An Invite</span>
-                
-                <button className="text-xl hover:scale-105" type="button" aria-label="Close" onClick={onClose}>
-                    X
-                </button>
+    const error = usersError ?? inviteMutation.error
 
+    return (
+        <div className={className}>
+            <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <span className="mb-1 block font-medium">Group</span>
+                    <ImageSelect
+                        className="relative"
+                        placeholder="Choose a group"
+                        value={selectedGroupOption}
+                        options={groupOptions}
+                        onChange={(value) => {
+                            setSelectedGroupOption(value)
+                            setSelectedUserOption(null) // previous user may already be in the new group
+                        }}
+                    />
+                </div>
+
+                <div>
+                    <span className="mb-1 block font-medium">Person</span>
+                    <ImageSelect
+                        className="relative"
+                        placeholder={selectedGroupOption === null ? "Choose a group first" : "Choose a person"}
+                        value={selectedUserOption}
+                        options={userOptions}
+                        onChange={(value) => setSelectedUserOption(value)}
+                        disabled={selectedGroupOption === null || !!usersError}
+                    />
+                </div>
             </div>
 
-            <label className="text-text-muted mt-4">Select a group:</label>
-            <ImageSelect 
-                className="relative"
-                value={selectedGroupOption}
-                options={groupOptions}
-                onChange={(value) => {
-                    setSelectedGroupOption(value)
-                    setSelectedUserOption(null) // previous user may already be in the new group
-                }}
-            />
-
-            <label className="text-text-muted mt-4">Select a user:</label>
-            <ImageSelect
-                className="relative"
-                value={selectedUserOption}
-                options={userOptions}
-                onChange={(value) => setSelectedUserOption(value)}
-                disabled={selectedGroupOption === null}
-            />
-
-            <label className="text-text-muted mt-4">
-                Add a message
-                <label className="text-sm">{" (optional)"}</label>
-                :
-            </label>
-            <TextField 
-                id="message" 
-                label="" 
-                multiline rows={3}
+            <TextField
+                id="message"
+                label="Message (optional)"
+                className="mt-4 font-medium"
+                multiline
+                rows={3}
+                maxLength={150}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                />
+            />
 
-            <button 
-            className="border w-1/2 mt-4 h-10 bg-accent-main text-text-accent-secondary rounded-xl border hover:scale-105 hover:bg-accent-secondary"
-            onClick={sendInvite}
-            >
-                {inivteMutation.isPending ? "Sending..." : "Send"}
-            </button>
+            {error && <p role="alert" className="text-sm text-red-700">{error.message}</p>}
+
+            <div className="mt-4 flex justify-end gap-2">
+                <button type="button" className={secondaryButton} onClick={onClose}>
+                    Back
+                </button>
+                <button
+                    type="button"
+                    className={primaryButton}
+                    disabled={!selectedGroupOption || !selectedUserOption || inviteMutation.isPending}
+                    onClick={sendInvite}
+                >
+                    {inviteMutation.isPending ? "Sending" : "Send invitation"}
+                </button>
+            </div>
         </div>
     )
 }

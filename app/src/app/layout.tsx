@@ -1,7 +1,7 @@
 import "~/styles/globals.css";
 
 import { type Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Archivo, Geist } from "next/font/google";
 
 import { TRPCReactProvider } from "~/trpc/react";
 
@@ -16,12 +16,18 @@ const geist = Geist({
     variable: "--font-geist-sans",
 });
 
+const archivo = Archivo({
+    subsets: ["latin"],
+    axes: ["wdth"],
+    variable: "--font-archivo",
+});
+
 export default async function RootLayout({
     children,
 }: Readonly<{ children: React.ReactNode }>) {
 
     return (
-        <html lang="en" className={`${geist.variable} text-text-main`} >
+        <html lang="en" className={`${geist.variable} ${archivo.variable} text-text-main`} >
             <body>
                 <TRPCReactProvider>{children}</TRPCReactProvider>
             </body>
