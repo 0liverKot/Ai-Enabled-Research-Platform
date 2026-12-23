@@ -18,8 +18,6 @@ const ChatGroupPage = async ({ params }: ChatGroupPageProps) => {
         throw error
     }
 
-    if (!mainChannel) notFound()
-
     redirect(`/project/chat/${groupId}/${mainChannel.id}`)
 }
 

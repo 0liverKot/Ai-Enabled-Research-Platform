@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { requireAdmin, requireMember } from "../groupHelpers";
-import { requireChannelMember } from "../channelHelpers";
+import { ensureMainChannel, requireChannelMember } from "../channelHelpers";
 
 export const channelRouter = createTRPCRouter({
     create: protectedProcedure
@@ -23,6 +23,9 @@ export const channelRouter = createTRPCRouter({
         .input(z.object({ groupId: z.string() }))
         .query(async ({ ctx, input }) => {
             await requireMember(ctx.db, input.groupId, ctx.session.user.id)
+
+            // the sidebar loads alongside the redirect to the main channel, so it can't rely on that creating it
+            await ensureMainChannel(ctx.db, input.groupId)
 
             return ctx.db.channel.findMany({
                 where: { groupId: input.groupId, isDM: false },
@@ -65,13 +68,7 @@ export const channelRouter = createTRPCRouter({
         .query(async ({ ctx, input }) => {
             await requireMember(ctx.db, input.groupId, ctx.session.user.id)
 
-            return await ctx.db.channel.findFirst({
-                where: { groupId: input.groupId, main: true },
-                select: { 
-                    id: true,
-                    name: true
-                } 
-            })
+            return ensureMainChannel(ctx.db, input.groupId)
        }),
     
     getChannel: protectedProcedure
