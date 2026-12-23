@@ -26,6 +26,12 @@ const ChatSideBar = ({ group, channels, dms }: ChatSideBarProps) => {
             </header>
 
             <nav className="scrollbar-none flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-3">
+                <ChatBarOption
+                    label="Gantt Chart"
+                    href={`/project/chat/${group.id}/gantt`}
+                    leading={<img src="/images/calendar.png" alt="" className="h-4 w-4 object-contain" />}
+                />
+
                 <ExpandableList label="Channels">
                     {channels.map((channel) => (
                         <ChatBarOption

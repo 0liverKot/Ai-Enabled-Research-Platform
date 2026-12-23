@@ -27,21 +27,43 @@ const taskSelect = {
     assignees: { select: { id: true, name: true, image: true }, orderBy: { name: "asc" } },
 } as const;
 
+const chartWhere = (groupId: string | null, userId: string) =>
+    groupId !== null ? { groupId } : { groupId: null, createdById: userId };
+
 const toIds = (ids: string[]) => ids.map((id) => ({ id }));
 
 export const ganttRouter = createTRPCRouter({
-    // a null groupId means the user's personal chart
+    // a null groupId means the user's personal chart, from and to limit it to tasks overlapping those days
     list: protectedProcedure
-        .input(z.object({ groupId: z.string().nullable() }))
+        .input(z.object({ groupId: z.string().nullable(), from: day.optional(), to: day.optional() }))
         .query(async ({ ctx, input }) => {
             const userId = ctx.session.user.id;
             if (input.groupId !== null) await requireMember(ctx.db, input.groupId, userId);
 
             return ctx.db.ganttTask.findMany({
-                where: input.groupId !== null ? { groupId: input.groupId } : { groupId: null, createdById: userId },
+                where: {
+                    ...chartWhere(input.groupId, userId),
+                    startDate: { lte: input.to },
+                    endDate: { gte: input.from },
+                },
                 select: taskSelect,
                 orderBy: [{ startDate: "asc" }, { endDate: "asc" }, { id: "asc" }],
             });
+        }),
+
+    // first and last day used by any task, or null when there are none
+    bounds: protectedProcedure
+        .input(z.object({ groupId: z.string().nullable() }))
+        .query(async ({ ctx, input }) => {
+            const userId = ctx.session.user.id;
+            if (input.groupId !== null) await requireMember(ctx.db, input.groupId, userId);
+
+            const { _min, _max } = await ctx.db.ganttTask.aggregate({
+                where: chartWhere(input.groupId, userId),
+                _min: { startDate: true },
+                _max: { endDate: true },
+            });
+            return _min.startDate && _max.endDate ? { startDate: _min.startDate, endDate: _max.endDate } : null;
         }),
 
     create: protectedProcedure

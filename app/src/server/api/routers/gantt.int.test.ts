@@ -92,6 +92,35 @@ describe("personal tasks", () => {
     });
 });
 
+describe("paging by date", () => {
+    it("lists tasks overlapping the requested days, including both ends", async () => {
+        const { bob, group, gantt } = await setup();
+        await gantt(bob).create({ ...task, groupId: group.id });
+        const count = async (from: string, to: string) =>
+            (await gantt(bob).list({ groupId: group.id, from, to })).length;
+
+        expect(await count("2026-01-01", "2026-01-04")).toBe(0);
+        expect(await count("2026-01-01", "2026-01-05")).toBe(1);
+        expect(await count("2026-01-06", "2026-01-07")).toBe(1);
+        expect(await count("2026-01-09", "2026-01-31")).toBe(1);
+        expect(await count("2026-01-10", "2026-01-31")).toBe(0);
+    });
+
+    it("gives the first and last day of the chart", async () => {
+        const { ada, bob, eve, group, gantt } = await setup();
+        expect(await gantt(bob).bounds({ groupId: group.id })).toBeNull();
+
+        await gantt(bob).create({ ...task, groupId: group.id });
+        await gantt(ada).create({ ...task, groupId: group.id, startDate: "2025-06-01", endDate: "2025-06-02" });
+        await gantt(bob).create({ ...task, groupId: null, endDate: "2030-01-01" });
+
+        expect(await gantt(bob).bounds({ groupId: group.id }))
+            .toEqual({ startDate: new Date("2025-06-01"), endDate: new Date("2026-01-09") });
+        expect(await gantt(ada).bounds({ groupId: null })).toBeNull();
+        await expect(gantt(eve).bounds({ groupId: group.id })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    });
+});
+
 describe("validation", () => {
     it("rejects an end date before the start date, including on partial updates", async () => {
         const { bob, gantt } = await setup();
