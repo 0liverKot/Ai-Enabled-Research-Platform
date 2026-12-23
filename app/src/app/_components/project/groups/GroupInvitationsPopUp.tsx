@@ -111,7 +111,7 @@ const GroupInvitationsPopUp = ({ groups, onClose }: GroupInvitationsPopUpProps) 
                     >
                         {active.isPending && <p className="text-text-muted">Loading invitations...</p>}
                         {active.error && <p role="alert" className="text-red-700">{"Couldn't load invitations."}</p>}
-                        {active.data?.length === 0 && (
+                        {!active.error && active.data?.length === 0 && (
                             <p className="text-text-muted">
                                 {activeTab === "received"
                                     ? "No invitations right now. When someone invites you to a group, it shows up here."

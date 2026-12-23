@@ -1,5 +1,6 @@
 import { getGroupImageUrl } from "~/app/lib/groupImage";
 import { timeAgo } from "~/app/lib/time";
+import PersonAvatar from "./PersonAvatar";
 
 type InviteRowProps = {
     person: { name: string; image: string | null };
@@ -12,28 +13,13 @@ type InviteRowProps = {
     children: React.ReactNode;
 };
 
-const getInitials = (name: string) => {
-    const words = name.trim().split(/\s+/);
-    const last = words.length > 1 ? words.at(-1)! : "";
-    return `${words[0]?.charAt(0) ?? ""}${last.charAt(0)}`.toUpperCase();
-};
-
 const InviteRow = ({ person, lead, group, details, message, createdAt, error, children }: InviteRowProps) => {
     const groupImage = getGroupImageUrl(group);
 
     return (
         <li className="@container border-b py-5 first:pt-1 last:border-b-0">
             <div className="flex gap-4">
-                {person.image ? (
-                    <img src={person.image} alt="" className="h-11 w-11 shrink-0 rounded-full object-cover" />
-                ) : (
-                    <span
-                        aria-hidden="true"
-                        className="bg-primary-tertiary text-text-accent flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
-                    >
-                        {getInitials(person.name)}
-                    </span>
-                )}
+                <PersonAvatar person={person} className="h-11 w-11 text-sm" />
 
                 <div className="flex min-w-0 flex-1 flex-col gap-3 @xl:flex-row @xl:items-start @xl:justify-between @xl:gap-6">
                     <div className="min-w-0">

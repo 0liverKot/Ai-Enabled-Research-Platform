@@ -1,15 +1,14 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import { GROUP_IMAGE_TYPES } from "~/app/lib/groupImage";
 import { resizeImage } from "~/app/lib/resizeImage";
+import { PlusIcon } from "../Icons";
 
 type GroupImagePickerProps = {
-    className?: string;
     image: Blob | null;
-    disabled?: boolean;
     onChange: (image: Blob) => void;
 };
 
-const GroupImagePicker = ({ className, image, disabled, onChange }: GroupImagePickerProps) => {
+const GroupImagePicker = ({ image, onChange }: GroupImagePickerProps) => {
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [hasError, setHasError] = useState(false);
 
@@ -33,24 +32,40 @@ const GroupImagePicker = ({ className, image, disabled, onChange }: GroupImagePi
     };
 
     return (
-        <label
-            className={`${className ?? ""} text-text-muted hover:border-accent-main has-focus-visible:outline-accent-main flex cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-md border border-dashed p-2 text-center has-focus-visible:outline-2 has-disabled:cursor-not-allowed has-disabled:opacity-60`}
-        >
-            <input
-                type="file"
-                accept={GROUP_IMAGE_TYPES.join(",")}
-                disabled={disabled}
-                onChange={handleChange}
-                className="sr-only"
-            />
-            {previewUrl && <img src={previewUrl} alt="" className="min-h-0 flex-1 rounded-xl object-contain" />}
-            <span>{previewUrl ? "Change image" : "Add an image (optional)"}</span>
+        <div className="w-28 shrink-0">
+            <span aria-hidden="true" className="mb-1 block">Image</span>
+            <label
+                className={`text-text-muted hover:border-accent-main hover:text-text-accent has-focus-visible:outline-accent-main relative flex h-28 w-28 cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-xl text-sm transition-colors has-focus-visible:outline-2 has-disabled:cursor-not-allowed has-disabled:opacity-60 ${
+                    previewUrl ? "" : "border-2 border-dashed"
+                }`}
+            >
+                <input
+                    type="file"
+                    aria-label="Group image (optional)"
+                    accept={GROUP_IMAGE_TYPES.join(",")}
+                    onChange={handleChange}
+                    className="sr-only"
+                />
+                {previewUrl ? (
+                    <>
+                        <img src={previewUrl} alt="" className="h-full w-full object-cover" />
+                        <span aria-hidden="true" className="bg-ink/75 text-text-inverted absolute inset-x-0 bottom-0 py-1 text-center text-xs">
+                            Change
+                        </span>
+                    </>
+                ) : (
+                    <>
+                        <PlusIcon />
+                        <span aria-hidden="true">Optional</span>
+                    </>
+                )}
+            </label>
             {hasError && (
-                <span role="alert" className="text-sm text-red-500">
-                    {"That image couldn't be opened. Try a PNG, JPEG or WebP."}
-                </span>
+                <p role="alert" className="mt-1 text-xs text-red-700">
+                    {"Couldn't open that. Try a PNG, JPEG or WebP."}
+                </p>
             )}
-        </label>
+        </div>
     );
 };
 

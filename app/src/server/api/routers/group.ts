@@ -7,13 +7,18 @@ import { createChannel, createDM } from "../channelHelpers";
 import { ensureGroupMasterFolder } from "../folderHelpers";
 import { createUploadUrl, deleteObject, deleteObjects, deletePrefix, statObject } from "~/server/garage/storage";
 import { GROUP_IMAGE_TYPES, isGroupImageType, MAX_GROUP_IMAGE_BYTES } from "~/app/lib/groupImage";
+import { MAX_GROUP_DESCRIPTION_LENGTH, MAX_GROUP_NAME_LENGTH, MAX_INVITES_ON_CREATE } from "~/app/lib/groupLimits";
 import { randomUUID } from "crypto";
 
 const groupImagePrefix = (groupId: string) => `groups/${groupId}/images/`;
 
 export const groupRouter = createTRPCRouter({
     create: protectedProcedure
-        .input(z.object({ name: z.string().trim().min(1).max(50), description: z.string().trim().min(1).max(250).optional()}))
+        .input(z.object({
+            name: z.string().trim().min(1).max(MAX_GROUP_NAME_LENGTH),
+            description: z.string().trim().min(1).max(MAX_GROUP_DESCRIPTION_LENGTH).optional(),
+            inviteeIds: z.array(z.string()).max(MAX_INVITES_ON_CREATE).default([]),
+        }))
         .mutation(({ ctx, input }) => 
             ctx.db.$transaction(async (tx) => {
                 const group = await tx.group.create({
@@ -25,6 +30,15 @@ export const groupRouter = createTRPCRouter({
                 })
                 await createChannel(tx, group.id, "general", true)
                 await ensureGroupMasterFolder(tx, group)
+
+                // skips accounts deleted since they were picked
+                const invitees = await tx.user.findMany({
+                    where: { id: { in: input.inviteeIds, not: ctx.session.user.id } },
+                    select: { id: true },
+                })
+                await tx.groupInvitation.createMany({
+                    data: invitees.map(({ id }) => ({ groupId: group.id, inviterId: ctx.session.user.id, inviteeId: id })),
+                })
                 return { id: group.id }
             }) 
         ),

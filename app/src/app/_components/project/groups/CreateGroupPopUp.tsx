@@ -1,9 +1,12 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
+import { MAX_GROUP_DESCRIPTION_LENGTH, MAX_GROUP_NAME_LENGTH } from "~/app/lib/groupLimits";
 import PopUpCloseButton from "../../ui/PopUpCloseButton";
 import TextField from "../../ui/TextField";
 import { api } from "~/trpc/react";
+import { primaryButton, secondaryButton } from "./buttonStyles";
 import GroupImagePicker from "./GroupImagePicker";
+import InvitePeoplePicker, { type InvitePerson } from "./InvitePeoplePicker";
 import { useDismiss } from "./useDismiss";
 import { useGroupImageUpload } from "./useGroupImageUpload";
 
@@ -12,35 +15,38 @@ type CreateGroupPopUpProps = {
 };
 
 const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
-    
     const ref = useRef<HTMLDivElement>(null)
-    
-    const utils = api.useUtils()
-    const uploadImage = useGroupImageUpload()
+
+    const [name, setName] = useState("")
+    const [description, setDescription] = useState("")
     const [image, setImage] = useState<Blob | null>(null)
+    const [invitees, setInvitees] = useState<InvitePerson[]>([])
     const [hasImageFailed, setHasImageFailed] = useState(false)
 
+    const utils = api.useUtils()
+    const uploadImage = useGroupImageUpload()
     const createMutation = api.group.create.useMutation({
         onSuccess: async ({ id }) => {
             const isImageSaved = image === null || (await uploadImage(id, image).then(() => true, () => false))
-            await utils.group.mine.invalidate()
-            await utils.folder.masters.invalidate()
+            await Promise.all([
+                utils.group.mine.invalidate(),
+                // invalidating wouldn't refetch it while the invitations popup is closed
+                utils.group.mySentInvites.prefetch(undefined, { staleTime: 0 }),
+                utils.folder.masters.invalidate(),
+            ])
             if (isImageSaved) onClose()
             else setHasImageFailed(true)
         },
     })
 
-    const [groupName, setGroupName] = useState("")
-    const [groupDescription, setGroupDescription] = useState("")
+    const handleSubmit = (e: FormEvent) => {
+        e.preventDefault()
+        if (!name.trim() || createMutation.isPending || hasImageFailed) return
 
-    const createGroup = () => {
-        if (!groupName.trim()) return
-
-        const trimmedName = groupName.trim()
-        const trimmedDescription = groupDescription.trim()
         createMutation.mutate({
-            name: trimmedName,
-            description: trimmedDescription === "" ? undefined : trimmedDescription
+            name: name.trim(),
+            description: description.trim() || undefined,
+            inviteeIds: invitees.map(({ id }) => id),
         })
     }
 
@@ -48,75 +54,90 @@ const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
 
     // rendered in body, outside the home page's own font
     return createPortal(
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-            <div ref={ref} className="relative flex h-1/2 w-1/2 flex-col overflow-hidden rounded-xl bg-primary-main p-10 pt-12 shadow-xl">
-                <div aria-hidden="true" className="bg-accent-main absolute inset-x-0 top-0 h-4" />
-                <div className="flex items-center justify-between">
-                    <h2 className="text-xl underline">Create a group</h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+            <div
+                ref={ref}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="create-group-title"
+                className="bg-primary-main flex max-h-[95vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl shadow-xl"
+            >
+                <div aria-hidden="true" className="bg-accent-main h-4 shrink-0" />
+
+                <div className="mx-10 mt-6 flex shrink-0 items-center justify-between border-b pb-3">
+                    <h2 id="create-group-title" className="text-xl font-semibold">Create a group</h2>
                     <PopUpCloseButton onClick={onClose} />
                 </div>
 
-                <div className="flex min-h-0 flex-1 flex-row w-full gap-4 mt-4">
-                    <div className="flex flex-col bg-primary-secondary h-full w-1/2 p-2 rounded-md">
-                        <TextField
-                            id="group-name"
-                            label="Group Name:"
-                            className="mt-2 text-text-muted"
-                            value={groupName}
-                            onChange={(e) => setGroupName(e.target.value)}
-                        />
-
-                        <label className="text-text-muted">
-                            Group Description
-                            <label className="text-sm">{" (optional)"}</label>
-                            :
-                        </label>
-                        <TextField
-                            id="group-description"
-                            label=""
-                            className="min-h-0 flex-1"
-                            multiline
-                            value={groupDescription}
-                            onChange={(e) => setGroupDescription(e.target.value)}
-                        />
-                    </div>
-
-                    <div className="flex min-h-0 flex-col w-1/2 gap-2">
-                        <GroupImagePicker
-                            className="bg-primary-secondary h-1/2 min-h-0"
-                            image={image}
+                <form onSubmit={handleSubmit} className="flex min-h-0 flex-col">
+                    <div className="min-h-0 overflow-y-auto px-10 pt-5">
+                        <fieldset
                             disabled={createMutation.isPending || hasImageFailed}
-                            onChange={setImage}
-                        />
-                        
-                        <div className="text-text-muted bg-primary-secondary h-1/4">
-                            Invite Users
-                        </div>
-
-                        {createMutation.error && (
-                            <span role="alert" className="text-sm text-red-500">{createMutation.error.message}</span>
-                        )}
-
-                        {hasImageFailed && (
-                            <span role="alert" className="text-sm text-red-500">
-                                {"Your group was created, but the image couldn't be saved. You can add it from the group's chat."}
-                            </span>
-                        )}
-
-                        <button 
-                        type="button"
-                        disabled={createMutation.isPending}
-                        className="bg-accent-main rounded-md w-1/2 h-10 shrink-0 text-text-accent-secondary m-auto hover:scale-105 disabled:opacity-60"
-                        onClick={hasImageFailed ? onClose : createGroup}
+                            className="min-w-0"
                         >
-                            {hasImageFailed ? "Close" : createMutation.isPending ? "Creating..." : "Create Group"}
-                        </button>
+                            <div className="flex gap-6">
+                                <GroupImagePicker image={image} onChange={setImage} />
+
+                                <div className="min-w-0 flex-1">
+                                    <TextField
+                                        id="group-name"
+                                        label="Name"
+                                        value={name}
+                                        onChange={(e) => setName(e.target.value)}
+                                        maxLength={MAX_GROUP_NAME_LENGTH}
+                                        autoComplete="off"
+                                        required
+                                        autoFocus
+                                    />
+                                    <TextField
+                                        id="group-description"
+                                        label="Description (optional)"
+                                        className="mt-2"
+                                        multiline
+                                        rows={3}
+                                        value={description}
+                                        onChange={(e) => setDescription(e.target.value)}
+                                        maxLength={MAX_GROUP_DESCRIPTION_LENGTH}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="mt-3">
+                                <InvitePeoplePicker selected={invitees} onChange={setInvitees} />
+                            </div>
+                        </fieldset>
                     </div>
-                </div>
 
+                    <div className="flex shrink-0 items-center justify-end gap-2 px-10 pt-5 pb-8">
+                        {(createMutation.error ?? hasImageFailed) && (
+                            <p role="alert" className="mr-auto min-w-0 pr-4 text-sm text-red-700">
+                                {hasImageFailed
+                                    ? "Your group was created, but the image couldn't be saved. You can add it from the group's chat."
+                                    : "Couldn't create the group. Try again."}
+                            </p>
+                        )}
 
+                        {hasImageFailed ? (
+                            <button type="button" className={`${primaryButton} rounded-lg`} onClick={onClose}>
+                                Close
+                            </button>
+                        ) : (
+                            <>
+                                <button type="button" className={`${secondaryButton} rounded-lg`} onClick={onClose}>
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    className={`${primaryButton} rounded-lg`}
+                                    disabled={!name.trim() || createMutation.isPending}
+                                >
+                                    {createMutation.isPending ? "Creating..." : "Create group"}
+                                </button>
+                            </>
+                        )}
+                    </div>
+                </form>
             </div>
-
         </div>,
         document.body,
     );

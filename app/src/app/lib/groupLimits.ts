@@ -1,0 +1,3 @@
+export const MAX_GROUP_NAME_LENGTH = 50;
+export const MAX_GROUP_DESCRIPTION_LENGTH = 250;
+export const MAX_INVITES_ON_CREATE = 50;
