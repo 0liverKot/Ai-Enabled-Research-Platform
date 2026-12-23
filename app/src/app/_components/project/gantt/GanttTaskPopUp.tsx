@@ -41,10 +41,8 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
         onClose();
     };
     const handleSaved = async (saved: GanttTask) => {
-        // its new dates might not be loaded yet, the first day is enough to show it
-        const start = toDay(saved.startDate);
-        onSaved({ start, end: start });
         await finish();
+        onSaved({ start: toDay(saved.startDate), end: toDay(saved.endDate) });
     };
     const createMutation = api.gantt.create.useMutation({ onSuccess: handleSaved });
     const updateMutation = api.gantt.update.useMutation({ onSuccess: handleSaved });

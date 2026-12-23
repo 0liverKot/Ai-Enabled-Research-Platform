@@ -5,19 +5,20 @@ import type { GanttTask } from "./GanttChart";
 import GanttHeader from "./GanttHeader";
 
 const MAX_AVATARS = 3;
-// days kept visible to the left of today when jumping to it
-const TODAY_OFFSET_DAYS = 3;
+// days kept visible to the left of a day when jumping to it
+const JUMP_OFFSET_DAYS = 3;
 // empty space (px) around the tasks, wide enough that every zoom level scrolls even on a 4K screen
 const PADDING_BEFORE_PX = 1120;
 const PADDING_AFTER_PX = 4400;
 
-export type GanttTimelineHandle = { scrollToToday: () => void };
+export type GanttTimelineHandle = { scrollToDay: (day: number, behavior?: ScrollBehavior) => void };
 
 type GanttTimelineProps = {
     ref: Ref<GanttTimelineHandle>;
     tasks: GanttTask[];
-    // days covered by every task, including ones that aren't loaded
+    // days covered by every task, including ones without a row
     bounds: DayRange | null;
+    isLoading: boolean;
     today: number;
     dayWidth: number;
     canManage: (task: GanttTask) => boolean;
@@ -31,6 +32,7 @@ const GanttTimeline = ({
     ref,
     tasks,
     bounds,
+    isLoading,
     today,
     dayWidth,
     canManage,
@@ -61,7 +63,7 @@ const GanttTimeline = ({
         if (!el) return;
 
         const last = lastViewRef.current;
-        const leftDay = last ? last.rangeStart + scrollLeftRef.current / last.dayWidth : today - TODAY_OFFSET_DAYS;
+        const leftDay = last ? last.rangeStart + scrollLeftRef.current / last.dayWidth : today - JUMP_OFFSET_DAYS;
         if (last?.rangeStart !== rangeStart || last.dayWidth !== dayWidth) {
             el.scrollLeft = (leftDay - rangeStart) * dayWidth;
             scrollLeftRef.current = el.scrollLeft;
@@ -89,12 +91,9 @@ const GanttTimeline = ({
     }, [rangeStart, dayWidth, onVisibleChange]);
 
     useImperativeHandle(ref, () => ({
-        scrollToToday: () =>
-            scrollRef.current?.scrollTo({
-                left: (today - TODAY_OFFSET_DAYS - rangeStart) * dayWidth,
-                behavior: "smooth",
-            }),
-    }), [today, rangeStart, dayWidth]);
+        scrollToDay: (day, behavior) =>
+            scrollRef.current?.scrollTo({ left: (day - JUMP_OFFSET_DAYS - rangeStart) * dayWidth, behavior }),
+    }), [rangeStart, dayWidth]);
 
     const weekWidth = 7 * dayWidth;
     const lineWidth = dayWidth >= 24 ? dayWidth : weekWidth;
@@ -180,9 +179,9 @@ const GanttTimeline = ({
 
                 <div className="flex flex-1">
                     <div className="bg-primary-secondary sticky left-0 z-10 w-60 shrink-0 border-r" />
-                    {!bounds && tasks.length === 0 && (
+                    {tasks.length === 0 && !isLoading && (
                         <p className="text-text-muted sticky left-60 self-start p-4">
-                            No tasks yet. Add one to start the chart.
+                            {bounds ? "No tasks around these dates." : "No tasks yet. Add one to start the chart."}
                         </p>
                     )}
                 </div>

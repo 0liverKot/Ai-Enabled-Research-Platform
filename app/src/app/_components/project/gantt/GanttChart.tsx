@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fromDay, getToday, toDay, toIsoDay, type DayRange } from "~/app/lib/days";
 import { api, type RouterOutputs } from "~/trpc/react";
 import GanttTaskPopUp from "./GanttTaskPopUp";
@@ -8,15 +8,17 @@ import GanttTimeline, { type GanttTimelineHandle } from "./GanttTimeline";
 
 export type GanttTask = RouterOutputs["gantt"]["list"][number];
 
+// tasks within bufferDays of the visible days still get a row
+const DAYS_ZOOM = { label: "Days", dayWidth: 40, bufferDays: 7 };
 const ZOOM_LEVELS = [
-    { label: "Days", dayWidth: 40 },
-    { label: "Weeks", dayWidth: 16 },
-    { label: "Months", dayWidth: 6 },
+    DAYS_ZOOM,
+    { label: "Weeks", dayWidth: 16, bufferDays: 21 },
+    { label: "Months", dayWidth: 6, bufferDays: 60 },
 ];
 
 // tasks are fetched in pages covering this many days, as they're scrolled to
 const PAGE_DAYS = 120;
-// how far beyond the visible days to load
+// how far beyond the buffer to load
 const PRELOAD_DAYS = 30;
 
 const toPage = (day: number) => Math.floor(day / PAGE_DAYS);
@@ -44,29 +46,41 @@ const GanttChart = ({ groupId, userId }: GanttChartProps) => {
     const { data: members } = api.group.members.useQuery({ groupId });
 
     const timelineRef = useRef<GanttTimelineHandle>(null);
-    const [dayWidth, setDayWidth] = useState(40);
+    const [zoom, setZoom] = useState(DAYS_ZOOM);
+    const [visible, setVisible] = useState<DayRange>({ start: today, end: today });
+    // a day to scroll to once the chart is wide enough to include it
+    const [focusDay, setFocusDay] = useState<number | null>(null);
     const [openTask, setOpenTask] = useState<GanttTask | "new" | null>(null);
     const [error, setError] = useState<string | null>(null);
 
-    const loadDays = useCallback(({ start, end }: DayRange) => {
-        const wanted: number[] = [];
-        for (let page = toPage(start); page <= toPage(end); page++) wanted.push(page);
-
-        setPages((loaded) => {
-            const missing = wanted.filter((page) => !loaded.includes(page));
-            return missing.length > 0 ? [...loaded, ...missing] : loaded;
-        });
-    }, []);
+    const { dayWidth, bufferDays } = zoom;
 
     const handleVisibleChange = useCallback(
-        ({ start, end }: DayRange) => loadDays({ start: start - PRELOAD_DAYS, end: end + PRELOAD_DAYS }),
-        [loadDays],
+        (range: DayRange) => {
+            setVisible((old) => (old.start === range.start && old.end === range.end ? old : range));
+
+            const margin = bufferDays + PRELOAD_DAYS;
+            const wanted: number[] = [];
+            for (let page = toPage(range.start - margin); page <= toPage(range.end + margin); page++) {
+                wanted.push(page);
+            }
+            setPages((loaded) => {
+                const missing = wanted.filter((page) => !loaded.includes(page));
+                return missing.length > 0 ? [...loaded, ...missing] : loaded;
+            });
+        },
+        [bufferDays],
     );
 
     // a task spanning several pages is returned by each of them
     const tasks = [
         ...new Map(lists.flatMap((list) => list.data ?? []).map((task) => [task.id, task])).values(),
-    ].sort(byDate);
+    ]
+        .filter(
+            (task) =>
+                toDay(task.startDate) <= visible.end + bufferDays && toDay(task.endDate) >= visible.start - bufferDays,
+        )
+        .sort(byDate);
 
     const bounds = useMemo(
         () =>
@@ -75,6 +89,16 @@ const GanttChart = ({ groupId, userId }: GanttChartProps) => {
                 : null,
         [boundsQuery.data],
     );
+
+    useEffect(() => {
+        if (focusDay === null || !bounds || focusDay < bounds.start || focusDay > bounds.end) return;
+        timelineRef.current?.scrollToDay(focusDay);
+        setFocusDay(null);
+    }, [focusDay, bounds]);
+
+    const handleSaved = ({ start, end }: DayRange) => {
+        if (start > visible.end || end < visible.start) setFocusDay(start);
+    };
 
     const isLoadingTasks = lists.some((list) => list.isPending);
     const hasFailedTasks = lists.some((list) => list.isError && !list.data);
@@ -123,7 +147,7 @@ const GanttChart = ({ groupId, userId }: GanttChartProps) => {
 
                 <button
                     type="button"
-                    onClick={() => timelineRef.current?.scrollToToday()}
+                    onClick={() => timelineRef.current?.scrollToDay(today, "smooth")}
                     className="hover:bg-primary-tertiary rounded-md border px-3 py-1"
                 >
                     Today
@@ -134,10 +158,10 @@ const GanttChart = ({ groupId, userId }: GanttChartProps) => {
                         <button
                             key={level.label}
                             type="button"
-                            aria-pressed={level.dayWidth === dayWidth}
-                            onClick={() => setDayWidth(level.dayWidth)}
+                            aria-pressed={level === zoom}
+                            onClick={() => setZoom(level)}
                             className={`px-3 py-1 ${
-                                level.dayWidth === dayWidth
+                                level === zoom
                                     ? "bg-accent-main text-text-inverted"
                                     : "hover:bg-primary-tertiary"
                             }`}
@@ -167,6 +191,7 @@ const GanttChart = ({ groupId, userId }: GanttChartProps) => {
                         ref={timelineRef}
                         tasks={tasks}
                         bounds={bounds}
+                        isLoading={isLoadingTasks}
                         today={today}
                         dayWidth={dayWidth}
                         canManage={canManage}
@@ -184,7 +209,7 @@ const GanttChart = ({ groupId, userId }: GanttChartProps) => {
                     members={members.map((member) => member.user)}
                     canManage={openTask === "new" || canManage(openTask)}
                     today={today}
-                    onSaved={loadDays}
+                    onSaved={handleSaved}
                     onClose={() => setOpenTask(null)}
                 />
             )}
