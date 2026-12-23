@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import PopUpCloseButton from "../../ui/PopUpCloseButton";
 import TextField from "../../ui/TextField";
 import { api } from "~/trpc/react";
 import { useDismiss } from "./useDismiss";
@@ -40,12 +41,11 @@ const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
     // rendered in body, outside the home page's own font
     return createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-            <div ref={ref} className="relative flex h-1/2 w-1/2 flex-col overflow-hidden rounded-xl border-t-6 border-accent-main bg-primary-main p-10 shadow-xl">
-                <div className="flex justify-between">
+            <div ref={ref} className="relative flex h-1/2 w-1/2 flex-col overflow-hidden rounded-xl bg-primary-main p-10 pt-12 shadow-xl">
+                <div aria-hidden="true" className="bg-accent-main absolute inset-x-0 top-0 h-4" />
+                <div className="flex items-center justify-between">
                     <h2 className="text-xl underline">Create a group</h2>
-                    <button className="text-xl hover:scale-105" type="button" onClick={onClose}>
-                        X
-                    </button>
+                    <PopUpCloseButton onClick={onClose} />
                 </div>
 
                 <div className="flex flex-row h-full w-full gap-4 mt-4">

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toDay, toIsoDay, type DayRange } from "~/app/lib/days";
 import { api, type RouterOutputs } from "~/trpc/react";
+import PopUpCloseButton from "../../ui/PopUpCloseButton";
 import TextField from "../../ui/TextField";
 import type { GanttTask } from "./GanttChart";
 
@@ -94,141 +95,142 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                 role="dialog"
                 aria-modal="true"
                 aria-label={title}
-                className="border-accent-main bg-primary-main flex max-h-[90vh] w-full max-w-2xl flex-col overflow-y-auto rounded-xl border-t-6 p-8 shadow-xl"
+                className="bg-primary-main flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl shadow-xl"
             >
-                <div className="flex justify-between">
-                    <h2 className="text-xl underline">{title}</h2>
-                    <button className="text-xl hover:scale-105" type="button" aria-label="Close" onClick={onClose}>
-                        X
-                    </button>
-                </div>
+                <div aria-hidden="true" className="bg-accent-main h-4 shrink-0" />
+                <div className="min-h-0 overflow-y-auto p-8 pt-6">
+                    <div className="flex items-center justify-between">
+                        <h2 className="text-xl underline">{title}</h2>
+                        <PopUpCloseButton onClick={onClose} />
+                    </div>
 
-                <form onSubmit={handleSubmit} className="mt-4">
-                    <fieldset disabled={!canManage} className="flex min-w-0 flex-col">
-                        <TextField
-                            id="task-name"
-                            label="Name:"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            maxLength={100}
-                            required
-                            autoFocus={canManage}
-                        />
-
-                        <TextField
-                            id="task-description"
-                            label="Description (optional):"
-                            multiline
-                            rows={3}
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            maxLength={1000}
-                        />
-
-                        <div className="grid grid-cols-2 gap-4">
+                    <form onSubmit={handleSubmit} className="mt-4">
+                        <fieldset disabled={!canManage} className="flex min-w-0 flex-col">
                             <TextField
-                                id="task-start"
-                                label="Start:"
-                                type="date"
-                                value={startDate}
-                                onChange={(e) => setStartDate(e.target.value)}
-                                min={MIN_DATE}
-                                max={MAX_DATE}
+                                id="task-name"
+                                label="Name:"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                                maxLength={100}
                                 required
+                                autoFocus={canManage}
                             />
-                            <TextField
-                                id="task-end"
-                                label="End:"
-                                type="date"
-                                value={endDate}
-                                onChange={(e) => setEndDate(e.target.value)}
-                                min={startDate > MIN_DATE ? startDate : MIN_DATE}
-                                max={MAX_DATE}
-                                required
-                            />
-                        </div>
 
-                        <span>Color:</span>
-                        <div className="mt-1 flex items-center gap-2">
-                            {COLORS.map((option) => (
-                                <button
-                                    key={option}
-                                    type="button"
-                                    aria-label={`Color ${option}`}
-                                    aria-pressed={option === color}
-                                    onClick={() => setColor(option)}
-                                    className={`h-7 w-7 rounded-full ${
-                                        option === color ? "outline-text-main outline-2 outline-offset-2" : ""
-                                    }`}
-                                    style={{ backgroundColor: option }}
+                            <TextField
+                                id="task-description"
+                                label="Description (optional):"
+                                multiline
+                                rows={3}
+                                value={description}
+                                onChange={(e) => setDescription(e.target.value)}
+                                maxLength={1000}
+                            />
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <TextField
+                                    id="task-start"
+                                    label="Start:"
+                                    type="date"
+                                    value={startDate}
+                                    onChange={(e) => setStartDate(e.target.value)}
+                                    min={MIN_DATE}
+                                    max={MAX_DATE}
+                                    required
                                 />
-                            ))}
-                            <input
-                                type="color"
-                                aria-label="Custom color"
-                                title="Custom color"
-                                value={color}
-                                onChange={(e) => setColor(e.target.value)}
-                                className="ml-2 h-8 w-10 cursor-pointer"
-                            />
-                        </div>
+                                <TextField
+                                    id="task-end"
+                                    label="End:"
+                                    type="date"
+                                    value={endDate}
+                                    onChange={(e) => setEndDate(e.target.value)}
+                                    min={startDate > MIN_DATE ? startDate : MIN_DATE}
+                                    max={MAX_DATE}
+                                    required
+                                />
+                            </div>
 
-                        <span className="mt-6">Assigned to:</span>
-                        <div className="mt-1 max-h-40 overflow-y-auto rounded-md border">
-                            {members.map((member) => (
-                                <label
-                                    key={member.id}
-                                    className="hover:bg-primary-tertiary flex items-center gap-2 px-3 py-2"
-                                >
-                                    <input
-                                        type="checkbox"
-                                        checked={assigneeIds.includes(member.id)}
-                                        onChange={() => toggleAssignee(member.id)}
-                                        className="accent-accent-main"
+                            <span>Color:</span>
+                            <div className="mt-1 flex items-center gap-2">
+                                {COLORS.map((option) => (
+                                    <button
+                                        key={option}
+                                        type="button"
+                                        aria-label={`Color ${option}`}
+                                        aria-pressed={option === color}
+                                        onClick={() => setColor(option)}
+                                        className={`h-7 w-7 rounded-full ${
+                                            option === color ? "outline-text-main outline-2 outline-offset-2" : ""
+                                        }`}
+                                        style={{ backgroundColor: option }}
                                     />
-                                    <img
-                                        src={member.image ?? "/images/user.png"}
-                                        alt=""
-                                        className="h-6 w-6 rounded-full object-cover"
-                                    />
-                                    <span className="truncate">{member.name}</span>
-                                </label>
-                            ))}
-                        </div>
-                    </fieldset>
+                                ))}
+                                <input
+                                    type="color"
+                                    aria-label="Custom color"
+                                    title="Custom color"
+                                    value={color}
+                                    onChange={(e) => setColor(e.target.value)}
+                                    className="ml-2 h-8 w-10 cursor-pointer"
+                                />
+                            </div>
 
-                    {error && <p role="alert" className="mt-4 text-sm text-red-500">{error.message}</p>}
+                            <span className="mt-6">Assigned to:</span>
+                            <div className="mt-1 max-h-40 overflow-y-auto rounded-md border">
+                                {members.map((member) => (
+                                    <label
+                                        key={member.id}
+                                        className="hover:bg-primary-tertiary flex items-center gap-2 px-3 py-2"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked={assigneeIds.includes(member.id)}
+                                            onChange={() => toggleAssignee(member.id)}
+                                            className="accent-accent-main"
+                                        />
+                                        <img
+                                            src={member.image ?? "/images/user.png"}
+                                            alt=""
+                                            className="h-6 w-6 rounded-full object-cover"
+                                        />
+                                        <span className="truncate">{member.name}</span>
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
 
-                    {canManage ? (
-                        <div className="mt-6 flex justify-between">
-                            {task && (
+                        {error && <p role="alert" className="mt-4 text-sm text-red-500">{error.message}</p>}
+
+                        {canManage ? (
+                            <div className="mt-6 flex justify-between">
+                                {task && (
+                                    <button
+                                        type="button"
+                                        disabled={isPending}
+                                        onClick={() =>
+                                            isConfirmingDelete
+                                                ? deleteMutation.mutate({ taskId: task.id })
+                                                : setIsConfirmingDelete(true)
+                                        }
+                                        className="rounded-md border border-red-500 px-4 py-2 text-red-500 hover:bg-red-50 disabled:opacity-50"
+                                    >
+                                        {isConfirmingDelete ? "Confirm delete" : "Delete"}
+                                    </button>
+                                )}
                                 <button
-                                    type="button"
+                                    type="submit"
                                     disabled={isPending}
-                                    onClick={() =>
-                                        isConfirmingDelete
-                                            ? deleteMutation.mutate({ taskId: task.id })
-                                            : setIsConfirmingDelete(true)
-                                    }
-                                    className="rounded-md border border-red-500 px-4 py-2 text-red-500 hover:bg-red-50 disabled:opacity-50"
+                                    className="bg-accent-main text-text-accent-secondary hover:bg-accent-secondary ml-auto rounded-md px-6 py-2 disabled:opacity-50"
                                 >
-                                    {isConfirmingDelete ? "Confirm delete" : "Delete"}
+                                    {task ? "Save" : "Add task"}
                                 </button>
-                            )}
-                            <button
-                                type="submit"
-                                disabled={isPending}
-                                className="bg-accent-main text-text-accent-secondary hover:bg-accent-secondary ml-auto rounded-md px-6 py-2 disabled:opacity-50"
-                            >
-                                {task ? "Save" : "Add task"}
-                            </button>
-                        </div>
-                    ) : (
-                        <p className="text-text-muted mt-4 text-sm">
-                            Only the task&apos;s creator or a group admin can change it.
-                        </p>
-                    )}
-                </form>
+                            </div>
+                        ) : (
+                            <p className="text-text-muted mt-4 text-sm">
+                                Only the task&apos;s creator or a group admin can change it.
+                            </p>
+                        )}
+                    </form>
+                </div>
             </div>
         </div>
     );

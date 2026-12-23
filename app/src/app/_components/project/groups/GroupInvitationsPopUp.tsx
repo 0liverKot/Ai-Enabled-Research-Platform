@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api } from "~/trpc/react";
-import { CloseIcon } from "../Icons";
+import PopUpCloseButton from "../../ui/PopUpCloseButton";
 import { useDismiss } from "./useDismiss";
 import ReceivedInviteRow from "./ReceivedInviteRow";
 import CreateInviteButton from "./CreateInviteButton";
@@ -86,14 +86,7 @@ const GroupInvitationsPopUp = ({ groups, onClose }: GroupInvitationsPopUpProps) 
                         {!isCreateInviteOpen && groups.length > 0 && (
                             <CreateInviteButton onClick={() => setIsCreateInviteOpen(true)} />
                         )}
-                        <button
-                            type="button"
-                            aria-label="Close"
-                            onClick={onClose}
-                            className="text-text-muted hover:bg-primary-tertiary/60 hover:text-text-main focus-visible:outline-accent-main flex h-10 w-10 items-center justify-center rounded-lg transition-colors focus-visible:outline-2"
-                        >
-                            <CloseIcon />
-                        </button>
+                        <PopUpCloseButton onClick={onClose} />
                     </div>
                 </div>
 
