@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api } from "~/trpc/react";
+import { CloseIcon } from "../Icons";
 import { useDismiss } from "./useDismiss";
 import ReceivedInviteRow from "./ReceivedInviteRow";
 import CreateInviteButton from "./CreateInviteButton";
@@ -29,95 +30,108 @@ const GroupInvitationsPopUp = ({ groups, onClose }: GroupInvitationsPopUpProps) 
     const [activeTab, setActiveTab] = useState<InvitationsTab>("received");
     const [isCreateInviteOpen, setIsCreateInviteOpen] = useState(false)
 
-    const { 
-        data: receivedInvites, 
-        isPending: receivedIsPending, 
-        error: receivedError } = api.group.myReceivedInvites.useQuery()
-    
-    const { 
-        data: sentInvites, 
-        isPending: sentIsPending, 
-        error: sentError } = api.group.mySentInvites.useQuery()
+    const received = api.group.myReceivedInvites.useQuery()
+    const sent = api.group.mySentInvites.useQuery()
+    const active = activeTab === "received" ? received : sent
 
-    useDismiss(ref, onClose, !isCreateInviteOpen)
+    const closeCreateInvite = () => setIsCreateInviteOpen(false)
+
+    useDismiss(ref, isCreateInviteOpen ? closeCreateInvite : onClose)
 
     // rendered in body, outside the home page's own font
     return createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-            <div ref={ref} className="relative flex h-1/2 min-h-[32rem] w-1/2 flex-col overflow-hidden rounded-xl border-t-6 border-accent-main bg-primary-main p-10 shadow-xl">
-                <div className="flex items-baseline justify-between">
-                    <div role="tablist" className="flex items-baseline gap-4">
-                        {tabs.map((tab) => {
-                            const isActive = tab.id === activeTab;
-                            return (
-                                <button
-                                    key={tab.id}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={isActive}
-                                    onClick={() => setActiveTab(tab.id)}
-                                    className={
-                                        isActive
-                                            ? "text-2xl text-text-main underline"
-                                            : "text-lg text-text-muted hover:text-text-main"
-                                    }
-                                >
-                                    {tab.label}
-                                </button>
-                            );
-                        })}
-                    </div>
-                    <div className="flex gap-10">                        
-                        <CreateInviteButton 
-                            buttonClassName="hover:scale-105" 
-                            imageClassName="h-8 w-8 shrink-0 object-cover"
-                            onClick={() => setIsCreateInviteOpen(true)}
-                        />
-                        
-     
-                     <button className="text-xl hover:scale-105" type="button" aria-label="Close" onClick={onClose}>
-                            X
-                    </button>
-
-                    </div>
-                </div>
-
-
-                <div className="mt-6 min-h-0 flex-1 overflow-y-auto">
-                    {activeTab === "received" ? (
-                        receivedIsPending ? (
-                            <p className="text-text-muted">Loading invitations…</p>
-                        ) : receivedError ? (
-                            <p className="text-red-500">{"Couldn't load invitations."}</p>
-                        ) : receivedInvites.length === 0 ? (
-                            <p className="text-text-muted">No invites received.</p>
-                        ) : (
-                            receivedInvites.map((invite) => (
-                                <ReceivedInviteRow key={`${invite.id}-invite`} invite={invite}/>
-                            ))
-                        )
+            <div ref={ref} className="relative flex h-1/2 min-h-[32rem] w-1/2 flex-col overflow-hidden rounded-xl bg-primary-main p-10 pt-12 shadow-xl">
+                <div aria-hidden="true" className="bg-accent-main absolute inset-x-0 top-0 h-4" />
+                <div className="flex items-center justify-between gap-4 border-b">
+                    {isCreateInviteOpen ? (
+                        <h2 className="pb-3 text-xl font-semibold">Invite someone</h2>
                     ) : (
-                        sentIsPending ? (
-                            <p className="text-text-muted">Loading invitations…</p>
-                        ) : sentError ? (
-                            <p className="text-red-500">{"Couldn't load invitations."}</p>
-                        ) : sentInvites.length === 0 ? (
-                            <p className="text-text-muted">No invites sent.</p>
-                        ) : (
-                            sentInvites.map((invite) => (
-                                <SentInviteRow key={`${invite.id}-invite`} invite={invite}/>
-                            ))
-                        )
+                        <div role="tablist" aria-label="Invitations" className="flex gap-6 self-end">
+                            {tabs.map((tab) => {
+                                const isActive = tab.id === activeTab;
+                                const count = (tab.id === "received" ? received : sent).data?.length ?? 0;
+                                return (
+                                    <button
+                                        key={tab.id}
+                                        type="button"
+                                        role="tab"
+                                        id={`invitations-tab-${tab.id}`}
+                                        aria-selected={isActive}
+                                        aria-controls="invitations-panel"
+                                        onClick={() => setActiveTab(tab.id)}
+                                        className={`focus-visible:outline-accent-main -mb-px flex items-center gap-2 border-b-3 pb-3 text-xl font-semibold focus-visible:outline-2 ${
+                                            isActive
+                                                ? "border-accent-main"
+                                                : "text-text-muted hover:text-text-main border-transparent"
+                                        }`}
+                                    >
+                                        {tab.label}
+                                        {count > 0 && (
+                                            <span
+                                                className={`flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-sm tabular-nums ${
+                                                    tab.id === "received" ? "bg-signal text-ink" : "bg-primary-tertiary text-text-main"
+                                                }`}
+                                            >
+                                                {count}
+                                            </span>
+                                        )}
+                                    </button>
+                                );
+                            })}
+                        </div>
                     )}
-                </div>
-                
-                {isCreateInviteOpen && (
-                    <CreateInvitePopUp 
-                    className="z-10 absolute inset-y-10 right-10 w-1/2 bg-primary-secondary border rounded-xl shadow-md p-4 flex flex-col"
-                    groups={groups}
-                    onClose={() => setIsCreateInviteOpen(false)}/>
-                )}
 
+                    <div className="flex items-center gap-2 pb-3">
+                        {!isCreateInviteOpen && groups.length > 0 && (
+                            <CreateInviteButton onClick={() => setIsCreateInviteOpen(true)} />
+                        )}
+                        <button
+                            type="button"
+                            aria-label="Close"
+                            onClick={onClose}
+                            className="text-text-muted hover:bg-primary-tertiary/60 hover:text-text-main focus-visible:outline-accent-main flex h-10 w-10 items-center justify-center rounded-lg transition-colors focus-visible:outline-2"
+                        >
+                            <CloseIcon />
+                        </button>
+                    </div>
+                </div>
+
+                {isCreateInviteOpen ? (
+                    <div className="mt-5 min-h-0 flex-1 overflow-y-auto">
+                        <CreateInvitePopUp
+                            groups={groups}
+                            onClose={closeCreateInvite}
+                            onSent={() => {
+                                setActiveTab("sent")
+                                closeCreateInvite()
+                            }}
+                        />
+                    </div>
+                ) : (
+                    <div
+                        key={activeTab}
+                        role="tabpanel"
+                        id="invitations-panel"
+                        aria-labelledby={`invitations-tab-${activeTab}`}
+                        className="-mr-6 mt-5 min-h-0 flex-1 overflow-y-auto pr-6"
+                    >
+                        {active.isPending && <p className="text-text-muted">Loading invitations...</p>}
+                        {active.error && <p role="alert" className="text-red-700">{"Couldn't load invitations."}</p>}
+                        {active.data?.length === 0 && (
+                            <p className="text-text-muted">
+                                {activeTab === "received"
+                                    ? "No invitations right now. When someone invites you to a group, it shows up here."
+                                    : "No invites waiting for a reply."}
+                            </p>
+                        )}
+                        <ul>
+                            {activeTab === "received"
+                                ? received.data?.map((invite) => <ReceivedInviteRow key={invite.id} invite={invite} />)
+                                : sent.data?.map((invite) => <SentInviteRow key={invite.id} invite={invite} />)}
+                        </ul>
+                    </div>
+                )}
             </div>
         </div>,
         document.body,

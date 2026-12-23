@@ -1,25 +1,25 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import ImageSelect from "../../ui/ImageSelect";
 import type { OverviewGroup } from "../home/GroupOverviewElement";
 import { api } from "~/trpc/react";
-import { useDismiss } from "./useDismiss";
 import TextField from "../../ui/TextField";
+import { primaryButton, secondaryButton } from "./buttonStyles";
+
+const MAX_MESSAGE_LENGTH = 150;
 
 type CreateInvitePopUpProps = {
-    className?: string;
     groups: OverviewGroup[];
     onClose: () => void;
+    onSent: () => void;
 }
 
-const CreateInvitePopUp = ({className, groups, onClose}: CreateInvitePopUpProps) => {
-    const ref = useRef<HTMLDivElement>(null)
-
+const CreateInvitePopUp = ({ groups, onClose, onSent }: CreateInvitePopUpProps) => {
     const utils = api.useUtils()
-    const inivteMutation = api.group.invite.useMutation({
+    const inviteMutation = api.group.invite.useMutation({
         onSuccess: async () => {
             await utils.user.notInGroup.invalidate()
             await utils.group.mySentInvites.invalidate()
-            onClose()
+            onSent()
         },
     })
 
@@ -48,7 +48,7 @@ const CreateInvitePopUp = ({className, groups, onClose}: CreateInvitePopUpProps)
         if(!selectedGroupOption || !selectedUserOption) return
 
         const trimmedMessage = message.trim()
-        inivteMutation.mutate({
+        inviteMutation.mutate({
             groupId: selectedGroupOption,
             inviteeId: selectedUserOption,
             message: trimmedMessage === "" ? undefined : trimmedMessage
@@ -56,65 +56,67 @@ const CreateInvitePopUp = ({className, groups, onClose}: CreateInvitePopUpProps)
 
     }
 
-    useDismiss(ref, onClose)
-    
-    return (
-        <div ref={ref} className={className}>
-                 
-            <div className="flex justify-between">
-                <span className="text-xl underline">Send An Invite</span>
-                
-                <button className="text-xl hover:scale-105" type="button" aria-label="Close" onClick={onClose}>
-                    X
-                </button>
+    const error = usersError ?? inviteMutation.error
 
+    return (
+        <div className="flex min-h-full flex-col">
+            <div className="grid grid-cols-2 gap-4">
+                <div className="min-w-0">
+                    <span className="mb-1 block">Group</span>
+                    <ImageSelect
+                        className="relative"
+                        placeholder="Choose a group"
+                        value={selectedGroupOption}
+                        options={groupOptions}
+                        onChange={(value) => {
+                            setSelectedGroupOption(value)
+                            setSelectedUserOption(null) // previous user may already be in the new group
+                        }}
+                    />
+                </div>
+
+                <div className="min-w-0">
+                    <span className="mb-1 block">Person</span>
+                    <ImageSelect
+                        className="relative"
+                        placeholder={selectedGroupOption === null ? "Choose a group first" : "Choose a person"}
+                        value={selectedUserOption}
+                        options={userOptions}
+                        onChange={(value) => setSelectedUserOption(value)}
+                        disabled={selectedGroupOption === null || !!usersError}
+                    />
+                </div>
             </div>
 
-            <label className="text-text-muted mt-4">Select a group:</label>
-            <ImageSelect 
-                className="relative"
-                value={selectedGroupOption}
-                options={groupOptions}
-                onChange={(value) => {
-                    setSelectedGroupOption(value)
-                    setSelectedUserOption(null) // previous user may already be in the new group
-                }}
-            />
-
-            <label className="text-text-muted mt-4">Select a user:</label>
-            <ImageSelect
-                className="relative"
-                value={selectedUserOption}
-                options={userOptions}
-                onChange={(value) => setSelectedUserOption(value)}
-                disabled={selectedGroupOption === null}
-            />
-
-            <label className="text-text-muted mt-4">
-                Add a message
-                <label className="text-sm">{" (optional)"}</label>
-                :
-            </label>
-            <TextField 
-                id="message" 
-                label="" 
-                multiline rows={3}
+            <TextField
+                id="message"
+                label="Message (optional)"
+                className="mt-5"
+                multiline
+                rows={4}
+                maxLength={MAX_MESSAGE_LENGTH}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                />
+            />
+            <span className="text-text-muted self-end text-sm tabular-nums">
+                {message.length}/{MAX_MESSAGE_LENGTH}
+            </span>
 
-            {(usersError ?? inivteMutation.error) && (
-                <span role="alert" className="text-sm text-red-500">{(usersError ?? inivteMutation.error)?.message}</span>
-            )}
+            {error && <p role="alert" className="mt-2 text-sm text-red-700">{error.message}</p>}
 
-            <button 
-            type="button"
-            disabled={inivteMutation.isPending}
-            className="border w-1/2 mt-4 h-10 bg-accent-main text-text-accent-secondary rounded-xl border hover:scale-105 hover:bg-accent-secondary"
-            onClick={sendInvite}
-            >
-                {inivteMutation.isPending ? "Sending..." : "Send"}
-            </button>
+            <div className="mt-auto flex justify-end gap-2 pt-4">
+                <button type="button" className={`${secondaryButton} rounded-lg`} onClick={onClose}>
+                    Back
+                </button>
+                <button
+                    type="button"
+                    className={`${primaryButton} rounded-lg`}
+                    disabled={!selectedGroupOption || !selectedUserOption || inviteMutation.isPending}
+                    onClick={sendInvite}
+                >
+                    {inviteMutation.isPending ? "Sending..." : "Send invite"}
+                </button>
+            </div>
         </div>
     )
 }
