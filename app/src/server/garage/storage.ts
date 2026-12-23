@@ -1,4 +1,4 @@
-import { DeleteObjectCommand, DeleteObjectsCommand, GetObjectCommand, HeadObjectCommand, NotFound, PutObjectCommand } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, DeleteObjectsCommand, GetObjectCommand, HeadObjectCommand, ListObjectsV2Command, NoSuchKey, NotFound, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 import { env } from "~/env";
@@ -70,6 +70,18 @@ export async function statObject(key: string): Promise<{ size: number; contentTy
     }
 }
 
+// Contents and type of a stored object, or null if there's nothing under that key.
+export async function getObject(key: string): Promise<{ body: ReadableStream; size: number | undefined; contentType: string | undefined } | null> {
+    try {
+        const object = await s3.send(new GetObjectCommand({ Bucket: env.S3_BUCKET, Key: key }));
+        if (!object.Body) return null;
+        return { body: object.Body.transformToWebStream(), size: object.ContentLength, contentType: object.ContentType };
+    } catch (err) {
+        if (err instanceof NoSuchKey) return null;
+        throw err;
+    }
+}
+
 export async function deleteObject(key: string): Promise<void> {
     await s3.send(new DeleteObjectCommand({ Bucket: env.S3_BUCKET, Key: key }));
 }
@@ -90,4 +102,16 @@ export async function deleteObjects(keys: string[]): Promise<void> {
             throw new Error(`Failed to delete ${Errors.length} objects from storage: ${Errors[0]?.Message}`);
         }
     }
+}
+
+export async function deletePrefix(prefix: string): Promise<void> {
+    const keys: string[] = [];
+    let ContinuationToken: string | undefined;
+    do {
+        const page = await s3.send(new ListObjectsV2Command({ Bucket: env.S3_BUCKET, Prefix: prefix, ContinuationToken }));
+        keys.push(...(page.Contents ?? []).flatMap((object) => object.Key ?? []));
+        ContinuationToken = page.NextContinuationToken;
+    } while (ContinuationToken);
+
+    await deleteObjects(keys);
 }

@@ -5,7 +5,11 @@ import { Prisma } from "generated/prisma";
 import { getMembership, getMembersIds, requireAdmin, requireMember } from "../groupHelpers";
 import { createChannel, createDM } from "../channelHelpers";
 import { ensureGroupMasterFolder } from "../folderHelpers";
-import { deleteObjects } from "~/server/garage/storage";
+import { createUploadUrl, deleteObject, deleteObjects, deletePrefix, statObject } from "~/server/garage/storage";
+import { GROUP_IMAGE_TYPES, isGroupImageType, MAX_GROUP_IMAGE_BYTES } from "~/app/lib/groupImage";
+import { randomUUID } from "crypto";
+
+const groupImagePrefix = (groupId: string) => `groups/${groupId}/images/`;
 
 export const groupRouter = createTRPCRouter({
     create: protectedProcedure
@@ -21,6 +25,7 @@ export const groupRouter = createTRPCRouter({
                 })
                 await createChannel(tx, group.id, "general", true)
                 await ensureGroupMasterFolder(tx, group)
+                return { id: group.id }
             }) 
         ),
     
@@ -32,11 +37,54 @@ export const groupRouter = createTRPCRouter({
     get: protectedProcedure
         .input(z.object({ groupId: z.string() }))
         .query(async ({ ctx, input }) => {
-            await requireMember(ctx.db, input.groupId, ctx.session.user.id)
-            return ctx.db.group.findUnique({
+            const { role } = await requireMember(ctx.db, input.groupId, ctx.session.user.id)
+            const group = await ctx.db.group.findUnique({
                 where: { id: input.groupId },
-                select: { id: true, name: true, description: true },
+                select: { id: true, name: true, description: true, imageKey: true },
             })
+            return group && { ...group, isAdmin: role === "ADMIN" }
+        }),
+
+    requestImageUpload: protectedProcedure
+        .input(z.object({
+            groupId: z.string(),
+            contentType: z.enum(GROUP_IMAGE_TYPES),
+            size: z.number().int().positive().max(MAX_GROUP_IMAGE_BYTES),
+        }))
+        .mutation(async ({ ctx, input }) => {
+            await requireAdmin(ctx.db, input.groupId, ctx.session.user.id)
+
+            const imageId = randomUUID()
+            const uploadUrl = await createUploadUrl({
+                key: groupImagePrefix(input.groupId) + imageId,
+                contentType: input.contentType,
+                size: input.size,
+            })
+            return { imageId, uploadUrl }
+        }),
+
+    confirmImageUpload: protectedProcedure
+        .input(z.object({ groupId: z.string(), imageId: z.string().uuid() }))
+        .mutation(async ({ ctx, input }) => {
+            await requireAdmin(ctx.db, input.groupId, ctx.session.user.id)
+
+            const imageKey = groupImagePrefix(input.groupId) + input.imageId
+            const stored = await statObject(imageKey)
+            if (!isGroupImageType(stored?.contentType)) {
+                throw new TRPCError({ code: "BAD_REQUEST", message: "The image hasn't been uploaded" })
+            }
+
+            const previous = await ctx.db.group.findUniqueOrThrow({
+                where: { id: input.groupId },
+                select: { imageKey: true },
+            })
+            await ctx.db.group.update({ where: { id: input.groupId }, data: { imageKey } })
+
+            if (previous.imageKey && previous.imageKey !== imageKey) {
+                // the new image is already saved, and leftovers are removed with the group
+                await deleteObject(previous.imageKey).catch((error) => console.error("Couldn't delete old group image", error))
+            }
+            return { imageKey }
         }),
 
     delete: protectedProcedure
@@ -50,6 +98,7 @@ export const groupRouter = createTRPCRouter({
                 select: { storageKey: true }
             })
             await deleteObjects(files.map((file) => file.storageKey))
+            await deletePrefix(groupImagePrefix(input.groupId))
 
             await ctx.db.group.deleteMany({ where: { id: input.groupId } })
         }),
@@ -157,7 +206,7 @@ export const groupRouter = createTRPCRouter({
                 id: true,
                 message: true,
                 createdAt: true,
-                group: { select: { id: true, name: true, _count: { select: {members: true } } } },
+                group: { select: { id: true, name: true, imageKey: true, _count: { select: {members: true } } } },
                 inviter: { select: { id: true, name: true, image: true}}
             },
             orderBy: { createdAt: "desc"}
@@ -171,7 +220,7 @@ export const groupRouter = createTRPCRouter({
                 id: true,
                 message: true, 
                 createdAt: true,
-                group: { select: { id: true, name: true } },
+                group: { select: { id: true, name: true, imageKey: true } },
                 invitee: { select: { id: true, name: true, image: true } }
             },
             orderBy: { createdAt: "desc" }

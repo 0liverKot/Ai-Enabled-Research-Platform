@@ -38,7 +38,7 @@ const ReceivedInviteRow = ({invite}: ReceivedInviteRowProps) => {
         <InviteRow
             person={invite.inviter}
             lead="invited you to join"
-            groupName={invite.group.name}
+            group={invite.group}
             details={`${memberCount} ${memberCount === 1 ? "member" : "members"}`}
             message={invite.message}
             createdAt={invite.createdAt}

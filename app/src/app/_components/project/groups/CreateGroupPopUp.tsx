@@ -3,7 +3,9 @@ import { createPortal } from "react-dom";
 import PopUpCloseButton from "../../ui/PopUpCloseButton";
 import TextField from "../../ui/TextField";
 import { api } from "~/trpc/react";
+import GroupImagePicker from "./GroupImagePicker";
 import { useDismiss } from "./useDismiss";
+import { useGroupImageUpload } from "./useGroupImageUpload";
 
 type CreateGroupPopUpProps = {
     onClose: () => void;
@@ -14,11 +16,17 @@ const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
     const ref = useRef<HTMLDivElement>(null)
     
     const utils = api.useUtils()
+    const uploadImage = useGroupImageUpload()
+    const [image, setImage] = useState<Blob | null>(null)
+    const [hasImageFailed, setHasImageFailed] = useState(false)
+
     const createMutation = api.group.create.useMutation({
-        onSuccess: async () => {
+        onSuccess: async ({ id }) => {
+            const isImageSaved = image === null || (await uploadImage(id, image).then(() => true, () => false))
             await utils.group.mine.invalidate()
             await utils.folder.masters.invalidate()
-            onClose()
+            if (isImageSaved) onClose()
+            else setHasImageFailed(true)
         },
     })
 
@@ -48,7 +56,7 @@ const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
                     <PopUpCloseButton onClick={onClose} />
                 </div>
 
-                <div className="flex flex-row h-full w-full gap-4 mt-4">
+                <div className="flex min-h-0 flex-1 flex-row w-full gap-4 mt-4">
                     <div className="flex flex-col bg-primary-secondary h-full w-1/2 p-2 rounded-md">
                         <TextField
                             id="group-name"
@@ -73,10 +81,13 @@ const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
                         />
                     </div>
 
-                    <div className="flex flex-col w-1/2 gap-2">
-                        <div className="text-text-muted bg-primary-secondary h-1/2 rounded-md">
-                            Add an Image
-                        </div>
+                    <div className="flex min-h-0 flex-col w-1/2 gap-2">
+                        <GroupImagePicker
+                            className="bg-primary-secondary h-1/2 min-h-0"
+                            image={image}
+                            disabled={createMutation.isPending || hasImageFailed}
+                            onChange={setImage}
+                        />
                         
                         <div className="text-text-muted bg-primary-secondary h-1/4">
                             Invite Users
@@ -86,13 +97,19 @@ const CreateGroupPopUp = ({ onClose }: CreateGroupPopUpProps) => {
                             <span role="alert" className="text-sm text-red-500">{createMutation.error.message}</span>
                         )}
 
+                        {hasImageFailed && (
+                            <span role="alert" className="text-sm text-red-500">
+                                {"Your group was created, but the image couldn't be saved. You can add it from the group's chat."}
+                            </span>
+                        )}
+
                         <button 
                         type="button"
                         disabled={createMutation.isPending}
-                        className="bg-accent-main rounded-md w-1/2 h-10 text-text-accent-secondary m-auto hover:scale-105"
-                        onClick={createGroup}
+                        className="bg-accent-main rounded-md w-1/2 h-10 shrink-0 text-text-accent-secondary m-auto hover:scale-105 disabled:opacity-60"
+                        onClick={hasImageFailed ? onClose : createGroup}
                         >
-                            Create Group
+                            {hasImageFailed ? "Close" : createMutation.isPending ? "Creating..." : "Create Group"}
                         </button>
                     </div>
                 </div>

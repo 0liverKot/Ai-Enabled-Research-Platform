@@ -1,9 +1,10 @@
+import { getGroupImageUrl } from "~/app/lib/groupImage";
 import { timeAgo } from "~/app/lib/time";
 
 type InviteRowProps = {
     person: { name: string; image: string | null };
     lead: string;
-    groupName: string;
+    group: { id: string; name: string; imageKey: string | null };
     details?: string;
     message: string | null;
     createdAt: Date;
@@ -17,7 +18,9 @@ const getInitials = (name: string) => {
     return `${words[0]?.charAt(0) ?? ""}${last.charAt(0)}`.toUpperCase();
 };
 
-const InviteRow = ({ person, lead, groupName, details, message, createdAt, error, children }: InviteRowProps) => {
+const InviteRow = ({ person, lead, group, details, message, createdAt, error, children }: InviteRowProps) => {
+    const groupImage = getGroupImageUrl(group);
+
     return (
         <li className="@container border-b py-5 first:pt-1 last:border-b-0">
             <div className="flex gap-4">
@@ -37,7 +40,10 @@ const InviteRow = ({ person, lead, groupName, details, message, createdAt, error
                         <p className="text-text-muted text-sm break-words">
                             <span className="text-text-main font-medium">{person.name}</span> {lead}
                         </p>
-                        <h3 className="text-text-accent text-xl leading-7 font-semibold break-words">{groupName}</h3>
+                        <div className="my-1 flex items-center gap-2">
+                            {groupImage && <img src={groupImage} alt="" className="h-8 w-8 shrink-0 rounded-lg object-cover" />}
+                            <h3 className="text-text-accent min-w-0 text-xl leading-7 font-semibold break-words">{group.name}</h3>
+                        </div>
                         <p className="text-text-muted text-sm">
                             {details && `${details}, `}
                             {timeAgo(createdAt)}

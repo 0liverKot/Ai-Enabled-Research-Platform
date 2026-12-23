@@ -8,6 +8,7 @@ import GroupOverviewElement, { type OverviewGroup } from "./GroupOverviewElement
 import GroupInvitationsPopUp from "../groups/GroupInvitationsPopUp"
 import { useMyGroups } from "../groups/useMyGroups"
 import { api } from "~/trpc/react"
+import { getGroupImageUrl } from "~/app/lib/groupImage"
 
 type GroupOverviewProps = {
     className?: string
@@ -21,9 +22,7 @@ const GroupOverview = ({ className }: GroupOverviewProps) => {
     const { groups: myGroups, isPending, isError } = useMyGroups()
     const groups: OverviewGroup[] = myGroups.map((group) => ({
         ...group,
-
-        // temporary till group images are added
-        image: "/images/group-chat.png",
+        image: getGroupImageUrl(group),
     }))
 
     return (

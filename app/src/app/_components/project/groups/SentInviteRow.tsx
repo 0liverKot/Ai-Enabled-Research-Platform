@@ -26,7 +26,7 @@ const SentInviteRow = ({invite}: SentInviteRowProps) => {
         <InviteRow
             person={invite.invitee}
             lead="has been invited to"
-            groupName={invite.group.name}
+            group={invite.group}
             message={invite.message}
             createdAt={invite.createdAt}
             error={cancel.error?.message}

@@ -178,7 +178,8 @@ exports.Prisma.VerificationScalarFieldEnum = {
 exports.Prisma.GroupScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  description: 'description'
+  description: 'description',
+  imageKey: 'imageKey'
 };
 
 exports.Prisma.GroupMemberScalarFieldEnum = {

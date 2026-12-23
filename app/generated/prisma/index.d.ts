@@ -8106,18 +8106,21 @@ export namespace Prisma {
     id: string | null
     name: string | null
     description: string | null
+    imageKey: string | null
   }
 
   export type GroupMaxAggregateOutputType = {
     id: string | null
     name: string | null
     description: string | null
+    imageKey: string | null
   }
 
   export type GroupCountAggregateOutputType = {
     id: number
     name: number
     description: number
+    imageKey: number
     _all: number
   }
 
@@ -8126,18 +8129,21 @@ export namespace Prisma {
     id?: true
     name?: true
     description?: true
+    imageKey?: true
   }
 
   export type GroupMaxAggregateInputType = {
     id?: true
     name?: true
     description?: true
+    imageKey?: true
   }
 
   export type GroupCountAggregateInputType = {
     id?: true
     name?: true
     description?: true
+    imageKey?: true
     _all?: true
   }
 
@@ -8217,6 +8223,7 @@ export namespace Prisma {
     id: string
     name: string
     description: string | null
+    imageKey: string | null
     _count: GroupCountAggregateOutputType | null
     _min: GroupMinAggregateOutputType | null
     _max: GroupMaxAggregateOutputType | null
@@ -8240,6 +8247,7 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     description?: boolean
+    imageKey?: boolean
     members?: boolean | Group$membersArgs<ExtArgs>
     invitations?: boolean | Group$invitationsArgs<ExtArgs>
     channels?: boolean | Group$channelsArgs<ExtArgs>
@@ -8253,21 +8261,24 @@ export namespace Prisma {
     id?: boolean
     name?: boolean
     description?: boolean
+    imageKey?: boolean
   }, ExtArgs["result"]["group"]>
 
   export type GroupSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
     description?: boolean
+    imageKey?: boolean
   }, ExtArgs["result"]["group"]>
 
   export type GroupSelectScalar = {
     id?: boolean
     name?: boolean
     description?: boolean
+    imageKey?: boolean
   }
 
-  export type GroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description", ExtArgs["result"]["group"]>
+  export type GroupOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "imageKey", ExtArgs["result"]["group"]>
   export type GroupInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     members?: boolean | Group$membersArgs<ExtArgs>
     invitations?: boolean | Group$invitationsArgs<ExtArgs>
@@ -8294,6 +8305,7 @@ export namespace Prisma {
       id: string
       name: string
       description: string | null
+      imageKey: string | null
     }, ExtArgs["result"]["group"]>
     composites: {}
   }
@@ -8726,6 +8738,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Group", 'String'>
     readonly name: FieldRef<"Group", 'String'>
     readonly description: FieldRef<"Group", 'String'>
+    readonly imageKey: FieldRef<"Group", 'String'>
   }
     
 
@@ -17337,7 +17350,8 @@ export namespace Prisma {
   export const GroupScalarFieldEnum: {
     id: 'id',
     name: 'name',
-    description: 'description'
+    description: 'description',
+    imageKey: 'imageKey'
   };
 
   export type GroupScalarFieldEnum = (typeof GroupScalarFieldEnum)[keyof typeof GroupScalarFieldEnum]
@@ -17944,6 +17958,7 @@ export namespace Prisma {
     id?: StringFilter<"Group"> | string
     name?: StringFilter<"Group"> | string
     description?: StringNullableFilter<"Group"> | string | null
+    imageKey?: StringNullableFilter<"Group"> | string | null
     members?: GroupMemberListRelationFilter
     invitations?: GroupInvitationListRelationFilter
     channels?: ChannelListRelationFilter
@@ -17956,6 +17971,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
+    imageKey?: SortOrderInput | SortOrder
     members?: GroupMemberOrderByRelationAggregateInput
     invitations?: GroupInvitationOrderByRelationAggregateInput
     channels?: ChannelOrderByRelationAggregateInput
@@ -17971,6 +17987,7 @@ export namespace Prisma {
     NOT?: GroupWhereInput | GroupWhereInput[]
     name?: StringFilter<"Group"> | string
     description?: StringNullableFilter<"Group"> | string | null
+    imageKey?: StringNullableFilter<"Group"> | string | null
     members?: GroupMemberListRelationFilter
     invitations?: GroupInvitationListRelationFilter
     channels?: ChannelListRelationFilter
@@ -17983,6 +18000,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrderInput | SortOrder
+    imageKey?: SortOrderInput | SortOrder
     _count?: GroupCountOrderByAggregateInput
     _max?: GroupMaxOrderByAggregateInput
     _min?: GroupMinOrderByAggregateInput
@@ -17995,6 +18013,7 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Group"> | string
     name?: StringWithAggregatesFilter<"Group"> | string
     description?: StringNullableWithAggregatesFilter<"Group"> | string | null
+    imageKey?: StringNullableWithAggregatesFilter<"Group"> | string | null
   }
 
   export type GroupMemberWhereInput = {
@@ -18936,6 +18955,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
@@ -18948,6 +18968,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
@@ -18960,6 +18981,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
@@ -18972,6 +18994,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
@@ -18984,18 +19007,21 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
   }
 
   export type GroupUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type GroupUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type GroupMemberCreateInput = {
@@ -19883,18 +19909,21 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
+    imageKey?: SortOrder
   }
 
   export type GroupMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
+    imageKey?: SortOrder
   }
 
   export type GroupMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
     description?: SortOrder
+    imageKey?: SortOrder
   }
 
   export type EnumGroupRoleFilter<$PrismaModel = never> = {
@@ -23177,6 +23206,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
@@ -23188,6 +23218,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
@@ -23266,6 +23297,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
@@ -23277,6 +23309,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
@@ -23345,6 +23378,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
@@ -23356,6 +23390,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
@@ -23485,6 +23520,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
@@ -23496,6 +23532,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
@@ -23645,6 +23682,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     files?: FileCreateNestedManyWithoutGroupInput
@@ -23656,6 +23694,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     files?: FileUncheckedCreateNestedManyWithoutGroupInput
@@ -23801,6 +23840,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     files?: FileUpdateManyWithoutGroupNestedInput
@@ -23812,6 +23852,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     files?: FileUncheckedUpdateManyWithoutGroupNestedInput
@@ -24152,6 +24193,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
@@ -24163,6 +24205,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
@@ -24276,6 +24319,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
@@ -24287,6 +24331,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
@@ -24430,6 +24475,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
@@ -24441,6 +24487,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
@@ -24637,6 +24684,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
@@ -24648,6 +24696,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput
@@ -24773,6 +24822,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationCreateNestedManyWithoutGroupInput
     channels?: ChannelCreateNestedManyWithoutGroupInput
@@ -24784,6 +24834,7 @@ export namespace Prisma {
     id?: string
     name: string
     description?: string | null
+    imageKey?: string | null
     members?: GroupMemberUncheckedCreateNestedManyWithoutGroupInput
     invitations?: GroupInvitationUncheckedCreateNestedManyWithoutGroupInput
     channels?: ChannelUncheckedCreateNestedManyWithoutGroupInput
@@ -24913,6 +24964,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUpdateManyWithoutGroupNestedInput
     channels?: ChannelUpdateManyWithoutGroupNestedInput
@@ -24924,6 +24976,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    imageKey?: NullableStringFieldUpdateOperationsInput | string | null
     members?: GroupMemberUncheckedUpdateManyWithoutGroupNestedInput
     invitations?: GroupInvitationUncheckedUpdateManyWithoutGroupNestedInput
     channels?: ChannelUncheckedUpdateManyWithoutGroupNestedInput

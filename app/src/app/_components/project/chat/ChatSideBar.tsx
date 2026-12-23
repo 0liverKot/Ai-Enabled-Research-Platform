@@ -1,5 +1,6 @@
 import type { RouterOutputs } from "~/trpc/react";
 import ChatBarOption from "./ChatBarOption";
+import ChatGroupImage from "./ChatGroupImage";
 import ExpandableList from "./ExpandableList";
 
 type SideBarGroup = NonNullable<RouterOutputs["group"]["get"]>;
@@ -19,7 +20,8 @@ const ChatSideBar = ({ group, channels, dms }: ChatSideBarProps) => {
     return (
         <aside className="bg-primary-secondary flex h-full w-64 shrink-0 flex-col border-r">
             <header className="border-b p-4">
-                <h2 className="truncate text-xl font-semibold">{group.name}</h2>
+                <ChatGroupImage group={group} />
+                <h2 className="mt-3 truncate text-xl font-semibold">{group.name}</h2>
                 {group.description && (
                     <p className="text-text-muted mt-1 line-clamp-2 text-sm">{group.description}</p>
                 )}

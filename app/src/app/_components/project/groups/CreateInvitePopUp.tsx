@@ -30,7 +30,7 @@ const CreateInvitePopUp = ({ groups, onClose, onSent }: CreateInvitePopUpProps) 
     const groupOptions = groups.map((group) => ({
         value: group.id,
         label: group.name,
-        image: group.image
+        image: group.image ?? "/images/group-chat.png"
     }))
 
     const { data: users, error: usersError } = api.user.notInGroup.useQuery(

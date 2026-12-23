@@ -103,6 +103,7 @@ model Group {
     id          String            @id @default(cuid())
     name        String
     description String? 
+    imageKey    String?
     members     GroupMember[]
     invitations GroupInvitation[]
     channels Channel[]

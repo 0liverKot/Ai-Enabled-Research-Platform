@@ -2,9 +2,9 @@ import Link from "next/link"
 import type { RouterOutputs } from "~/trpc/react"
 import { GanttIcon } from "../Icons"
 
-// full group from the db, plus an image that isn't stored yet
 export type OverviewGroup = RouterOutputs["group"]["mine"][number] & {
-    image: string
+    // null when the group has no image of its own
+    image: string | null
 }
 
 type GroupOverviewElementProps = {
@@ -30,6 +30,9 @@ const GroupOverviewElement = ({ group }: GroupOverviewElementProps) => {
                     </p>
                 )}
             </Link>
+            {group.image && (
+                <img src={group.image} alt="" className="mr-4 h-14 w-14 shrink-0 self-center rounded-xl object-cover" />
+            )}
             <Link
                 href={`/project/chat/${group.id}/gantt`}
                 aria-label={`Gantt chart for ${group.name}`}
