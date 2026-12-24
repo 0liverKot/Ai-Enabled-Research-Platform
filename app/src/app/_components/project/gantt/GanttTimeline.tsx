@@ -12,6 +12,9 @@ const JUMP_OFFSET_DAYS = 3;
 const PADDING_BEFORE_PX = 1120;
 const PADDING_AFTER_PX = 4400;
 
+// the divider is a shadow because a right border would be broken up by the row lines
+const taskColumn = "bg-primary-main sticky left-0 z-10 w-60 shrink-0 pr-3 pl-6 shadow-[1px_0_0_var(--color-text-main)]";
+
 export type GanttTimelineHandle = { scrollToDay: (day: number, behavior?: ScrollBehavior) => void };
 
 type GanttTimelineProps = {
@@ -106,14 +109,14 @@ const GanttTimeline = ({
             onScroll={(e) => {
                 scrollLeftRef.current = e.currentTarget.scrollLeft;
             }}
-            className="bg-primary-main min-h-0 flex-1 overflow-auto rounded-md border"
+            className="bg-primary-main min-h-0 flex-1 overflow-auto"
         >
             <div className="relative isolate flex min-h-full flex-col" style={{ width: `calc(15rem + ${totalDays * dayWidth}px)` }}>
                 <div
                     aria-hidden="true"
                     className="absolute top-14 right-0 bottom-0 left-60 -z-10"
                     style={{
-                        backgroundImage: `linear-gradient(to right, var(--color-primary-tertiary) 1px, transparent 1px), linear-gradient(to right, transparent ${5 * dayWidth}px, hsl(220 8% 88% / 0.4) ${5 * dayWidth}px)`,
+                        backgroundImage: `linear-gradient(to right, var(--color-neutral-200) 1px, transparent 1px), linear-gradient(to right, transparent ${5 * dayWidth}px, hsl(0 0% 88% / 0.4) ${5 * dayWidth}px)`,
                         backgroundSize: `${lineWidth}px 100%, ${weekWidth}px 100%`,
                     }}
                 >
@@ -123,9 +126,9 @@ const GanttTimeline = ({
                     />
                 </div>
 
-                <div className="bg-primary-secondary sticky top-0 z-20 flex border-b">
-                    <div className="bg-primary-secondary sticky left-0 z-10 flex w-60 shrink-0 items-end border-r p-2">
-                        Task
+                <div className="bg-primary-main border-text-main sticky top-0 z-20 flex border-b">
+                    <div className={`${taskColumn} flex items-end pb-1.5 text-sm font-bold font-stretch-125%`}>
+                        Tasks
                     </div>
                     <GanttHeader
                         scrollRef={scrollRef}
@@ -137,35 +140,35 @@ const GanttTimeline = ({
                 </div>
 
                 {tasks.map((task) => (
-                    <div key={task.id} className="flex h-12 shrink-0 border-b">
+                    <div key={task.id} className="flex h-12 shrink-0">
                         <button
                             type="button"
                             onClick={() => onOpen(task)}
-                            className="bg-primary-secondary hover:bg-primary-tertiary sticky left-0 z-10 flex w-60 shrink-0 items-center gap-2 border-r px-2 text-left"
+                            className={`${taskColumn} focus-visible:outline-accent-main flex items-center gap-2 border-b border-neutral-200 text-left font-medium outline-offset-[-2px] transition-colors hover:bg-neutral-100 focus-visible:outline-2`}
                         >
                             <span
                                 className="h-3 w-3 shrink-0 rounded-full"
                                 style={{ backgroundColor: task.color }}
                             />
                             <span className="mr-auto truncate">{task.name}</span>
-                            <span className="flex shrink-0 items-center -space-x-2">
+                            <span className="flex shrink-0 items-center -space-x-1">
                                 {task.assignees.slice(0, MAX_AVATARS).map((user) => (
                                     <PersonAvatar
                                         key={user.id}
                                         person={user}
                                         showsName
-                                        className="border-primary-secondary h-6 w-6 border text-[10px]"
+                                        className="border-primary-main h-6 w-6 border text-[10px]"
                                     />
                                 ))}
                                 {task.assignees.length > MAX_AVATARS && (
-                                    <span className="text-text-muted pl-3 text-xs">
+                                    <span className="text-text-muted pl-2 text-xs">
                                         +{task.assignees.length - MAX_AVATARS}
                                     </span>
                                 )}
                             </span>
                         </button>
 
-                        <div className="relative flex-1">
+                        <div className="relative flex-1 border-b border-neutral-200">
                             <GanttBar
                                 task={task}
                                 rangeStart={rangeStart}
@@ -179,12 +182,16 @@ const GanttTimeline = ({
                 ))}
 
                 <div className="flex flex-1">
-                    <div className="bg-primary-secondary sticky left-0 z-10 w-60 shrink-0 border-r" />
-                    {tasks.length === 0 && !isLoading && (
-                        <p className="text-text-muted sticky left-60 self-start p-4">
-                            {bounds ? "No tasks around these dates." : "No tasks yet. Add one to start the chart."}
-                        </p>
-                    )}
+                    <div className={taskColumn}>
+                        {bounds && tasks.length === 0 && !isLoading && (
+                            <div className="py-4 text-sm">
+                                <p className="font-semibold">Nothing around these dates</p>
+                                <p className="text-text-muted mt-1">
+                                    Scroll to other dates, or zoom out to see more.
+                                </p>
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>

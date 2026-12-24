@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { toDay, toIsoDay, type DayRange } from "~/app/lib/days";
 import { api, type RouterOutputs } from "~/trpc/react";
 import PersonAvatar from "../../ui/PersonAvatar";
 import PopUpCloseButton from "../../ui/PopUpCloseButton";
 import TextField from "../../ui/TextField";
+import { primaryButton, secondaryButton } from "../groups/buttonStyles";
+import { useDismiss } from "../groups/useDismiss";
 import type { GanttTask } from "./GanttChart";
 
 const COLORS = ["#7c3aed", "#2563eb", "#0d9488", "#16a34a", "#eab308", "#ea580c", "#dc2626", "#64748b"];
@@ -72,44 +75,33 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
     const toggleAssignee = (id: string) =>
         setAssigneeIds((ids) => (ids.includes(id) ? ids.filter((other) => other !== id) : [...ids, id]));
 
-    useEffect(() => {
-        const handleClick = (e: MouseEvent) => {
-            if (ref.current && !ref.current.contains(e.target as Node)) onClose();
-        };
-        const handleKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") onClose();
-        };
-        document.addEventListener("mousedown", handleClick);
-        document.addEventListener("keydown", handleKey);
-        return () => {
-            document.removeEventListener("mousedown", handleClick);
-            document.removeEventListener("keydown", handleKey);
-        };
-    }, [onClose]);
+    useDismiss(ref, onClose);
 
     const title = !task ? "Add a task" : canManage ? "Edit task" : "Task details";
 
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    // rendered in body, outside the chart's own font and colors
+    return createPortal(
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
             <div
                 ref={ref}
                 role="dialog"
                 aria-modal="true"
-                aria-label={title}
+                aria-labelledby="gantt-task-title"
                 className="bg-primary-main flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl shadow-xl"
             >
                 <div aria-hidden="true" className="bg-accent-main h-4 shrink-0" />
-                <div className="min-h-0 overflow-y-auto p-8 pt-6">
-                    <div className="flex items-center justify-between">
-                        <h2 className="text-xl underline">{title}</h2>
-                        <PopUpCloseButton onClick={onClose} />
-                    </div>
 
-                    <form onSubmit={handleSubmit} className="mt-4">
+                <div className="mx-10 mt-6 flex shrink-0 items-center justify-between border-b pb-3">
+                    <h2 id="gantt-task-title" className="text-xl font-semibold">{title}</h2>
+                    <PopUpCloseButton onClick={onClose} />
+                </div>
+
+                <div className="min-h-0 overflow-y-auto px-10 pt-5 pb-8">
+                    <form onSubmit={handleSubmit}>
                         <fieldset disabled={!canManage} className="flex min-w-0 flex-col">
                             <TextField
                                 id="task-name"
-                                label="Name:"
+                                label="Name"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 maxLength={100}
@@ -119,7 +111,7 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
 
                             <TextField
                                 id="task-description"
-                                label="Description (optional):"
+                                label="Description (optional)"
                                 multiline
                                 rows={3}
                                 value={description}
@@ -130,7 +122,7 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                             <div className="grid grid-cols-2 gap-4">
                                 <TextField
                                     id="task-start"
-                                    label="Start:"
+                                    label="Start"
                                     type="date"
                                     value={startDate}
                                     onChange={(e) => setStartDate(e.target.value)}
@@ -140,7 +132,7 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                                 />
                                 <TextField
                                     id="task-end"
-                                    label="End:"
+                                    label="End"
                                     type="date"
                                     value={endDate}
                                     onChange={(e) => setEndDate(e.target.value)}
@@ -150,7 +142,7 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                                 />
                             </div>
 
-                            <span>Color:</span>
+                            <span>Color</span>
                             <div className="mt-1 flex items-center gap-2">
                                 {COLORS.map((option) => (
                                     <button
@@ -175,12 +167,12 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                                 />
                             </div>
 
-                            <span className="mt-6">Assigned to:</span>
+                            <span className="mt-6">Assigned to</span>
                             <div className="mt-1 max-h-40 overflow-y-auto rounded-md border">
                                 {members.map((member) => (
                                     <label
                                         key={member.id}
-                                        className="hover:bg-primary-tertiary flex items-center gap-2 px-3 py-2"
+                                        className="hover:bg-primary-tertiary/60 flex items-center gap-2 px-3 py-2"
                                     >
                                         <input
                                             type="checkbox"
@@ -195,10 +187,10 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                             </div>
                         </fieldset>
 
-                        {error && <p role="alert" className="mt-4 text-sm text-red-500">{error.message}</p>}
+                        {error && <p role="alert" className="mt-4 text-sm text-red-700">{error.message}</p>}
 
                         {canManage ? (
-                            <div className="mt-6 flex justify-between">
+                            <div className="mt-6 flex justify-end gap-2">
                                 {task && (
                                     <button
                                         type="button"
@@ -208,15 +200,18 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                                                 ? deleteMutation.mutate({ taskId: task.id })
                                                 : setIsConfirmingDelete(true)
                                         }
-                                        className="rounded-md border border-red-500 px-4 py-2 text-red-500 hover:bg-red-50 disabled:opacity-50"
+                                        className="mr-auto h-10 rounded-lg border border-red-700 px-4 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-60"
                                     >
                                         {isConfirmingDelete ? "Confirm delete" : "Delete"}
                                     </button>
                                 )}
+                                <button type="button" className={`${secondaryButton} rounded-lg`} onClick={onClose}>
+                                    Cancel
+                                </button>
                                 <button
                                     type="submit"
                                     disabled={isPending}
-                                    className="bg-accent-main text-text-accent-secondary hover:bg-accent-secondary ml-auto rounded-md px-6 py-2 disabled:opacity-50"
+                                    className={`${primaryButton} rounded-lg`}
                                 >
                                     {task ? "Save" : "Add task"}
                                 </button>
@@ -229,7 +224,8 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                     </form>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body,
     );
 };
 

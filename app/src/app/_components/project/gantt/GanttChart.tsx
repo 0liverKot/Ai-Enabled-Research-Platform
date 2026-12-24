@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fromDay, getToday, toDay, toIsoDay, type DayRange } from "~/app/lib/days";
 import { api, type RouterOutputs } from "~/trpc/react";
+import { primaryButton, secondaryButton } from "../groups/buttonStyles";
+import { PlusIcon } from "../Icons";
 import GanttTaskPopUp from "./GanttTaskPopUp";
 import GanttTimeline, { type GanttTimelineHandle } from "./GanttTimeline";
 
@@ -138,33 +140,30 @@ const GanttChart = ({ groupId, userId }: GanttChartProps) => {
     };
 
     return (
-        <div className="flex h-full w-full flex-col">
-            <div className="flex items-center gap-3 border-b p-4">
-                <h1 className="text-2xl">Gantt Chart</h1>
-                <span role="status" className="text-text-muted mr-auto text-sm">
-                    {isLoadingTasks && "Loading tasks..."}
+        <div className="font-gauge bg-primary-main flex h-full w-full flex-col">
+            <div className="flex flex-wrap items-center gap-2 px-6 pt-6 pb-3">
+                <h1 className="text-xl font-bold font-stretch-125%">Gantt chart</h1>
+                {/* takes only leftover space, so the buttons don't wrap whenever tasks load */}
+                <span role="status" className="text-text-muted ml-2 min-w-0 flex-1 basis-0 truncate text-sm">
+                    {isLoadingTasks && "Loading tasks"}
                 </span>
 
                 <button
                     type="button"
                     onClick={() => timelineRef.current?.scrollToDay(today, "smooth")}
-                    className="hover:bg-primary-tertiary rounded-md border px-3 py-1"
+                    className={secondaryButton}
                 >
                     Today
                 </button>
 
-                <div role="group" aria-label="Zoom" className="flex overflow-hidden rounded-md border">
+                <div role="group" aria-label="Zoom" className="flex -space-x-px">
                     {ZOOM_LEVELS.map((level) => (
                         <button
                             key={level.label}
                             type="button"
                             aria-pressed={level === zoom}
                             onClick={() => setZoom(level)}
-                            className={`px-3 py-1 ${
-                                level === zoom
-                                    ? "bg-accent-main text-text-inverted"
-                                    : "hover:bg-primary-tertiary"
-                            }`}
+                            className={`${secondaryButton} focus-visible:z-10 aria-pressed:bg-accent-main aria-pressed:text-text-accent-secondary`}
                         >
                             {level.label}
                         </button>
@@ -175,17 +174,19 @@ const GanttChart = ({ groupId, userId }: GanttChartProps) => {
                     type="button"
                     disabled={!members}
                     onClick={() => setOpenTask("new")}
-                    className="bg-accent-main text-text-accent-secondary hover:bg-accent-secondary rounded-md px-3 py-1 disabled:opacity-50"
+                    className={primaryButton}
                 >
+                    <PlusIcon className="h-4 w-4" />
                     Add task
                 </button>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col gap-2 p-4">
-                {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
-                {(hasFailedTasks || boundsQuery.isError) && (
-                    <p role="alert" className="text-sm text-red-500">Couldn&apos;t load some tasks.</p>
-                )}
+            {error && <p role="alert" className="px-6 pb-3 text-sm text-red-700">{error}</p>}
+            {(hasFailedTasks || boundsQuery.isError) && (
+                <p role="alert" className="px-6 pb-3 text-sm text-red-700">Couldn&apos;t load some tasks.</p>
+            )}
+
+            <div className="flex min-h-0 flex-1 flex-col">
                 {boundsQuery.data !== undefined && (
                     <GanttTimeline
                         ref={timelineRef}

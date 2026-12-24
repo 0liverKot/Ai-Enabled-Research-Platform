@@ -59,10 +59,10 @@ const GanttHeader = ({ scrollRef, rangeStart, totalDays, dayWidth, today }: Gant
             {months.map(({ start, end }) => (
                 <div
                     key={start}
-                    className="absolute top-0 h-7 overflow-clip border-l"
+                    className="absolute top-0 h-7 overflow-clip border-l border-neutral-300"
                     style={{ left: (start - rangeStart) * dayWidth, width: (end - start) * dayWidth }}
                 >
-                    <span className="sticky left-60 inline-block max-w-full truncate px-2 align-top text-sm leading-7">
+                    <span className="sticky left-60 inline-block max-w-full truncate px-2 align-top text-sm leading-7 font-bold font-stretch-125%">
                         {formatDay(start, { month: "long", year: "numeric" })}
                     </span>
                 </div>
