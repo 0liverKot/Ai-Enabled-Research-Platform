@@ -168,7 +168,7 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                                 <input
                                     type="color"
                                     aria-label="Custom color"
-                                    title="Custom color"
+                                    data-tooltip="Custom color"
                                     value={color}
                                     onChange={(e) => setColor(e.target.value)}
                                     className="ml-2 h-8 w-10 cursor-pointer"

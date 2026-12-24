@@ -36,7 +36,7 @@ const ChatBarOption = ({ label, leading, href, unread = 0 }: ChatBarOptionProps)
 
     if (!href) {
         return (
-            <div className={`${base} text-text-muted cursor-default`} title="Coming soon">
+            <div className={`${base} text-text-muted cursor-default`} data-tooltip="Coming soon">
                 {content}
             </div>
         );

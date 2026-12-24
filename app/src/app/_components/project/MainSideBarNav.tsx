@@ -86,7 +86,7 @@ const MainSideBarNav = () => {
                                         align="start"
                                     >
                                         <span
-                                            title={group.name}
+                                            data-tooltip={group.name}
                                             className="line-clamp-2 text-[13px] leading-4 font-semibold break-words font-stretch-75%"
                                         >
                                             {group.name}

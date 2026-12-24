@@ -30,7 +30,7 @@ const GroupOverviewElement = ({ group }: GroupOverviewElementProps) => {
                 <div className="min-w-0">
                     <h3 className="text-text-accent text-2xl leading-7 font-extrabold tracking-tight break-words font-stretch-115%">{group.name}</h3>
                     {group.description && (
-                        <p className="text-text-muted mt-0.5 truncate text-sm" title={group.description}>
+                        <p className="text-text-muted mt-0.5 truncate text-sm" data-tooltip={group.description}>
                             {group.description}
                         </p>
                     )}

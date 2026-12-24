@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { formatSeenBy } from "~/app/lib/seen"
+import { TOOLTIP_CLASS_NAME, TOOLTIP_DELAY_MS } from "~/app/lib/tooltip"
 
-const OPEN_DELAY_MS = 100
 const MAX_LIST_HEIGHT_PX = 240
 const ROW_HEIGHT_PX = 28
 const LIST_PADDING_PX = 16
@@ -35,7 +35,7 @@ const SeenBy = ({ names }: SeenByProps) => {
 
     const openSoon = () => {
         clearTimeout(timerRef.current)
-        timerRef.current = setTimeout(open, OPEN_DELAY_MS)
+        timerRef.current = setTimeout(open, TOOLTIP_DELAY_MS)
     }
 
     const close = () => {
@@ -81,7 +81,7 @@ const SeenBy = ({ names }: SeenByProps) => {
                     data-seen-list
                     aria-label="Seen by"
                     style={position}
-                    className="bg-primary-main text-text-main fixed z-50 max-w-64 min-w-36 overflow-y-auto rounded-md border py-2 text-sm shadow-lg"
+                    className={`${TOOLTIP_CLASS_NAME} max-w-64 min-w-36 overflow-y-auto py-2`}
                 >
                     {names.map((name, index) => (
                         <li key={index} className="truncate px-3 py-1 leading-5">

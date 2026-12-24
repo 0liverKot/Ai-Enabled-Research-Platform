@@ -17,14 +17,14 @@ const PersonAvatar = ({ className, person, showsName = false }: PersonAvatarProp
     const sharedClassName = `${className} bg-primary-tertiary shrink-0 rounded-full`;
 
     if (person.image) {
-        return <img src={person.image} alt={title ?? ""} title={title} className={`${sharedClassName} object-cover`} />;
+        return <img src={person.image} alt={title ?? ""} data-tooltip={title} className={`${sharedClassName} object-cover`} />;
     }
     return (
         <span
             role={showsName ? "img" : undefined}
             aria-label={title}
             aria-hidden={!showsName}
-            title={title}
+            data-tooltip={title}
             className={`${sharedClassName} text-text-accent flex items-center justify-center font-semibold`}
         >
             {getInitials(person.name)}

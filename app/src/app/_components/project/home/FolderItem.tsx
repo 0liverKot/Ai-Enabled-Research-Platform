@@ -25,7 +25,7 @@ const FolderItem = ({ id, name }: FolderItemProps) => {
             >
                 <ChevronIcon className={`h-3.5 w-3.5 transition-transform motion-reduce:transition-none ${expanded ? "rotate-90" : ""}`} />
                 <FolderIcon className={`h-5 w-5 text-accent-main ${expanded ? "fill-accent-main" : ""}`} />
-                <span className="min-w-0 flex-1 truncate" title={name}>{name}</span>
+                <span className="min-w-0 flex-1 truncate" data-tooltip={name}>{name}</span>
             </button>
 
             {expanded && <FolderContents folderId={id} />}
@@ -56,7 +56,7 @@ const FolderContents = ({ folderId }: { folderId: string }) => {
             {fileItems.map((file) => (
                 <li key={file.id} className={`${rowClassName} text-sm`}>
                     <FileIcon className="h-4.5 w-4.5 text-text-muted" />
-                    <span className="min-w-0 truncate" title={file.name}>{file.name}</span>
+                    <span className="min-w-0 truncate" data-tooltip={file.name}>{file.name}</span>
                 </li>
             ))}
 

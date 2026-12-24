@@ -70,14 +70,14 @@ const ConversationRow = ({ conversation }: { conversation: Conversation }) => {
             </div>
             <div className="min-w-0">
                 <div className="flex items-baseline gap-2">
-                    <h3 className="max-w-[70%] shrink-0 truncate font-bold" title={otherUser.name}>
+                    <h3 className="max-w-[70%] shrink-0 truncate font-bold" data-tooltip={otherUser.name}>
                         {otherUser.name}
                     </h3>
-                    <span className="text-text-muted min-w-0 truncate text-xs" title={group.name}>
+                    <span className="text-text-muted min-w-0 truncate text-xs" data-tooltip={group.name}>
                         {group.name}
                     </span>
                 </div>
-                <p className={`truncate text-sm ${unread > 0 ? "font-semibold" : "text-text-muted"}`} title={preview}>
+                <p className={`truncate text-sm ${unread > 0 ? "font-semibold" : "text-text-muted"}`} data-tooltip={preview}>
                     {preview}
                 </p>
             </div>

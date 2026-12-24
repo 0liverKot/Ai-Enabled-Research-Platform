@@ -45,7 +45,7 @@ const ChatGroupImage = ({ group }: ChatGroupImageProps) => {
     return (
         <div>
             <label
-                title="Change group image"
+                data-tooltip="Change group image"
                 className="group has-focus-visible:outline-accent-main relative block h-12 w-12 cursor-pointer overflow-hidden rounded-xl has-focus-visible:outline-2 has-disabled:cursor-wait"
             >
                 <input

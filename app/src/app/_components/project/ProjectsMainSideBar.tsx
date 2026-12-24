@@ -20,7 +20,7 @@ const ProjectsMainSideBar = async () => {
                 <div className="border-ink-raised flex shrink-0 flex-col items-center gap-1 border-t px-2 pt-2 pb-3">
                     <SignOutButton />
                     <PersonAvatar person={user} className="h-8 w-8 text-xs" />
-                    <span className="w-full truncate text-center text-xs font-stretch-85%" title={user.name}>
+                    <span className="w-full truncate text-center text-xs font-stretch-85%" data-tooltip={user.name}>
                         {user.name}
                     </span>
                 </div>

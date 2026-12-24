@@ -3,6 +3,7 @@ import "~/styles/globals.css";
 import { type Metadata } from "next";
 import { Archivo, Geist } from "next/font/google";
 
+import Tooltip from "~/app/_components/ui/Tooltip";
 import { TRPCReactProvider } from "~/trpc/react";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default async function RootLayout({
         <html lang="en" className={`${geist.variable} ${archivo.variable} text-text-main`} >
             <body>
                 <TRPCReactProvider>{children}</TRPCReactProvider>
+                <Tooltip />
             </body>
         </html>
     );

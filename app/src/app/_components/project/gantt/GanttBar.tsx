@@ -112,7 +112,7 @@ const GanttBar = ({ task, rangeStart, dayWidth, canManage, onOpen, onReschedule 
         <>
             <button
                 type="button"
-                title={`${task.name}\n${dates}`}
+                data-tooltip={`${task.name}\n${dates}`}
                 aria-label={`${task.name}, ${dates}`}
                 onPointerEnter={updateShift}
                 onFocus={updateShift}
