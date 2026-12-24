@@ -3,6 +3,20 @@ import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { requireAdmin, requireMember } from "../groupHelpers";
 import { ensureMainChannel, requireChannelMember } from "../channelHelpers";
 
+const DM_PREVIEW_LENGTH = 200
+
+type RecentDmRow = {
+    id: string
+    groupId: string
+    groupName: string
+    otherId: string
+    otherName: string
+    otherImage: string | null
+    content: string
+    createdAt: Date
+    authorId: string
+}
+
 export const channelRouter = createTRPCRouter({
     create: protectedProcedure
         .input(z.object({ name: z.string().trim().min(1).max(50), groupId: z.string(), main: z.boolean(), isDM: z.boolean() }))
@@ -62,6 +76,40 @@ export const channelRouter = createTRPCRouter({
                 })
                 .sort((a, b) => a.otherUser.name.localeCompare(b.otherUser.name))
         }),
+
+    // every DM that has messages, across all of the user's groups, newest first
+    recentDms: protectedProcedure.query(async ({ ctx }) => {
+        const me = ctx.session.user.id
+
+        // raw SQL, to read only the latest message of each DM
+        const rows = await ctx.db.$queryRaw<RecentDmRow[]>`
+            SELECT
+                c."id", c."groupId", g."name" AS "groupName",
+                other."id" AS "otherId", other."name" AS "otherName", other."image" AS "otherImage",
+                latest."content", latest."createdAt", latest."authorId"
+            FROM "Channel" c
+            JOIN "Group" g ON g."id" = c."groupId"
+            JOIN "user" other
+                ON other."id" = CASE WHEN c."userOneId" = ${me} THEN c."userTwoId" ELSE c."userOneId" END
+            JOIN "GroupMember" mine ON mine."groupId" = c."groupId" AND mine."userId" = ${me}
+            JOIN "GroupMember" theirs ON theirs."groupId" = c."groupId" AND theirs."userId" = other."id"
+            CROSS JOIN LATERAL (
+                SELECT LEFT(m."content", ${DM_PREVIEW_LENGTH}::int) AS "content", m."createdAt", m."authorId"
+                FROM "Message" m
+                WHERE m."channelId" = c."id"
+                ORDER BY m."createdAt" DESC, m."id" DESC
+                LIMIT 1
+            ) latest
+            WHERE c."isDM" AND (c."userOneId" = ${me} OR c."userTwoId" = ${me})
+            ORDER BY latest."createdAt" DESC, c."id"`
+
+        return rows.map((row) => ({
+            id: row.id,
+            group: { id: row.groupId, name: row.groupName },
+            otherUser: { id: row.otherId, name: row.otherName, image: row.otherImage },
+            lastMessage: { content: row.content, createdAt: row.createdAt, isOwn: row.authorId === me },
+        }))
+    }),
 
     mainChannel: protectedProcedure
         .input(z.object({ groupId: z.string() }))
