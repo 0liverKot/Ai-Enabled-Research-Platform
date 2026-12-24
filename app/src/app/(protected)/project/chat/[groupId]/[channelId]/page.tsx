@@ -28,17 +28,17 @@ const ChatRoomPage = async ({ params }: ChatRoomPageProps) => {
     if (!channel) notFound()
 
     return (
-        <div className="flex h-full w-full flex-col">
-            <div className="flex items-center gap-3 border-b p-4">
+        <div className="font-gauge bg-primary-main flex h-full w-full flex-col">
+            <header className="flex min-h-16 shrink-0 items-center gap-3 border-b px-6 py-3">
                 {channel.otherUser ? (
                     <>
                         <PersonAvatar person={channel.otherUser} className="h-8 w-8 text-xs" />
-                        <span className="text-2xl">{channel.otherUser.name}</span>
+                        <h1 className="truncate text-xl font-bold font-stretch-125%">{channel.otherUser.name}</h1>
                     </>
                 ) : (
-                    <span className="text-2xl">{`# ${channel.name}`}</span>
+                    <h1 className="truncate text-xl font-bold font-stretch-125%">{`# ${channel.name}`}</h1>
                 )}
-            </div>
+            </header>
             <ChatContainer user={{ id, name, image: image ?? null }} channelId={channelId} isDM={channel.isDM}/>
         </div>
     );

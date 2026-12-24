@@ -1,10 +1,8 @@
 "use client"
 
 import { useLayoutEffect, useRef, useState } from "react"
-import type { KeyboardEvent } from "react"
-
-// past this height the textarea stops growing and scrolls instead
-const MAX_HEIGHT_PX = 200
+import type { KeyboardEvent, MouseEvent } from "react"
+import { primaryButton } from "../groups/buttonStyles"
 
 type InputMessageProps = {
     onSend?: (message: string) => void
@@ -15,17 +13,15 @@ const InputMessage = ({ onSend, placeholder = "Message" }: InputMessageProps) =>
     const [message, setMessage] = useState("")
     const textareaRef = useRef<HTMLTextAreaElement>(null)
 
-    // resize to fit the text whenever it changes (including when it's cleared after sending)
-    useLayoutEffect(() => {
+    // browsers scroll just far enough to show the caret, which can leave a line partly cut off
+    const snapToLine = () => {
         const textarea = textareaRef.current
         if (!textarea) return
+        const lineHeight = parseFloat(getComputedStyle(textarea).lineHeight)
+        textarea.scrollTop = Math.round(textarea.scrollTop / lineHeight) * lineHeight
+    }
 
-        // reset first so it can shrink, otherwise scrollHeight never gets smaller
-        textarea.style.height = "auto"
-        const height = Math.min(textarea.scrollHeight, MAX_HEIGHT_PX)
-        textarea.style.height = `${height}px`
-        textarea.style.overflowY = textarea.scrollHeight > MAX_HEIGHT_PX ? "auto" : "hidden"
-    }, [message])
+    useLayoutEffect(snapToLine, [message])
 
     const send = () => {
         const trimmed = message.trim()
@@ -33,6 +29,7 @@ const InputMessage = ({ onSend, placeholder = "Message" }: InputMessageProps) =>
 
         onSend?.(trimmed)
         setMessage("")
+        textareaRef.current?.focus()
     }
 
     const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -43,23 +40,45 @@ const InputMessage = ({ onSend, placeholder = "Message" }: InputMessageProps) =>
         }
     }
 
+    const handlePaddingMouseDown = (e: MouseEvent<HTMLDivElement>) => {
+        if (e.target instanceof Element && e.target.closest("textarea, button")) return
+        e.preventDefault()
+        textareaRef.current?.focus()
+    }
+
     return (
-        <div className="bg-primary-main focus-within:border-accent-main border-primary-tertiary flex w-full items-end gap-2 rounded-md border px-3 py-2">
-            <textarea
-                ref={textareaRef}
-                rows={1}
-                value={message}
-                placeholder={placeholder}
-                aria-label="Message"
-                onChange={(e) => setMessage(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="min-w-0 flex-1 resize-none overflow-hidden bg-transparent focus:outline-none"
-            />
+        <div
+            onMouseDown={handlePaddingMouseDown}
+            className="has-[textarea:focus]:border-accent-main mx-6 mb-6 flex shrink-0 cursor-text items-end rounded-lg border"
+        >
+            <div className="min-w-0 flex-1 py-3.5 pr-2 pl-4">
+                <div className="relative leading-6">
+                    {/* an invisible copy of the text sets the height, up to 8 lines */}
+                    <div
+                        aria-hidden="true"
+                        className="invisible max-h-48 overflow-hidden break-words whitespace-pre-wrap"
+                    >
+                        {/* the zero-width space gives a trailing empty line its height */}
+                        {`${message}\u200b`}
+                    </div>
+                    <textarea
+                        ref={textareaRef}
+                        rows={1}
+                        value={message}
+                        placeholder={placeholder}
+                        aria-label="Message"
+                        onChange={(e) => setMessage(e.target.value)}
+                        onKeyDown={handleKeyDown}
+                        onSelect={snapToLine}
+                        className="scrollbar-none absolute inset-0 h-full w-full resize-none overflow-x-hidden overflow-y-auto bg-transparent focus:outline-none [&::-webkit-scrollbar]:hidden"
+                    />
+                </div>
+            </div>
             <button
                 type="button"
                 onClick={send}
                 disabled={!message.trim()}
-                className="bg-accent-main text-text-inverted hover:bg-accent-secondary shrink-0 rounded-sm px-3 py-1 disabled:opacity-50"
+                className={`${primaryButton} m-1.5 shrink-0 rounded-md`}
             >
                 Send
             </button>

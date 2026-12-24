@@ -46,7 +46,7 @@ const ChatGroupImage = ({ group }: ChatGroupImageProps) => {
         <div>
             <label
                 data-tooltip="Change group image"
-                className="group has-focus-visible:outline-accent-main relative block h-12 w-12 cursor-pointer overflow-hidden rounded-xl has-focus-visible:outline-2 has-disabled:cursor-wait"
+                className="group has-focus-visible:outline-signal relative block h-12 w-12 cursor-pointer overflow-hidden rounded-xl has-focus-visible:outline-2 has-disabled:cursor-wait"
             >
                 <input
                     type="file"
@@ -67,7 +67,7 @@ const ChatGroupImage = ({ group }: ChatGroupImageProps) => {
                 </span>
             </label>
             {hasError && (
-                <p role="alert" className="mt-1 text-sm text-red-500">
+                <p role="alert" className="mt-1 text-sm">
                     {"Couldn't update the image."}
                 </p>
             )}

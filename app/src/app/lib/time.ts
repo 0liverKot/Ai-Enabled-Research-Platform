@@ -13,3 +13,19 @@ export const timeAgo = (date: Date) => {
     }
     return "just now";
 }
+
+/** Only the time for today's messages, with the date (and year, if it isn't this year) for older ones. */
+export const formatMessageTime = (date: Date) => {
+    const now = new Date();
+    const time: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };
+    if (date.toDateString() === now.toDateString()) return date.toLocaleTimeString(undefined, time);
+
+    return date.toLocaleString(undefined, {
+        ...time,
+        day: "numeric",
+        month: "short",
+        year: date.getFullYear() === now.getFullYear() ? undefined : "numeric",
+    });
+};
+
+export const formatFullTime = (date: Date) => date.toLocaleString(undefined, { dateStyle: "full", timeStyle: "short" });

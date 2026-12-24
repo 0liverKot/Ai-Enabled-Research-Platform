@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Children } from "react";
 import { useState } from "react";
+import { ChevronIcon } from "../Icons";
 
 type ExpandableListProps = {
     label: string;
@@ -24,17 +25,19 @@ const ExpandableList = ({
             <button
                 type="button"
                 aria-expanded={expanded}
-                className="flex w-full items-center justify-between rounded px-2 py-1 text-left hover:bg-primary-tertiary"
+                className="hover:bg-plate-elapsed focus-visible:outline-signal flex min-h-9 w-full items-center justify-between py-1 pr-5 pl-4 text-left text-sm font-bold outline-offset-[-3px] font-stretch-125% focus-visible:outline-2"
                 onClick={() => setExpanded((isExpanded) => !isExpanded)}
             >
                 <span>{label}</span>
-                <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+                <ChevronIcon
+                    className={`text-plate-muted h-3.5 w-3.5 transition-transform motion-reduce:transition-none ${expanded ? "rotate-90" : ""}`}
+                />
             </button>
 
             {expanded && (
-                <ul className="mt-1 pl-2">
+                <ul>
                     {Children.map(children, (child) => (
-                        <li className="ml-2 py-1">{child}</li>
+                        <li>{child}</li>
                     ))}
                 </ul>
             )}

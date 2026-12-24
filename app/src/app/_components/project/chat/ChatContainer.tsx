@@ -139,6 +139,17 @@ const ChatContainer = ({user, channelId, isDM}: ChatContainerProps) => {
         }
     }, [lastMessageId, lastAuthorId, user.id])
 
+    // the list shrinks as the message box grows, which would otherwise hide the newest messages
+    useEffect(() => {
+        const el = scrollRef.current
+        if (!el) return
+        const observer = new ResizeObserver(() => {
+            if (isNearBottomRef.current) el.scrollTop = el.scrollHeight
+        })
+        observer.observe(el)
+        return () => observer.disconnect()
+    }, [])
+
     // lets the listener below use the current messages without being re-added on every render
     const markLatestReadRef = useRef(markLatestRead)
     useLayoutEffect(() => {
@@ -153,11 +164,11 @@ const ChatContainer = ({user, channelId, isDM}: ChatContainerProps) => {
     }, [lastMessageId])
 
     return (
-        <div className="flex min-h-0 w-full flex-1 flex-col gap-10 p-10">
+        <div className="flex min-h-0 w-full flex-1 flex-col">
             <div
                 ref={scrollRef}
                 onScroll={handleScroll}
-                className="min-h-0 w-full flex-1 overflow-y-auto scrollbar-none"
+                className="min-h-0 w-full flex-1 overflow-y-auto px-6 py-4 scrollbar-none"
             >
                 {history.hasNextPage && (
                     <div className="flex justify-center p-2">
@@ -165,7 +176,7 @@ const ChatContainer = ({user, channelId, isDM}: ChatContainerProps) => {
                             type="button"
                             onClick={loadOlder}
                             disabled={history.isFetchingNextPage}
-                            className="text-text-muted hover:bg-primary-tertiary rounded-md px-3 py-1 text-sm disabled:opacity-50"
+                            className="text-text-muted hover:bg-primary-tertiary/60 focus-visible:outline-accent-main px-3 py-1 text-sm underline underline-offset-4 focus-visible:outline-2 disabled:opacity-50"
                         >
                             {history.isFetchingNextPage ? "Loading..." : "Load older messages"}
                         </button>
@@ -177,7 +188,7 @@ const ChatContainer = ({user, channelId, isDM}: ChatContainerProps) => {
                 )}
 
                 {history.isError && (
-                    <p className="p-4 text-center text-red-500">Couldn&apos;t load messages.</p>
+                    <p className="p-4 text-center text-red-700">Couldn&apos;t load messages.</p>
                 )}
 
                 {history.isSuccess && messages.length === 0 && (
