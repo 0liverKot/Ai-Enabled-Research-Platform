@@ -1,6 +1,6 @@
 import { getGroupImageUrl } from "~/app/lib/groupImage";
 import { timeAgo } from "~/app/lib/time";
-import PersonAvatar from "./PersonAvatar";
+import PersonAvatar from "../../ui/PersonAvatar";
 
 type InviteRowProps = {
     person: { name: string; image: string | null };

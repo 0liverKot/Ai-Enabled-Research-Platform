@@ -2,7 +2,7 @@ import { keepPreviousData } from "@tanstack/react-query";
 import { useEffect, useState, type KeyboardEvent } from "react";
 import { MAX_INVITES_AT_ONCE } from "~/app/lib/groupLimits";
 import { api, type RouterOutputs } from "~/trpc/react";
-import PersonAvatar from "./PersonAvatar";
+import PersonAvatar from "../../ui/PersonAvatar";
 
 const SEARCH_DELAY_MS = 200;
 

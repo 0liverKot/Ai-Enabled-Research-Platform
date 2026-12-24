@@ -1,4 +1,5 @@
 import type { RouterOutputs } from "~/trpc/react";
+import PersonAvatar from "../../ui/PersonAvatar";
 import ChatBarOption from "./ChatBarOption";
 import ChatGroupImage from "./ChatGroupImage";
 import ExpandableList from "./ExpandableList";
@@ -53,11 +54,7 @@ const ChatSideBar = ({ group, channels, dms }: ChatSideBarProps) => {
                                 label={dm.otherUser.name}
                                 href={`/project/chat/${group.id}/${dm.id}`}
                                 leading={
-                                    <img
-                                        src={dm.otherUser.image ?? "/images/user.png"}
-                                        alt=""
-                                        className="h-6 w-6 rounded-full object-cover"
-                                    />
+                                    <PersonAvatar person={dm.otherUser} className="h-6 w-6 text-[10px]" />
                                 }
                             />
                         ))

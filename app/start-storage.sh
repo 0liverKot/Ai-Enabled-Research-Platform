@@ -64,7 +64,8 @@ EOF
 fi
 
 # ---------- server ----------
-if [ -f "$PID_FILE" ] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+# the pid file survives reboots, so its pid may now belong to an unrelated process
+if [ -f "$PID_FILE" ] && ps -p "$(cat "$PID_FILE")" -o comm= 2>/dev/null | grep -q garage; then
     echo "Garage already running (pid $(cat "$PID_FILE"))"
 else
     echo "Starting Garage (log: $LOG_FILE)"

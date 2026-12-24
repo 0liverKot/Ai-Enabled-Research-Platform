@@ -1,5 +1,6 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, type Ref } from "react";
 import { startOfWeek, toDay, type DayRange } from "~/app/lib/days";
+import PersonAvatar from "../../ui/PersonAvatar";
 import GanttBar from "./GanttBar";
 import type { GanttTask } from "./GanttChart";
 import GanttHeader from "./GanttHeader";
@@ -149,12 +150,11 @@ const GanttTimeline = ({
                             <span className="mr-auto truncate">{task.name}</span>
                             <span className="flex shrink-0 items-center -space-x-2">
                                 {task.assignees.slice(0, MAX_AVATARS).map((user) => (
-                                    <img
+                                    <PersonAvatar
                                         key={user.id}
-                                        src={user.image ?? "/images/user.png"}
-                                        alt={user.name}
-                                        title={user.name}
-                                        className="bg-primary-main h-6 w-6 rounded-full border object-cover"
+                                        person={user}
+                                        showsName
+                                        className="border-primary-secondary h-6 w-6 border text-[10px]"
                                     />
                                 ))}
                                 {task.assignees.length > MAX_AVATARS && (

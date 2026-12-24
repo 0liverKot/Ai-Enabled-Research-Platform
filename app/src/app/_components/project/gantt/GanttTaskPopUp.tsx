@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toDay, toIsoDay, type DayRange } from "~/app/lib/days";
 import { api, type RouterOutputs } from "~/trpc/react";
+import PersonAvatar from "../../ui/PersonAvatar";
 import PopUpCloseButton from "../../ui/PopUpCloseButton";
 import TextField from "../../ui/TextField";
 import type { GanttTask } from "./GanttChart";
@@ -187,11 +188,7 @@ const GanttTaskPopUp = ({ groupId, task, members, canManage, today, onSaved, onC
                                             onChange={() => toggleAssignee(member.id)}
                                             className="accent-accent-main"
                                         />
-                                        <img
-                                            src={member.image ?? "/images/user.png"}
-                                            alt=""
-                                            className="h-6 w-6 rounded-full object-cover"
-                                        />
+                                        <PersonAvatar person={member} className="h-6 w-6 text-[10px]" />
                                         <span className="truncate">{member.name}</span>
                                     </label>
                                 ))}

@@ -1,6 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { notFound, redirect } from "next/navigation";
 import ChatContainer from "~/app/_components/project/chat/ChatContainer";
+import PersonAvatar from "~/app/_components/ui/PersonAvatar";
 import { getSession } from "~/server/better-auth/server";
 import { api } from "~/trpc/server";
 
@@ -31,11 +32,7 @@ const ChatRoomPage = async ({ params }: ChatRoomPageProps) => {
             <div className="flex items-center gap-3 border-b p-4">
                 {channel.otherUser ? (
                     <>
-                        <img
-                            src={channel.otherUser.image ?? "/images/user.png"}
-                            alt=""
-                            className="h-8 w-8 rounded-full object-cover"
-                        />
+                        <PersonAvatar person={channel.otherUser} className="h-8 w-8 text-xs" />
                         <span className="text-2xl">{channel.otherUser.name}</span>
                     </>
                 ) : (
