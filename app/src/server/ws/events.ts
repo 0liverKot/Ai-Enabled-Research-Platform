@@ -11,8 +11,14 @@ export const messageSelect = {
 
 export type ChatMessage = Prisma.MessageGetPayload<{ select: typeof messageSelect }>
 
+// who can see the message
+export type MessageAudience = { groupId: string; isDM: boolean; userOneId: string | null; userTwoId: string | null }
+
+export type ChannelReader = { user: { id: string; name: string }; lastReadAt: Date }
+
 type Events = {
-    message: [message: ChatMessage]
+    message: [message: ChatMessage, audience: MessageAudience]
+    read: [channelId: string, reader: ChannelReader]
 }
 
 export const bus = new EventEmitter<Events>();

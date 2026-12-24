@@ -45,6 +45,7 @@ model User {
   invitationsReceived GroupInvitation[] @relation("InvitationRecipient")
   invitationsSent     GroupInvitation[] @relation("InvitationSender")
   messages            Message[]
+  channelReads        ChannelRead[]
   dmsAsUserOne        Channel[]         @relation("DMUserOne")
   dmsAsUserTwo        Channel[]         @relation("DMUserTwo")
   createdGanttTasks   GanttTask[]       @relation("GanttTaskCreator")
@@ -146,12 +147,13 @@ model GroupInvitation {
 }
 
 model Channel {
-  id       String    @id @default(cuid())
+  id       String        @id @default(cuid())
   name     String
-  main     Boolean   @default(false)
+  main     Boolean       @default(false)
   groupId  String
-  isDM     Boolean   @default(false)
+  isDM     Boolean       @default(false)
   messages Message[]
+  reads    ChannelRead[]
 
   // for direct messages
   userOneId String?
@@ -177,6 +179,20 @@ model Message {
   author  User    @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
   @@index([channelId, createdAt])
+}
+
+// how far each user has read in a channel or DM, no row means nothing has been read
+model ChannelRead {
+  channelId  String
+  userId     String
+  // createdAt of the newest message they've seen
+  lastReadAt DateTime
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([channelId, userId])
+  @@index([userId])
 }
 
 enum FileStatus {

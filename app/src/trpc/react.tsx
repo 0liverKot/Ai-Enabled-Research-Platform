@@ -23,6 +23,9 @@ const getQueryClient = () => {
     return clientQueryClientSingleton;
 };
 
+// these publish live events, which only reach subscribers from the websocket server's process
+const WS_MUTATIONS = ["message.send", "message.markRead"];
+
 export const api = createTRPCReact<AppRouter>();
 
 /**
@@ -55,7 +58,7 @@ export function TRPCReactProvider(props: { children: React.ReactNode }) {
                         (op.direction === "down" && op.result instanceof Error),
                 }),
                 splitLink({
-                    condition: (op) => wsClient !== null && (op.type === "subscription" || op.path === "message.send"),
+                    condition: (op) => wsClient !== null && (op.type === "subscription" || WS_MUTATIONS.includes(op.path)),
                     true: wsLink({ client: wsClient!, transformer: SuperJSON }),
                     false: httpBatchStreamLink({
                         transformer: SuperJSON,

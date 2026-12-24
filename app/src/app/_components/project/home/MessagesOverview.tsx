@@ -4,6 +4,8 @@ import Link from "next/link";
 import { timeAgo } from "~/app/lib/time";
 import { api, type RouterOutputs } from "~/trpc/react";
 import PersonAvatar from "../../ui/PersonAvatar";
+import UnreadBadge from "../../ui/UnreadBadge";
+import { useMessageActivity } from "../chat/useMessageActivity";
 
 type Conversation = RouterOutputs["channel"]["recentDms"][number];
 
@@ -13,6 +15,7 @@ type MessagesOverviewProps = {
 
 const MessagesOverview = ({ className }: MessagesOverviewProps) => {
     const { data: conversations, isPending, isError } = api.channel.recentDms.useQuery();
+    useMessageActivity();
 
     return (
         <section aria-labelledby="messages-heading" className={className}>
@@ -48,7 +51,8 @@ const MessagesOverview = ({ className }: MessagesOverviewProps) => {
     );
 };
 
-const ConversationRow = ({ conversation: { id, group, otherUser, lastMessage } }: { conversation: Conversation }) => {
+const ConversationRow = ({ conversation }: { conversation: Conversation }) => {
+    const { id, group, otherUser, lastMessage, unread } = conversation;
     const preview = `${lastMessage.isOwn ? "You: " : ""}${lastMessage.content}`;
 
     return (
@@ -56,7 +60,14 @@ const ConversationRow = ({ conversation: { id, group, otherUser, lastMessage } }
             href={`/project/chat/${group.id}/${id}`}
             className="hover:bg-primary-tertiary/50 focus-visible:outline-accent-main grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 py-2.5 focus-visible:outline-2"
         >
-            <PersonAvatar person={otherUser} className="h-10 w-10 text-sm" />
+            <div className="relative">
+                <PersonAvatar person={otherUser} className="h-10 w-10 text-sm" />
+                {unread > 0 && (
+                    <span className="ring-primary-main absolute -top-1.5 left-6 flex rounded-full ring-2">
+                        <UnreadBadge count={unread} />
+                    </span>
+                )}
+            </div>
             <div className="min-w-0">
                 <div className="flex items-baseline gap-2">
                     <h3 className="max-w-[70%] shrink-0 truncate font-bold" title={otherUser.name}>
@@ -66,7 +77,7 @@ const ConversationRow = ({ conversation: { id, group, otherUser, lastMessage } }
                         {group.name}
                     </span>
                 </div>
-                <p className="text-text-muted truncate text-sm" title={preview}>
+                <p className={`truncate text-sm ${unread > 0 ? "font-semibold" : "text-text-muted"}`} title={preview}>
                     {preview}
                 </p>
             </div>

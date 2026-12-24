@@ -215,6 +215,12 @@ exports.Prisma.MessageScalarFieldEnum = {
   authorId: 'authorId'
 };
 
+exports.Prisma.ChannelReadScalarFieldEnum = {
+  channelId: 'channelId',
+  userId: 'userId',
+  lastReadAt: 'lastReadAt'
+};
+
 exports.Prisma.FileScalarFieldEnum = {
   id: 'id',
   storageKey: 'storageKey',
@@ -286,6 +292,7 @@ exports.Prisma.ModelName = {
   GroupInvitation: 'GroupInvitation',
   Channel: 'Channel',
   Message: 'Message',
+  ChannelRead: 'ChannelRead',
   File: 'File',
   Folder: 'Folder',
   GanttTask: 'GanttTask'

@@ -64,6 +64,11 @@ export type Channel = $Result.DefaultSelection<Prisma.$ChannelPayload>
  */
 export type Message = $Result.DefaultSelection<Prisma.$MessagePayload>
 /**
+ * Model ChannelRead
+ * 
+ */
+export type ChannelRead = $Result.DefaultSelection<Prisma.$ChannelReadPayload>
+/**
  * Model File
  * 
  */
@@ -325,6 +330,16 @@ export class PrismaClient<
     * ```
     */
   get message(): Prisma.MessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.channelRead`: Exposes CRUD operations for the **ChannelRead** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChannelReads
+    * const channelReads = await prisma.channelRead.findMany()
+    * ```
+    */
+  get channelRead(): Prisma.ChannelReadDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.file`: Exposes CRUD operations for the **File** model.
@@ -806,6 +821,7 @@ export namespace Prisma {
     GroupInvitation: 'GroupInvitation',
     Channel: 'Channel',
     Message: 'Message',
+    ChannelRead: 'ChannelRead',
     File: 'File',
     Folder: 'Folder',
     GanttTask: 'GanttTask'
@@ -827,7 +843,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "post" | "user" | "session" | "account" | "verification" | "group" | "groupMember" | "groupInvitation" | "channel" | "message" | "file" | "folder" | "ganttTask"
+      modelProps: "post" | "user" | "session" | "account" | "verification" | "group" | "groupMember" | "groupInvitation" | "channel" | "message" | "channelRead" | "file" | "folder" | "ganttTask"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1571,6 +1587,80 @@ export namespace Prisma {
           }
         }
       }
+      ChannelRead: {
+        payload: Prisma.$ChannelReadPayload<ExtArgs>
+        fields: Prisma.ChannelReadFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChannelReadFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChannelReadFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload>
+          }
+          findFirst: {
+            args: Prisma.ChannelReadFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChannelReadFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload>
+          }
+          findMany: {
+            args: Prisma.ChannelReadFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload>[]
+          }
+          create: {
+            args: Prisma.ChannelReadCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload>
+          }
+          createMany: {
+            args: Prisma.ChannelReadCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChannelReadCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload>[]
+          }
+          delete: {
+            args: Prisma.ChannelReadDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload>
+          }
+          update: {
+            args: Prisma.ChannelReadUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload>
+          }
+          deleteMany: {
+            args: Prisma.ChannelReadDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChannelReadUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ChannelReadUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload>[]
+          }
+          upsert: {
+            args: Prisma.ChannelReadUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChannelReadPayload>
+          }
+          aggregate: {
+            args: Prisma.ChannelReadAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChannelRead>
+          }
+          groupBy: {
+            args: Prisma.ChannelReadGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChannelReadGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChannelReadCountArgs<ExtArgs>
+            result: $Utils.Optional<ChannelReadCountAggregateOutputType> | number
+          }
+        }
+      }
       File: {
         payload: Prisma.$FilePayload<ExtArgs>
         fields: Prisma.FileFieldRefs
@@ -1899,6 +1989,7 @@ export namespace Prisma {
     groupInvitation?: GroupInvitationOmit
     channel?: ChannelOmit
     message?: MessageOmit
+    channelRead?: ChannelReadOmit
     file?: FileOmit
     folder?: FolderOmit
     ganttTask?: GanttTaskOmit
@@ -1992,6 +2083,7 @@ export namespace Prisma {
     invitationsReceived: number
     invitationsSent: number
     messages: number
+    channelReads: number
     dmsAsUserOne: number
     dmsAsUserTwo: number
     createdGanttTasks: number
@@ -2009,6 +2101,7 @@ export namespace Prisma {
     invitationsReceived?: boolean | UserCountOutputTypeCountInvitationsReceivedArgs
     invitationsSent?: boolean | UserCountOutputTypeCountInvitationsSentArgs
     messages?: boolean | UserCountOutputTypeCountMessagesArgs
+    channelReads?: boolean | UserCountOutputTypeCountChannelReadsArgs
     dmsAsUserOne?: boolean | UserCountOutputTypeCountDmsAsUserOneArgs
     dmsAsUserTwo?: boolean | UserCountOutputTypeCountDmsAsUserTwoArgs
     createdGanttTasks?: boolean | UserCountOutputTypeCountCreatedGanttTasksArgs
@@ -2094,6 +2187,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MessageWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountChannelReadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChannelReadWhereInput
   }
 
   /**
@@ -2207,10 +2307,12 @@ export namespace Prisma {
 
   export type ChannelCountOutputType = {
     messages: number
+    reads: number
   }
 
   export type ChannelCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messages?: boolean | ChannelCountOutputTypeCountMessagesArgs
+    reads?: boolean | ChannelCountOutputTypeCountReadsArgs
   }
 
   // Custom InputTypes
@@ -2229,6 +2331,13 @@ export namespace Prisma {
    */
   export type ChannelCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: MessageWhereInput
+  }
+
+  /**
+   * ChannelCountOutputType without action
+   */
+  export type ChannelCountOutputTypeCountReadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChannelReadWhereInput
   }
 
 
@@ -3555,6 +3664,7 @@ export namespace Prisma {
     invitationsReceived?: boolean | User$invitationsReceivedArgs<ExtArgs>
     invitationsSent?: boolean | User$invitationsSentArgs<ExtArgs>
     messages?: boolean | User$messagesArgs<ExtArgs>
+    channelReads?: boolean | User$channelReadsArgs<ExtArgs>
     dmsAsUserOne?: boolean | User$dmsAsUserOneArgs<ExtArgs>
     dmsAsUserTwo?: boolean | User$dmsAsUserTwoArgs<ExtArgs>
     createdGanttTasks?: boolean | User$createdGanttTasksArgs<ExtArgs>
@@ -3604,6 +3714,7 @@ export namespace Prisma {
     invitationsReceived?: boolean | User$invitationsReceivedArgs<ExtArgs>
     invitationsSent?: boolean | User$invitationsSentArgs<ExtArgs>
     messages?: boolean | User$messagesArgs<ExtArgs>
+    channelReads?: boolean | User$channelReadsArgs<ExtArgs>
     dmsAsUserOne?: boolean | User$dmsAsUserOneArgs<ExtArgs>
     dmsAsUserTwo?: boolean | User$dmsAsUserTwoArgs<ExtArgs>
     createdGanttTasks?: boolean | User$createdGanttTasksArgs<ExtArgs>
@@ -3626,6 +3737,7 @@ export namespace Prisma {
       invitationsReceived: Prisma.$GroupInvitationPayload<ExtArgs>[]
       invitationsSent: Prisma.$GroupInvitationPayload<ExtArgs>[]
       messages: Prisma.$MessagePayload<ExtArgs>[]
+      channelReads: Prisma.$ChannelReadPayload<ExtArgs>[]
       dmsAsUserOne: Prisma.$ChannelPayload<ExtArgs>[]
       dmsAsUserTwo: Prisma.$ChannelPayload<ExtArgs>[]
       createdGanttTasks: Prisma.$GanttTaskPayload<ExtArgs>[]
@@ -4043,6 +4155,7 @@ export namespace Prisma {
     invitationsReceived<T extends User$invitationsReceivedArgs<ExtArgs> = {}>(args?: Subset<T, User$invitationsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invitationsSent<T extends User$invitationsSentArgs<ExtArgs> = {}>(args?: Subset<T, User$invitationsSentArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GroupInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     messages<T extends User$messagesArgs<ExtArgs> = {}>(args?: Subset<T, User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    channelReads<T extends User$channelReadsArgs<ExtArgs> = {}>(args?: Subset<T, User$channelReadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dmsAsUserOne<T extends User$dmsAsUserOneArgs<ExtArgs> = {}>(args?: Subset<T, User$dmsAsUserOneArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dmsAsUserTwo<T extends User$dmsAsUserTwoArgs<ExtArgs> = {}>(args?: Subset<T, User$dmsAsUserTwoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     createdGanttTasks<T extends User$createdGanttTasksArgs<ExtArgs> = {}>(args?: Subset<T, User$createdGanttTasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GanttTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4708,6 +4821,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MessageScalarFieldEnum | MessageScalarFieldEnum[]
+  }
+
+  /**
+   * User.channelReads
+   */
+  export type User$channelReadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    where?: ChannelReadWhereInput
+    orderBy?: ChannelReadOrderByWithRelationInput | ChannelReadOrderByWithRelationInput[]
+    cursor?: ChannelReadWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChannelReadScalarFieldEnum | ChannelReadScalarFieldEnum[]
   }
 
   /**
@@ -11597,6 +11734,7 @@ export namespace Prisma {
     userOneId?: boolean
     userTwoId?: boolean
     messages?: boolean | Channel$messagesArgs<ExtArgs>
+    reads?: boolean | Channel$readsArgs<ExtArgs>
     group?: boolean | GroupDefaultArgs<ExtArgs>
     userOne?: boolean | Channel$userOneArgs<ExtArgs>
     userTwo?: boolean | Channel$userTwoArgs<ExtArgs>
@@ -11642,6 +11780,7 @@ export namespace Prisma {
   export type ChannelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "main" | "groupId" | "isDM" | "userOneId" | "userTwoId", ExtArgs["result"]["channel"]>
   export type ChannelInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messages?: boolean | Channel$messagesArgs<ExtArgs>
+    reads?: boolean | Channel$readsArgs<ExtArgs>
     group?: boolean | GroupDefaultArgs<ExtArgs>
     userOne?: boolean | Channel$userOneArgs<ExtArgs>
     userTwo?: boolean | Channel$userTwoArgs<ExtArgs>
@@ -11662,6 +11801,7 @@ export namespace Prisma {
     name: "Channel"
     objects: {
       messages: Prisma.$MessagePayload<ExtArgs>[]
+      reads: Prisma.$ChannelReadPayload<ExtArgs>[]
       group: Prisma.$GroupPayload<ExtArgs>
       userOne: Prisma.$UserPayload<ExtArgs> | null
       userTwo: Prisma.$UserPayload<ExtArgs> | null
@@ -12069,6 +12209,7 @@ export namespace Prisma {
   export interface Prisma__ChannelClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     messages<T extends Channel$messagesArgs<ExtArgs> = {}>(args?: Subset<T, Channel$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reads<T extends Channel$readsArgs<ExtArgs> = {}>(args?: Subset<T, Channel$readsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     group<T extends GroupDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GroupDefaultArgs<ExtArgs>>): Prisma__GroupClient<$Result.GetResult<Prisma.$GroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     userOne<T extends Channel$userOneArgs<ExtArgs> = {}>(args?: Subset<T, Channel$userOneArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     userTwo<T extends Channel$userTwoArgs<ExtArgs> = {}>(args?: Subset<T, Channel$userTwoArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -12525,6 +12666,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: MessageScalarFieldEnum | MessageScalarFieldEnum[]
+  }
+
+  /**
+   * Channel.reads
+   */
+  export type Channel$readsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    where?: ChannelReadWhereInput
+    orderBy?: ChannelReadOrderByWithRelationInput | ChannelReadOrderByWithRelationInput[]
+    cursor?: ChannelReadWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChannelReadScalarFieldEnum | ChannelReadScalarFieldEnum[]
   }
 
   /**
@@ -13647,6 +13812,1046 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: MessageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ChannelRead
+   */
+
+  export type AggregateChannelRead = {
+    _count: ChannelReadCountAggregateOutputType | null
+    _min: ChannelReadMinAggregateOutputType | null
+    _max: ChannelReadMaxAggregateOutputType | null
+  }
+
+  export type ChannelReadMinAggregateOutputType = {
+    channelId: string | null
+    userId: string | null
+    lastReadAt: Date | null
+  }
+
+  export type ChannelReadMaxAggregateOutputType = {
+    channelId: string | null
+    userId: string | null
+    lastReadAt: Date | null
+  }
+
+  export type ChannelReadCountAggregateOutputType = {
+    channelId: number
+    userId: number
+    lastReadAt: number
+    _all: number
+  }
+
+
+  export type ChannelReadMinAggregateInputType = {
+    channelId?: true
+    userId?: true
+    lastReadAt?: true
+  }
+
+  export type ChannelReadMaxAggregateInputType = {
+    channelId?: true
+    userId?: true
+    lastReadAt?: true
+  }
+
+  export type ChannelReadCountAggregateInputType = {
+    channelId?: true
+    userId?: true
+    lastReadAt?: true
+    _all?: true
+  }
+
+  export type ChannelReadAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChannelRead to aggregate.
+     */
+    where?: ChannelReadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChannelReads to fetch.
+     */
+    orderBy?: ChannelReadOrderByWithRelationInput | ChannelReadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChannelReadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChannelReads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChannelReads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ChannelReads
+    **/
+    _count?: true | ChannelReadCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChannelReadMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChannelReadMaxAggregateInputType
+  }
+
+  export type GetChannelReadAggregateType<T extends ChannelReadAggregateArgs> = {
+        [P in keyof T & keyof AggregateChannelRead]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChannelRead[P]>
+      : GetScalarType<T[P], AggregateChannelRead[P]>
+  }
+
+
+
+
+  export type ChannelReadGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChannelReadWhereInput
+    orderBy?: ChannelReadOrderByWithAggregationInput | ChannelReadOrderByWithAggregationInput[]
+    by: ChannelReadScalarFieldEnum[] | ChannelReadScalarFieldEnum
+    having?: ChannelReadScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChannelReadCountAggregateInputType | true
+    _min?: ChannelReadMinAggregateInputType
+    _max?: ChannelReadMaxAggregateInputType
+  }
+
+  export type ChannelReadGroupByOutputType = {
+    channelId: string
+    userId: string
+    lastReadAt: Date
+    _count: ChannelReadCountAggregateOutputType | null
+    _min: ChannelReadMinAggregateOutputType | null
+    _max: ChannelReadMaxAggregateOutputType | null
+  }
+
+  type GetChannelReadGroupByPayload<T extends ChannelReadGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChannelReadGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChannelReadGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChannelReadGroupByOutputType[P]>
+            : GetScalarType<T[P], ChannelReadGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChannelReadSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    channelId?: boolean
+    userId?: boolean
+    lastReadAt?: boolean
+    channel?: boolean | ChannelDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["channelRead"]>
+
+  export type ChannelReadSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    channelId?: boolean
+    userId?: boolean
+    lastReadAt?: boolean
+    channel?: boolean | ChannelDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["channelRead"]>
+
+  export type ChannelReadSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    channelId?: boolean
+    userId?: boolean
+    lastReadAt?: boolean
+    channel?: boolean | ChannelDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["channelRead"]>
+
+  export type ChannelReadSelectScalar = {
+    channelId?: boolean
+    userId?: boolean
+    lastReadAt?: boolean
+  }
+
+  export type ChannelReadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"channelId" | "userId" | "lastReadAt", ExtArgs["result"]["channelRead"]>
+  export type ChannelReadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    channel?: boolean | ChannelDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ChannelReadIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    channel?: boolean | ChannelDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ChannelReadIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    channel?: boolean | ChannelDefaultArgs<ExtArgs>
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ChannelReadPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ChannelRead"
+    objects: {
+      channel: Prisma.$ChannelPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      channelId: string
+      userId: string
+      lastReadAt: Date
+    }, ExtArgs["result"]["channelRead"]>
+    composites: {}
+  }
+
+  type ChannelReadGetPayload<S extends boolean | null | undefined | ChannelReadDefaultArgs> = $Result.GetResult<Prisma.$ChannelReadPayload, S>
+
+  type ChannelReadCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ChannelReadFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ChannelReadCountAggregateInputType | true
+    }
+
+  export interface ChannelReadDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ChannelRead'], meta: { name: 'ChannelRead' } }
+    /**
+     * Find zero or one ChannelRead that matches the filter.
+     * @param {ChannelReadFindUniqueArgs} args - Arguments to find a ChannelRead
+     * @example
+     * // Get one ChannelRead
+     * const channelRead = await prisma.channelRead.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChannelReadFindUniqueArgs>(args: SelectSubset<T, ChannelReadFindUniqueArgs<ExtArgs>>): Prisma__ChannelReadClient<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ChannelRead that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ChannelReadFindUniqueOrThrowArgs} args - Arguments to find a ChannelRead
+     * @example
+     * // Get one ChannelRead
+     * const channelRead = await prisma.channelRead.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChannelReadFindUniqueOrThrowArgs>(args: SelectSubset<T, ChannelReadFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChannelReadClient<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChannelRead that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChannelReadFindFirstArgs} args - Arguments to find a ChannelRead
+     * @example
+     * // Get one ChannelRead
+     * const channelRead = await prisma.channelRead.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChannelReadFindFirstArgs>(args?: SelectSubset<T, ChannelReadFindFirstArgs<ExtArgs>>): Prisma__ChannelReadClient<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChannelRead that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChannelReadFindFirstOrThrowArgs} args - Arguments to find a ChannelRead
+     * @example
+     * // Get one ChannelRead
+     * const channelRead = await prisma.channelRead.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChannelReadFindFirstOrThrowArgs>(args?: SelectSubset<T, ChannelReadFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChannelReadClient<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ChannelReads that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChannelReadFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ChannelReads
+     * const channelReads = await prisma.channelRead.findMany()
+     * 
+     * // Get first 10 ChannelReads
+     * const channelReads = await prisma.channelRead.findMany({ take: 10 })
+     * 
+     * // Only select the `channelId`
+     * const channelReadWithChannelIdOnly = await prisma.channelRead.findMany({ select: { channelId: true } })
+     * 
+     */
+    findMany<T extends ChannelReadFindManyArgs>(args?: SelectSubset<T, ChannelReadFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ChannelRead.
+     * @param {ChannelReadCreateArgs} args - Arguments to create a ChannelRead.
+     * @example
+     * // Create one ChannelRead
+     * const ChannelRead = await prisma.channelRead.create({
+     *   data: {
+     *     // ... data to create a ChannelRead
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChannelReadCreateArgs>(args: SelectSubset<T, ChannelReadCreateArgs<ExtArgs>>): Prisma__ChannelReadClient<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ChannelReads.
+     * @param {ChannelReadCreateManyArgs} args - Arguments to create many ChannelReads.
+     * @example
+     * // Create many ChannelReads
+     * const channelRead = await prisma.channelRead.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChannelReadCreateManyArgs>(args?: SelectSubset<T, ChannelReadCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ChannelReads and returns the data saved in the database.
+     * @param {ChannelReadCreateManyAndReturnArgs} args - Arguments to create many ChannelReads.
+     * @example
+     * // Create many ChannelReads
+     * const channelRead = await prisma.channelRead.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ChannelReads and only return the `channelId`
+     * const channelReadWithChannelIdOnly = await prisma.channelRead.createManyAndReturn({
+     *   select: { channelId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChannelReadCreateManyAndReturnArgs>(args?: SelectSubset<T, ChannelReadCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ChannelRead.
+     * @param {ChannelReadDeleteArgs} args - Arguments to delete one ChannelRead.
+     * @example
+     * // Delete one ChannelRead
+     * const ChannelRead = await prisma.channelRead.delete({
+     *   where: {
+     *     // ... filter to delete one ChannelRead
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChannelReadDeleteArgs>(args: SelectSubset<T, ChannelReadDeleteArgs<ExtArgs>>): Prisma__ChannelReadClient<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ChannelRead.
+     * @param {ChannelReadUpdateArgs} args - Arguments to update one ChannelRead.
+     * @example
+     * // Update one ChannelRead
+     * const channelRead = await prisma.channelRead.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChannelReadUpdateArgs>(args: SelectSubset<T, ChannelReadUpdateArgs<ExtArgs>>): Prisma__ChannelReadClient<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ChannelReads.
+     * @param {ChannelReadDeleteManyArgs} args - Arguments to filter ChannelReads to delete.
+     * @example
+     * // Delete a few ChannelReads
+     * const { count } = await prisma.channelRead.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChannelReadDeleteManyArgs>(args?: SelectSubset<T, ChannelReadDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChannelReads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChannelReadUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ChannelReads
+     * const channelRead = await prisma.channelRead.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChannelReadUpdateManyArgs>(args: SelectSubset<T, ChannelReadUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChannelReads and returns the data updated in the database.
+     * @param {ChannelReadUpdateManyAndReturnArgs} args - Arguments to update many ChannelReads.
+     * @example
+     * // Update many ChannelReads
+     * const channelRead = await prisma.channelRead.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ChannelReads and only return the `channelId`
+     * const channelReadWithChannelIdOnly = await prisma.channelRead.updateManyAndReturn({
+     *   select: { channelId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ChannelReadUpdateManyAndReturnArgs>(args: SelectSubset<T, ChannelReadUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ChannelRead.
+     * @param {ChannelReadUpsertArgs} args - Arguments to update or create a ChannelRead.
+     * @example
+     * // Update or create a ChannelRead
+     * const channelRead = await prisma.channelRead.upsert({
+     *   create: {
+     *     // ... data to create a ChannelRead
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ChannelRead we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChannelReadUpsertArgs>(args: SelectSubset<T, ChannelReadUpsertArgs<ExtArgs>>): Prisma__ChannelReadClient<$Result.GetResult<Prisma.$ChannelReadPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ChannelReads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChannelReadCountArgs} args - Arguments to filter ChannelReads to count.
+     * @example
+     * // Count the number of ChannelReads
+     * const count = await prisma.channelRead.count({
+     *   where: {
+     *     // ... the filter for the ChannelReads we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChannelReadCountArgs>(
+      args?: Subset<T, ChannelReadCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChannelReadCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ChannelRead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChannelReadAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChannelReadAggregateArgs>(args: Subset<T, ChannelReadAggregateArgs>): Prisma.PrismaPromise<GetChannelReadAggregateType<T>>
+
+    /**
+     * Group by ChannelRead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChannelReadGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChannelReadGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChannelReadGroupByArgs['orderBy'] }
+        : { orderBy?: ChannelReadGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChannelReadGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChannelReadGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ChannelRead model
+   */
+  readonly fields: ChannelReadFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ChannelRead.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChannelReadClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    channel<T extends ChannelDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ChannelDefaultArgs<ExtArgs>>): Prisma__ChannelClient<$Result.GetResult<Prisma.$ChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ChannelRead model
+   */
+  interface ChannelReadFieldRefs {
+    readonly channelId: FieldRef<"ChannelRead", 'String'>
+    readonly userId: FieldRef<"ChannelRead", 'String'>
+    readonly lastReadAt: FieldRef<"ChannelRead", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ChannelRead findUnique
+   */
+  export type ChannelReadFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    /**
+     * Filter, which ChannelRead to fetch.
+     */
+    where: ChannelReadWhereUniqueInput
+  }
+
+  /**
+   * ChannelRead findUniqueOrThrow
+   */
+  export type ChannelReadFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    /**
+     * Filter, which ChannelRead to fetch.
+     */
+    where: ChannelReadWhereUniqueInput
+  }
+
+  /**
+   * ChannelRead findFirst
+   */
+  export type ChannelReadFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    /**
+     * Filter, which ChannelRead to fetch.
+     */
+    where?: ChannelReadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChannelReads to fetch.
+     */
+    orderBy?: ChannelReadOrderByWithRelationInput | ChannelReadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChannelReads.
+     */
+    cursor?: ChannelReadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChannelReads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChannelReads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChannelReads.
+     */
+    distinct?: ChannelReadScalarFieldEnum | ChannelReadScalarFieldEnum[]
+  }
+
+  /**
+   * ChannelRead findFirstOrThrow
+   */
+  export type ChannelReadFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    /**
+     * Filter, which ChannelRead to fetch.
+     */
+    where?: ChannelReadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChannelReads to fetch.
+     */
+    orderBy?: ChannelReadOrderByWithRelationInput | ChannelReadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChannelReads.
+     */
+    cursor?: ChannelReadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChannelReads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChannelReads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChannelReads.
+     */
+    distinct?: ChannelReadScalarFieldEnum | ChannelReadScalarFieldEnum[]
+  }
+
+  /**
+   * ChannelRead findMany
+   */
+  export type ChannelReadFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    /**
+     * Filter, which ChannelReads to fetch.
+     */
+    where?: ChannelReadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChannelReads to fetch.
+     */
+    orderBy?: ChannelReadOrderByWithRelationInput | ChannelReadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ChannelReads.
+     */
+    cursor?: ChannelReadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChannelReads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChannelReads.
+     */
+    skip?: number
+    distinct?: ChannelReadScalarFieldEnum | ChannelReadScalarFieldEnum[]
+  }
+
+  /**
+   * ChannelRead create
+   */
+  export type ChannelReadCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ChannelRead.
+     */
+    data: XOR<ChannelReadCreateInput, ChannelReadUncheckedCreateInput>
+  }
+
+  /**
+   * ChannelRead createMany
+   */
+  export type ChannelReadCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ChannelReads.
+     */
+    data: ChannelReadCreateManyInput | ChannelReadCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChannelRead createManyAndReturn
+   */
+  export type ChannelReadCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * The data used to create many ChannelReads.
+     */
+    data: ChannelReadCreateManyInput | ChannelReadCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChannelRead update
+   */
+  export type ChannelReadUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ChannelRead.
+     */
+    data: XOR<ChannelReadUpdateInput, ChannelReadUncheckedUpdateInput>
+    /**
+     * Choose, which ChannelRead to update.
+     */
+    where: ChannelReadWhereUniqueInput
+  }
+
+  /**
+   * ChannelRead updateMany
+   */
+  export type ChannelReadUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ChannelReads.
+     */
+    data: XOR<ChannelReadUpdateManyMutationInput, ChannelReadUncheckedUpdateManyInput>
+    /**
+     * Filter which ChannelReads to update
+     */
+    where?: ChannelReadWhereInput
+    /**
+     * Limit how many ChannelReads to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChannelRead updateManyAndReturn
+   */
+  export type ChannelReadUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * The data used to update ChannelReads.
+     */
+    data: XOR<ChannelReadUpdateManyMutationInput, ChannelReadUncheckedUpdateManyInput>
+    /**
+     * Filter which ChannelReads to update
+     */
+    where?: ChannelReadWhereInput
+    /**
+     * Limit how many ChannelReads to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChannelRead upsert
+   */
+  export type ChannelReadUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ChannelRead to update in case it exists.
+     */
+    where: ChannelReadWhereUniqueInput
+    /**
+     * In case the ChannelRead found by the `where` argument doesn't exist, create a new ChannelRead with this data.
+     */
+    create: XOR<ChannelReadCreateInput, ChannelReadUncheckedCreateInput>
+    /**
+     * In case the ChannelRead was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChannelReadUpdateInput, ChannelReadUncheckedUpdateInput>
+  }
+
+  /**
+   * ChannelRead delete
+   */
+  export type ChannelReadDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
+    /**
+     * Filter which ChannelRead to delete.
+     */
+    where: ChannelReadWhereUniqueInput
+  }
+
+  /**
+   * ChannelRead deleteMany
+   */
+  export type ChannelReadDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChannelReads to delete
+     */
+    where?: ChannelReadWhereInput
+    /**
+     * Limit how many ChannelReads to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChannelRead without action
+   */
+  export type ChannelReadDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChannelRead
+     */
+    select?: ChannelReadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChannelRead
+     */
+    omit?: ChannelReadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChannelReadInclude<ExtArgs> | null
   }
 
 
@@ -17402,6 +18607,15 @@ export namespace Prisma {
   export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
 
 
+  export const ChannelReadScalarFieldEnum: {
+    channelId: 'channelId',
+    userId: 'userId',
+    lastReadAt: 'lastReadAt'
+  };
+
+  export type ChannelReadScalarFieldEnum = (typeof ChannelReadScalarFieldEnum)[keyof typeof ChannelReadScalarFieldEnum]
+
+
   export const FileScalarFieldEnum: {
     id: 'id',
     storageKey: 'storageKey',
@@ -17646,6 +18860,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationListRelationFilter
     invitationsSent?: GroupInvitationListRelationFilter
     messages?: MessageListRelationFilter
+    channelReads?: ChannelReadListRelationFilter
     dmsAsUserOne?: ChannelListRelationFilter
     dmsAsUserTwo?: ChannelListRelationFilter
     createdGanttTasks?: GanttTaskListRelationFilter
@@ -17670,6 +18885,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationOrderByRelationAggregateInput
     invitationsSent?: GroupInvitationOrderByRelationAggregateInput
     messages?: MessageOrderByRelationAggregateInput
+    channelReads?: ChannelReadOrderByRelationAggregateInput
     dmsAsUserOne?: ChannelOrderByRelationAggregateInput
     dmsAsUserTwo?: ChannelOrderByRelationAggregateInput
     createdGanttTasks?: GanttTaskOrderByRelationAggregateInput
@@ -17697,6 +18913,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationListRelationFilter
     invitationsSent?: GroupInvitationListRelationFilter
     messages?: MessageListRelationFilter
+    channelReads?: ChannelReadListRelationFilter
     dmsAsUserOne?: ChannelListRelationFilter
     dmsAsUserTwo?: ChannelListRelationFilter
     createdGanttTasks?: GanttTaskListRelationFilter
@@ -18144,6 +19361,7 @@ export namespace Prisma {
     userOneId?: StringNullableFilter<"Channel"> | string | null
     userTwoId?: StringNullableFilter<"Channel"> | string | null
     messages?: MessageListRelationFilter
+    reads?: ChannelReadListRelationFilter
     group?: XOR<GroupScalarRelationFilter, GroupWhereInput>
     userOne?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     userTwo?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -18158,6 +19376,7 @@ export namespace Prisma {
     userOneId?: SortOrderInput | SortOrder
     userTwoId?: SortOrderInput | SortOrder
     messages?: MessageOrderByRelationAggregateInput
+    reads?: ChannelReadOrderByRelationAggregateInput
     group?: GroupOrderByWithRelationInput
     userOne?: UserOrderByWithRelationInput
     userTwo?: UserOrderByWithRelationInput
@@ -18176,6 +19395,7 @@ export namespace Prisma {
     userOneId?: StringNullableFilter<"Channel"> | string | null
     userTwoId?: StringNullableFilter<"Channel"> | string | null
     messages?: MessageListRelationFilter
+    reads?: ChannelReadListRelationFilter
     group?: XOR<GroupScalarRelationFilter, GroupWhereInput>
     userOne?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     userTwo?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -18263,6 +19483,55 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Message"> | Date | string
     channelId?: StringWithAggregatesFilter<"Message"> | string
     authorId?: StringWithAggregatesFilter<"Message"> | string
+  }
+
+  export type ChannelReadWhereInput = {
+    AND?: ChannelReadWhereInput | ChannelReadWhereInput[]
+    OR?: ChannelReadWhereInput[]
+    NOT?: ChannelReadWhereInput | ChannelReadWhereInput[]
+    channelId?: StringFilter<"ChannelRead"> | string
+    userId?: StringFilter<"ChannelRead"> | string
+    lastReadAt?: DateTimeFilter<"ChannelRead"> | Date | string
+    channel?: XOR<ChannelScalarRelationFilter, ChannelWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ChannelReadOrderByWithRelationInput = {
+    channelId?: SortOrder
+    userId?: SortOrder
+    lastReadAt?: SortOrder
+    channel?: ChannelOrderByWithRelationInput
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type ChannelReadWhereUniqueInput = Prisma.AtLeast<{
+    channelId_userId?: ChannelReadChannelIdUserIdCompoundUniqueInput
+    AND?: ChannelReadWhereInput | ChannelReadWhereInput[]
+    OR?: ChannelReadWhereInput[]
+    NOT?: ChannelReadWhereInput | ChannelReadWhereInput[]
+    channelId?: StringFilter<"ChannelRead"> | string
+    userId?: StringFilter<"ChannelRead"> | string
+    lastReadAt?: DateTimeFilter<"ChannelRead"> | Date | string
+    channel?: XOR<ChannelScalarRelationFilter, ChannelWhereInput>
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "channelId_userId">
+
+  export type ChannelReadOrderByWithAggregationInput = {
+    channelId?: SortOrder
+    userId?: SortOrder
+    lastReadAt?: SortOrder
+    _count?: ChannelReadCountOrderByAggregateInput
+    _max?: ChannelReadMaxOrderByAggregateInput
+    _min?: ChannelReadMinOrderByAggregateInput
+  }
+
+  export type ChannelReadScalarWhereWithAggregatesInput = {
+    AND?: ChannelReadScalarWhereWithAggregatesInput | ChannelReadScalarWhereWithAggregatesInput[]
+    OR?: ChannelReadScalarWhereWithAggregatesInput[]
+    NOT?: ChannelReadScalarWhereWithAggregatesInput | ChannelReadScalarWhereWithAggregatesInput[]
+    channelId?: StringWithAggregatesFilter<"ChannelRead"> | string
+    userId?: StringWithAggregatesFilter<"ChannelRead"> | string
+    lastReadAt?: DateTimeWithAggregatesFilter<"ChannelRead"> | Date | string
   }
 
   export type FileWhereInput = {
@@ -18593,6 +19862,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -18617,6 +19887,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -18641,6 +19912,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -18665,6 +19937,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -19130,6 +20403,7 @@ export namespace Prisma {
     main?: boolean
     isDM?: boolean
     messages?: MessageCreateNestedManyWithoutChannelInput
+    reads?: ChannelReadCreateNestedManyWithoutChannelInput
     group: GroupCreateNestedOneWithoutChannelsInput
     userOne?: UserCreateNestedOneWithoutDmsAsUserOneInput
     userTwo?: UserCreateNestedOneWithoutDmsAsUserTwoInput
@@ -19144,6 +20418,7 @@ export namespace Prisma {
     userOneId?: string | null
     userTwoId?: string | null
     messages?: MessageUncheckedCreateNestedManyWithoutChannelInput
+    reads?: ChannelReadUncheckedCreateNestedManyWithoutChannelInput
   }
 
   export type ChannelUpdateInput = {
@@ -19152,6 +20427,7 @@ export namespace Prisma {
     main?: BoolFieldUpdateOperationsInput | boolean
     isDM?: BoolFieldUpdateOperationsInput | boolean
     messages?: MessageUpdateManyWithoutChannelNestedInput
+    reads?: ChannelReadUpdateManyWithoutChannelNestedInput
     group?: GroupUpdateOneRequiredWithoutChannelsNestedInput
     userOne?: UserUpdateOneWithoutDmsAsUserOneNestedInput
     userTwo?: UserUpdateOneWithoutDmsAsUserTwoNestedInput
@@ -19166,6 +20442,7 @@ export namespace Prisma {
     userOneId?: NullableStringFieldUpdateOperationsInput | string | null
     userTwoId?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUncheckedUpdateManyWithoutChannelNestedInput
+    reads?: ChannelReadUncheckedUpdateManyWithoutChannelNestedInput
   }
 
   export type ChannelCreateManyInput = {
@@ -19247,6 +20524,46 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     channelId?: StringFieldUpdateOperationsInput | string
     authorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ChannelReadCreateInput = {
+    lastReadAt: Date | string
+    channel: ChannelCreateNestedOneWithoutReadsInput
+    user: UserCreateNestedOneWithoutChannelReadsInput
+  }
+
+  export type ChannelReadUncheckedCreateInput = {
+    channelId: string
+    userId: string
+    lastReadAt: Date | string
+  }
+
+  export type ChannelReadUpdateInput = {
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    channel?: ChannelUpdateOneRequiredWithoutReadsNestedInput
+    user?: UserUpdateOneRequiredWithoutChannelReadsNestedInput
+  }
+
+  export type ChannelReadUncheckedUpdateInput = {
+    channelId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChannelReadCreateManyInput = {
+    channelId: string
+    userId: string
+    lastReadAt: Date | string
+  }
+
+  export type ChannelReadUpdateManyMutationInput = {
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChannelReadUncheckedUpdateManyInput = {
+    channelId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FileCreateInput = {
@@ -19659,6 +20976,12 @@ export namespace Prisma {
     none?: MessageWhereInput
   }
 
+  export type ChannelReadListRelationFilter = {
+    every?: ChannelReadWhereInput
+    some?: ChannelReadWhereInput
+    none?: ChannelReadWhereInput
+  }
+
   export type ChannelListRelationFilter = {
     every?: ChannelWhereInput
     some?: ChannelWhereInput
@@ -19705,6 +21028,10 @@ export namespace Prisma {
   }
 
   export type MessageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ChannelReadOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -20073,6 +21400,29 @@ export namespace Prisma {
     authorId?: SortOrder
   }
 
+  export type ChannelReadChannelIdUserIdCompoundUniqueInput = {
+    channelId: string
+    userId: string
+  }
+
+  export type ChannelReadCountOrderByAggregateInput = {
+    channelId?: SortOrder
+    userId?: SortOrder
+    lastReadAt?: SortOrder
+  }
+
+  export type ChannelReadMaxOrderByAggregateInput = {
+    channelId?: SortOrder
+    userId?: SortOrder
+    lastReadAt?: SortOrder
+  }
+
+  export type ChannelReadMinOrderByAggregateInput = {
+    channelId?: SortOrder
+    userId?: SortOrder
+    lastReadAt?: SortOrder
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -20355,6 +21705,13 @@ export namespace Prisma {
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
+  export type ChannelReadCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChannelReadCreateWithoutUserInput, ChannelReadUncheckedCreateWithoutUserInput> | ChannelReadCreateWithoutUserInput[] | ChannelReadUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChannelReadCreateOrConnectWithoutUserInput | ChannelReadCreateOrConnectWithoutUserInput[]
+    createMany?: ChannelReadCreateManyUserInputEnvelope
+    connect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+  }
+
   export type ChannelCreateNestedManyWithoutUserOneInput = {
     create?: XOR<ChannelCreateWithoutUserOneInput, ChannelUncheckedCreateWithoutUserOneInput> | ChannelCreateWithoutUserOneInput[] | ChannelUncheckedCreateWithoutUserOneInput[]
     connectOrCreate?: ChannelCreateOrConnectWithoutUserOneInput | ChannelCreateOrConnectWithoutUserOneInput[]
@@ -20450,6 +21807,13 @@ export namespace Prisma {
     connectOrCreate?: MessageCreateOrConnectWithoutAuthorInput | MessageCreateOrConnectWithoutAuthorInput[]
     createMany?: MessageCreateManyAuthorInputEnvelope
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+  }
+
+  export type ChannelReadUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChannelReadCreateWithoutUserInput, ChannelReadUncheckedCreateWithoutUserInput> | ChannelReadCreateWithoutUserInput[] | ChannelReadUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChannelReadCreateOrConnectWithoutUserInput | ChannelReadCreateOrConnectWithoutUserInput[]
+    createMany?: ChannelReadCreateManyUserInputEnvelope
+    connect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
   }
 
   export type ChannelUncheckedCreateNestedManyWithoutUserOneInput = {
@@ -20625,6 +21989,20 @@ export namespace Prisma {
     update?: MessageUpdateWithWhereUniqueWithoutAuthorInput | MessageUpdateWithWhereUniqueWithoutAuthorInput[]
     updateMany?: MessageUpdateManyWithWhereWithoutAuthorInput | MessageUpdateManyWithWhereWithoutAuthorInput[]
     deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
+  }
+
+  export type ChannelReadUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChannelReadCreateWithoutUserInput, ChannelReadUncheckedCreateWithoutUserInput> | ChannelReadCreateWithoutUserInput[] | ChannelReadUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChannelReadCreateOrConnectWithoutUserInput | ChannelReadCreateOrConnectWithoutUserInput[]
+    upsert?: ChannelReadUpsertWithWhereUniqueWithoutUserInput | ChannelReadUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChannelReadCreateManyUserInputEnvelope
+    set?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    disconnect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    delete?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    connect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    update?: ChannelReadUpdateWithWhereUniqueWithoutUserInput | ChannelReadUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChannelReadUpdateManyWithWhereWithoutUserInput | ChannelReadUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChannelReadScalarWhereInput | ChannelReadScalarWhereInput[]
   }
 
   export type ChannelUpdateManyWithoutUserOneNestedInput = {
@@ -20820,6 +22198,20 @@ export namespace Prisma {
     update?: MessageUpdateWithWhereUniqueWithoutAuthorInput | MessageUpdateWithWhereUniqueWithoutAuthorInput[]
     updateMany?: MessageUpdateManyWithWhereWithoutAuthorInput | MessageUpdateManyWithWhereWithoutAuthorInput[]
     deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
+  }
+
+  export type ChannelReadUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChannelReadCreateWithoutUserInput, ChannelReadUncheckedCreateWithoutUserInput> | ChannelReadCreateWithoutUserInput[] | ChannelReadUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChannelReadCreateOrConnectWithoutUserInput | ChannelReadCreateOrConnectWithoutUserInput[]
+    upsert?: ChannelReadUpsertWithWhereUniqueWithoutUserInput | ChannelReadUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChannelReadCreateManyUserInputEnvelope
+    set?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    disconnect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    delete?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    connect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    update?: ChannelReadUpdateWithWhereUniqueWithoutUserInput | ChannelReadUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChannelReadUpdateManyWithWhereWithoutUserInput | ChannelReadUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChannelReadScalarWhereInput | ChannelReadScalarWhereInput[]
   }
 
   export type ChannelUncheckedUpdateManyWithoutUserOneNestedInput = {
@@ -21242,6 +22634,13 @@ export namespace Prisma {
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
+  export type ChannelReadCreateNestedManyWithoutChannelInput = {
+    create?: XOR<ChannelReadCreateWithoutChannelInput, ChannelReadUncheckedCreateWithoutChannelInput> | ChannelReadCreateWithoutChannelInput[] | ChannelReadUncheckedCreateWithoutChannelInput[]
+    connectOrCreate?: ChannelReadCreateOrConnectWithoutChannelInput | ChannelReadCreateOrConnectWithoutChannelInput[]
+    createMany?: ChannelReadCreateManyChannelInputEnvelope
+    connect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+  }
+
   export type GroupCreateNestedOneWithoutChannelsInput = {
     create?: XOR<GroupCreateWithoutChannelsInput, GroupUncheckedCreateWithoutChannelsInput>
     connectOrCreate?: GroupCreateOrConnectWithoutChannelsInput
@@ -21267,6 +22666,13 @@ export namespace Prisma {
     connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
   }
 
+  export type ChannelReadUncheckedCreateNestedManyWithoutChannelInput = {
+    create?: XOR<ChannelReadCreateWithoutChannelInput, ChannelReadUncheckedCreateWithoutChannelInput> | ChannelReadCreateWithoutChannelInput[] | ChannelReadUncheckedCreateWithoutChannelInput[]
+    connectOrCreate?: ChannelReadCreateOrConnectWithoutChannelInput | ChannelReadCreateOrConnectWithoutChannelInput[]
+    createMany?: ChannelReadCreateManyChannelInputEnvelope
+    connect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+  }
+
   export type MessageUpdateManyWithoutChannelNestedInput = {
     create?: XOR<MessageCreateWithoutChannelInput, MessageUncheckedCreateWithoutChannelInput> | MessageCreateWithoutChannelInput[] | MessageUncheckedCreateWithoutChannelInput[]
     connectOrCreate?: MessageCreateOrConnectWithoutChannelInput | MessageCreateOrConnectWithoutChannelInput[]
@@ -21279,6 +22685,20 @@ export namespace Prisma {
     update?: MessageUpdateWithWhereUniqueWithoutChannelInput | MessageUpdateWithWhereUniqueWithoutChannelInput[]
     updateMany?: MessageUpdateManyWithWhereWithoutChannelInput | MessageUpdateManyWithWhereWithoutChannelInput[]
     deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
+  }
+
+  export type ChannelReadUpdateManyWithoutChannelNestedInput = {
+    create?: XOR<ChannelReadCreateWithoutChannelInput, ChannelReadUncheckedCreateWithoutChannelInput> | ChannelReadCreateWithoutChannelInput[] | ChannelReadUncheckedCreateWithoutChannelInput[]
+    connectOrCreate?: ChannelReadCreateOrConnectWithoutChannelInput | ChannelReadCreateOrConnectWithoutChannelInput[]
+    upsert?: ChannelReadUpsertWithWhereUniqueWithoutChannelInput | ChannelReadUpsertWithWhereUniqueWithoutChannelInput[]
+    createMany?: ChannelReadCreateManyChannelInputEnvelope
+    set?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    disconnect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    delete?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    connect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    update?: ChannelReadUpdateWithWhereUniqueWithoutChannelInput | ChannelReadUpdateWithWhereUniqueWithoutChannelInput[]
+    updateMany?: ChannelReadUpdateManyWithWhereWithoutChannelInput | ChannelReadUpdateManyWithWhereWithoutChannelInput[]
+    deleteMany?: ChannelReadScalarWhereInput | ChannelReadScalarWhereInput[]
   }
 
   export type GroupUpdateOneRequiredWithoutChannelsNestedInput = {
@@ -21323,6 +22743,20 @@ export namespace Prisma {
     deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
   }
 
+  export type ChannelReadUncheckedUpdateManyWithoutChannelNestedInput = {
+    create?: XOR<ChannelReadCreateWithoutChannelInput, ChannelReadUncheckedCreateWithoutChannelInput> | ChannelReadCreateWithoutChannelInput[] | ChannelReadUncheckedCreateWithoutChannelInput[]
+    connectOrCreate?: ChannelReadCreateOrConnectWithoutChannelInput | ChannelReadCreateOrConnectWithoutChannelInput[]
+    upsert?: ChannelReadUpsertWithWhereUniqueWithoutChannelInput | ChannelReadUpsertWithWhereUniqueWithoutChannelInput[]
+    createMany?: ChannelReadCreateManyChannelInputEnvelope
+    set?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    disconnect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    delete?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    connect?: ChannelReadWhereUniqueInput | ChannelReadWhereUniqueInput[]
+    update?: ChannelReadUpdateWithWhereUniqueWithoutChannelInput | ChannelReadUpdateWithWhereUniqueWithoutChannelInput[]
+    updateMany?: ChannelReadUpdateManyWithWhereWithoutChannelInput | ChannelReadUpdateManyWithWhereWithoutChannelInput[]
+    deleteMany?: ChannelReadScalarWhereInput | ChannelReadScalarWhereInput[]
+  }
+
   export type ChannelCreateNestedOneWithoutMessagesInput = {
     create?: XOR<ChannelCreateWithoutMessagesInput, ChannelUncheckedCreateWithoutMessagesInput>
     connectOrCreate?: ChannelCreateOrConnectWithoutMessagesInput
@@ -21349,6 +22783,34 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutMessagesInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMessagesInput, UserUpdateWithoutMessagesInput>, UserUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type ChannelCreateNestedOneWithoutReadsInput = {
+    create?: XOR<ChannelCreateWithoutReadsInput, ChannelUncheckedCreateWithoutReadsInput>
+    connectOrCreate?: ChannelCreateOrConnectWithoutReadsInput
+    connect?: ChannelWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutChannelReadsInput = {
+    create?: XOR<UserCreateWithoutChannelReadsInput, UserUncheckedCreateWithoutChannelReadsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChannelReadsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ChannelUpdateOneRequiredWithoutReadsNestedInput = {
+    create?: XOR<ChannelCreateWithoutReadsInput, ChannelUncheckedCreateWithoutReadsInput>
+    connectOrCreate?: ChannelCreateOrConnectWithoutReadsInput
+    upsert?: ChannelUpsertWithoutReadsInput
+    connect?: ChannelWhereUniqueInput
+    update?: XOR<XOR<ChannelUpdateToOneWithWhereWithoutReadsInput, ChannelUpdateWithoutReadsInput>, ChannelUncheckedUpdateWithoutReadsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutChannelReadsNestedInput = {
+    create?: XOR<UserCreateWithoutChannelReadsInput, UserUncheckedCreateWithoutChannelReadsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChannelReadsInput
+    upsert?: UserUpsertWithoutChannelReadsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChannelReadsInput, UserUpdateWithoutChannelReadsInput>, UserUncheckedUpdateWithoutChannelReadsInput>
   }
 
   export type UserCreateNestedOneWithoutFilesInput = {
@@ -21848,6 +23310,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -21871,6 +23334,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -21910,6 +23374,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -21933,6 +23398,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -22231,12 +23697,33 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ChannelReadCreateWithoutUserInput = {
+    lastReadAt: Date | string
+    channel: ChannelCreateNestedOneWithoutReadsInput
+  }
+
+  export type ChannelReadUncheckedCreateWithoutUserInput = {
+    channelId: string
+    lastReadAt: Date | string
+  }
+
+  export type ChannelReadCreateOrConnectWithoutUserInput = {
+    where: ChannelReadWhereUniqueInput
+    create: XOR<ChannelReadCreateWithoutUserInput, ChannelReadUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChannelReadCreateManyUserInputEnvelope = {
+    data: ChannelReadCreateManyUserInput | ChannelReadCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ChannelCreateWithoutUserOneInput = {
     id?: string
     name: string
     main?: boolean
     isDM?: boolean
     messages?: MessageCreateNestedManyWithoutChannelInput
+    reads?: ChannelReadCreateNestedManyWithoutChannelInput
     group: GroupCreateNestedOneWithoutChannelsInput
     userTwo?: UserCreateNestedOneWithoutDmsAsUserTwoInput
   }
@@ -22249,6 +23736,7 @@ export namespace Prisma {
     isDM?: boolean
     userTwoId?: string | null
     messages?: MessageUncheckedCreateNestedManyWithoutChannelInput
+    reads?: ChannelReadUncheckedCreateNestedManyWithoutChannelInput
   }
 
   export type ChannelCreateOrConnectWithoutUserOneInput = {
@@ -22267,6 +23755,7 @@ export namespace Prisma {
     main?: boolean
     isDM?: boolean
     messages?: MessageCreateNestedManyWithoutChannelInput
+    reads?: ChannelReadCreateNestedManyWithoutChannelInput
     group: GroupCreateNestedOneWithoutChannelsInput
     userOne?: UserCreateNestedOneWithoutDmsAsUserOneInput
   }
@@ -22279,6 +23768,7 @@ export namespace Prisma {
     isDM?: boolean
     userOneId?: string | null
     messages?: MessageUncheckedCreateNestedManyWithoutChannelInput
+    reads?: ChannelReadUncheckedCreateNestedManyWithoutChannelInput
   }
 
   export type ChannelCreateOrConnectWithoutUserTwoInput = {
@@ -22620,6 +24110,31 @@ export namespace Prisma {
     authorId?: StringFilter<"Message"> | string
   }
 
+  export type ChannelReadUpsertWithWhereUniqueWithoutUserInput = {
+    where: ChannelReadWhereUniqueInput
+    update: XOR<ChannelReadUpdateWithoutUserInput, ChannelReadUncheckedUpdateWithoutUserInput>
+    create: XOR<ChannelReadCreateWithoutUserInput, ChannelReadUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChannelReadUpdateWithWhereUniqueWithoutUserInput = {
+    where: ChannelReadWhereUniqueInput
+    data: XOR<ChannelReadUpdateWithoutUserInput, ChannelReadUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ChannelReadUpdateManyWithWhereWithoutUserInput = {
+    where: ChannelReadScalarWhereInput
+    data: XOR<ChannelReadUpdateManyMutationInput, ChannelReadUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ChannelReadScalarWhereInput = {
+    AND?: ChannelReadScalarWhereInput | ChannelReadScalarWhereInput[]
+    OR?: ChannelReadScalarWhereInput[]
+    NOT?: ChannelReadScalarWhereInput | ChannelReadScalarWhereInput[]
+    channelId?: StringFilter<"ChannelRead"> | string
+    userId?: StringFilter<"ChannelRead"> | string
+    lastReadAt?: DateTimeFilter<"ChannelRead"> | Date | string
+  }
+
   export type ChannelUpsertWithWhereUniqueWithoutUserOneInput = {
     where: ChannelWhereUniqueInput
     update: XOR<ChannelUpdateWithoutUserOneInput, ChannelUncheckedUpdateWithoutUserOneInput>
@@ -22729,6 +24244,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -22752,6 +24268,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -22791,6 +24308,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -22814,6 +24332,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -22837,6 +24356,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -22860,6 +24380,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -22899,6 +24420,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -22922,6 +24444,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -22980,6 +24503,7 @@ export namespace Prisma {
     main?: boolean
     isDM?: boolean
     messages?: MessageCreateNestedManyWithoutChannelInput
+    reads?: ChannelReadCreateNestedManyWithoutChannelInput
     userOne?: UserCreateNestedOneWithoutDmsAsUserOneInput
     userTwo?: UserCreateNestedOneWithoutDmsAsUserTwoInput
   }
@@ -22992,6 +24516,7 @@ export namespace Prisma {
     userOneId?: string | null
     userTwoId?: string | null
     messages?: MessageUncheckedCreateNestedManyWithoutChannelInput
+    reads?: ChannelReadUncheckedCreateNestedManyWithoutChannelInput
   }
 
   export type ChannelCreateOrConnectWithoutGroupInput = {
@@ -23248,6 +24773,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -23271,6 +24797,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -23345,6 +24872,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -23368,6 +24896,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -23420,6 +24949,7 @@ export namespace Prisma {
     createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -23443,6 +24973,7 @@ export namespace Prisma {
     createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -23471,6 +25002,7 @@ export namespace Prisma {
     createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -23494,6 +25026,7 @@ export namespace Prisma {
     createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -23568,6 +25101,7 @@ export namespace Prisma {
     createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -23591,6 +25125,7 @@ export namespace Prisma {
     createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -23625,6 +25160,7 @@ export namespace Prisma {
     createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -23648,6 +25184,7 @@ export namespace Prisma {
     createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -23675,6 +25212,26 @@ export namespace Prisma {
 
   export type MessageCreateManyChannelInputEnvelope = {
     data: MessageCreateManyChannelInput | MessageCreateManyChannelInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ChannelReadCreateWithoutChannelInput = {
+    lastReadAt: Date | string
+    user: UserCreateNestedOneWithoutChannelReadsInput
+  }
+
+  export type ChannelReadUncheckedCreateWithoutChannelInput = {
+    userId: string
+    lastReadAt: Date | string
+  }
+
+  export type ChannelReadCreateOrConnectWithoutChannelInput = {
+    where: ChannelReadWhereUniqueInput
+    create: XOR<ChannelReadCreateWithoutChannelInput, ChannelReadUncheckedCreateWithoutChannelInput>
+  }
+
+  export type ChannelReadCreateManyChannelInputEnvelope = {
+    data: ChannelReadCreateManyChannelInput | ChannelReadCreateManyChannelInput[]
     skipDuplicates?: boolean
   }
 
@@ -23725,6 +25282,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
     assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
@@ -23748,6 +25306,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
     assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
@@ -23776,6 +25335,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
     assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
@@ -23799,6 +25359,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
     assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
@@ -23823,6 +25384,22 @@ export namespace Prisma {
   export type MessageUpdateManyWithWhereWithoutChannelInput = {
     where: MessageScalarWhereInput
     data: XOR<MessageUpdateManyMutationInput, MessageUncheckedUpdateManyWithoutChannelInput>
+  }
+
+  export type ChannelReadUpsertWithWhereUniqueWithoutChannelInput = {
+    where: ChannelReadWhereUniqueInput
+    update: XOR<ChannelReadUpdateWithoutChannelInput, ChannelReadUncheckedUpdateWithoutChannelInput>
+    create: XOR<ChannelReadCreateWithoutChannelInput, ChannelReadUncheckedCreateWithoutChannelInput>
+  }
+
+  export type ChannelReadUpdateWithWhereUniqueWithoutChannelInput = {
+    where: ChannelReadWhereUniqueInput
+    data: XOR<ChannelReadUpdateWithoutChannelInput, ChannelReadUncheckedUpdateWithoutChannelInput>
+  }
+
+  export type ChannelReadUpdateManyWithWhereWithoutChannelInput = {
+    where: ChannelReadScalarWhereInput
+    data: XOR<ChannelReadUpdateManyMutationInput, ChannelReadUncheckedUpdateManyWithoutChannelInput>
   }
 
   export type GroupUpsertWithoutChannelsInput = {
@@ -23889,6 +25466,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
     assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
@@ -23912,6 +25490,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
     assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
@@ -23946,6 +25525,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
     assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
@@ -23969,6 +25549,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
     assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
@@ -23979,6 +25560,7 @@ export namespace Prisma {
     name: string
     main?: boolean
     isDM?: boolean
+    reads?: ChannelReadCreateNestedManyWithoutChannelInput
     group: GroupCreateNestedOneWithoutChannelsInput
     userOne?: UserCreateNestedOneWithoutDmsAsUserOneInput
     userTwo?: UserCreateNestedOneWithoutDmsAsUserTwoInput
@@ -23992,6 +25574,7 @@ export namespace Prisma {
     isDM?: boolean
     userOneId?: string | null
     userTwoId?: string | null
+    reads?: ChannelReadUncheckedCreateNestedManyWithoutChannelInput
   }
 
   export type ChannelCreateOrConnectWithoutMessagesInput = {
@@ -24016,6 +25599,7 @@ export namespace Prisma {
     createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -24039,6 +25623,7 @@ export namespace Prisma {
     createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -24066,6 +25651,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     main?: BoolFieldUpdateOperationsInput | boolean
     isDM?: BoolFieldUpdateOperationsInput | boolean
+    reads?: ChannelReadUpdateManyWithoutChannelNestedInput
     group?: GroupUpdateOneRequiredWithoutChannelsNestedInput
     userOne?: UserUpdateOneWithoutDmsAsUserOneNestedInput
     userTwo?: UserUpdateOneWithoutDmsAsUserTwoNestedInput
@@ -24079,6 +25665,7 @@ export namespace Prisma {
     isDM?: BoolFieldUpdateOperationsInput | boolean
     userOneId?: NullableStringFieldUpdateOperationsInput | string | null
     userTwoId?: NullableStringFieldUpdateOperationsInput | string | null
+    reads?: ChannelReadUncheckedUpdateManyWithoutChannelNestedInput
   }
 
   export type UserUpsertWithoutMessagesInput = {
@@ -24109,6 +25696,7 @@ export namespace Prisma {
     createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -24132,6 +25720,179 @@ export namespace Prisma {
     createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
+    dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
+  }
+
+  export type ChannelCreateWithoutReadsInput = {
+    id?: string
+    name: string
+    main?: boolean
+    isDM?: boolean
+    messages?: MessageCreateNestedManyWithoutChannelInput
+    group: GroupCreateNestedOneWithoutChannelsInput
+    userOne?: UserCreateNestedOneWithoutDmsAsUserOneInput
+    userTwo?: UserCreateNestedOneWithoutDmsAsUserTwoInput
+  }
+
+  export type ChannelUncheckedCreateWithoutReadsInput = {
+    id?: string
+    name: string
+    main?: boolean
+    groupId: string
+    isDM?: boolean
+    userOneId?: string | null
+    userTwoId?: string | null
+    messages?: MessageUncheckedCreateNestedManyWithoutChannelInput
+  }
+
+  export type ChannelCreateOrConnectWithoutReadsInput = {
+    where: ChannelWhereUniqueInput
+    create: XOR<ChannelCreateWithoutReadsInput, ChannelUncheckedCreateWithoutReadsInput>
+  }
+
+  export type UserCreateWithoutChannelReadsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberCreateNestedManyWithoutUserInput
+    files?: FileCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderCreateNestedManyWithoutCreatedByInput
+    invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
+    messages?: MessageCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
+  }
+
+  export type UserUncheckedCreateWithoutChannelReadsInput = {
+    id: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutCreatedByInput
+    memberships?: GroupMemberUncheckedCreateNestedManyWithoutUserInput
+    files?: FileUncheckedCreateNestedManyWithoutUploaderInput
+    ownedFolders?: FolderUncheckedCreateNestedManyWithoutOwnerInput
+    createdFolders?: FolderUncheckedCreateNestedManyWithoutCreatedByInput
+    invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
+    invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
+    messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
+    dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
+    createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
+    assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
+  }
+
+  export type UserCreateOrConnectWithoutChannelReadsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutChannelReadsInput, UserUncheckedCreateWithoutChannelReadsInput>
+  }
+
+  export type ChannelUpsertWithoutReadsInput = {
+    update: XOR<ChannelUpdateWithoutReadsInput, ChannelUncheckedUpdateWithoutReadsInput>
+    create: XOR<ChannelCreateWithoutReadsInput, ChannelUncheckedCreateWithoutReadsInput>
+    where?: ChannelWhereInput
+  }
+
+  export type ChannelUpdateToOneWithWhereWithoutReadsInput = {
+    where?: ChannelWhereInput
+    data: XOR<ChannelUpdateWithoutReadsInput, ChannelUncheckedUpdateWithoutReadsInput>
+  }
+
+  export type ChannelUpdateWithoutReadsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    main?: BoolFieldUpdateOperationsInput | boolean
+    isDM?: BoolFieldUpdateOperationsInput | boolean
+    messages?: MessageUpdateManyWithoutChannelNestedInput
+    group?: GroupUpdateOneRequiredWithoutChannelsNestedInput
+    userOne?: UserUpdateOneWithoutDmsAsUserOneNestedInput
+    userTwo?: UserUpdateOneWithoutDmsAsUserTwoNestedInput
+  }
+
+  export type ChannelUncheckedUpdateWithoutReadsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    main?: BoolFieldUpdateOperationsInput | boolean
+    groupId?: StringFieldUpdateOperationsInput | string
+    isDM?: BoolFieldUpdateOperationsInput | boolean
+    userOneId?: NullableStringFieldUpdateOperationsInput | string | null
+    userTwoId?: NullableStringFieldUpdateOperationsInput | string | null
+    messages?: MessageUncheckedUpdateManyWithoutChannelNestedInput
+  }
+
+  export type UserUpsertWithoutChannelReadsInput = {
+    update: XOR<UserUpdateWithoutChannelReadsInput, UserUncheckedUpdateWithoutChannelReadsInput>
+    create: XOR<UserCreateWithoutChannelReadsInput, UserUncheckedCreateWithoutChannelReadsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutChannelReadsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutChannelReadsInput, UserUncheckedUpdateWithoutChannelReadsInput>
+  }
+
+  export type UserUpdateWithoutChannelReadsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUpdateManyWithoutUserNestedInput
+    files?: FileUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUpdateManyWithoutCreatedByNestedInput
+    invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
+    messages?: MessageUpdateManyWithoutAuthorNestedInput
+    dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
+    dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
+    createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
+    assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutChannelReadsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutCreatedByNestedInput
+    memberships?: GroupMemberUncheckedUpdateManyWithoutUserNestedInput
+    files?: FileUncheckedUpdateManyWithoutUploaderNestedInput
+    ownedFolders?: FolderUncheckedUpdateManyWithoutOwnerNestedInput
+    createdFolders?: FolderUncheckedUpdateManyWithoutCreatedByNestedInput
+    invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+    invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -24155,6 +25916,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -24178,6 +25940,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -24275,6 +26038,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -24298,6 +26062,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -24517,6 +26282,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -24540,6 +26306,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -24568,6 +26335,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -24591,6 +26359,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -24732,6 +26501,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -24755,6 +26525,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -24789,6 +26560,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -24812,6 +26584,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -24865,6 +26638,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     assignedGanttTasks?: GanttTaskCreateNestedManyWithoutAssigneesInput
@@ -24888,6 +26662,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     assignedGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutAssigneesInput
@@ -24916,6 +26691,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationCreateNestedManyWithoutInviterInput
     messages?: MessageCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskCreateNestedManyWithoutCreatedByInput
@@ -24939,6 +26715,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedCreateNestedManyWithoutInviteeInput
     invitationsSent?: GroupInvitationUncheckedCreateNestedManyWithoutInviterInput
     messages?: MessageUncheckedCreateNestedManyWithoutAuthorInput
+    channelReads?: ChannelReadUncheckedCreateNestedManyWithoutUserInput
     dmsAsUserOne?: ChannelUncheckedCreateNestedManyWithoutUserOneInput
     dmsAsUserTwo?: ChannelUncheckedCreateNestedManyWithoutUserTwoInput
     createdGanttTasks?: GanttTaskUncheckedCreateNestedManyWithoutCreatedByInput
@@ -25013,6 +26790,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     assignedGanttTasks?: GanttTaskUpdateManyWithoutAssigneesNestedInput
@@ -25036,6 +26814,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     assignedGanttTasks?: GanttTaskUncheckedUpdateManyWithoutAssigneesNestedInput
@@ -25160,6 +26939,11 @@ export namespace Prisma {
     content: string
     createdAt?: Date | string
     channelId: string
+  }
+
+  export type ChannelReadCreateManyUserInput = {
+    channelId: string
+    lastReadAt: Date | string
   }
 
   export type ChannelCreateManyUserOneInput = {
@@ -25475,12 +27259,28 @@ export namespace Prisma {
     channelId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type ChannelReadUpdateWithoutUserInput = {
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    channel?: ChannelUpdateOneRequiredWithoutReadsNestedInput
+  }
+
+  export type ChannelReadUncheckedUpdateWithoutUserInput = {
+    channelId?: StringFieldUpdateOperationsInput | string
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChannelReadUncheckedUpdateManyWithoutUserInput = {
+    channelId?: StringFieldUpdateOperationsInput | string
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ChannelUpdateWithoutUserOneInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     main?: BoolFieldUpdateOperationsInput | boolean
     isDM?: BoolFieldUpdateOperationsInput | boolean
     messages?: MessageUpdateManyWithoutChannelNestedInput
+    reads?: ChannelReadUpdateManyWithoutChannelNestedInput
     group?: GroupUpdateOneRequiredWithoutChannelsNestedInput
     userTwo?: UserUpdateOneWithoutDmsAsUserTwoNestedInput
   }
@@ -25493,6 +27293,7 @@ export namespace Prisma {
     isDM?: BoolFieldUpdateOperationsInput | boolean
     userTwoId?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUncheckedUpdateManyWithoutChannelNestedInput
+    reads?: ChannelReadUncheckedUpdateManyWithoutChannelNestedInput
   }
 
   export type ChannelUncheckedUpdateManyWithoutUserOneInput = {
@@ -25510,6 +27311,7 @@ export namespace Prisma {
     main?: BoolFieldUpdateOperationsInput | boolean
     isDM?: BoolFieldUpdateOperationsInput | boolean
     messages?: MessageUpdateManyWithoutChannelNestedInput
+    reads?: ChannelReadUpdateManyWithoutChannelNestedInput
     group?: GroupUpdateOneRequiredWithoutChannelsNestedInput
     userOne?: UserUpdateOneWithoutDmsAsUserOneNestedInput
   }
@@ -25522,6 +27324,7 @@ export namespace Prisma {
     isDM?: BoolFieldUpdateOperationsInput | boolean
     userOneId?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUncheckedUpdateManyWithoutChannelNestedInput
+    reads?: ChannelReadUncheckedUpdateManyWithoutChannelNestedInput
   }
 
   export type ChannelUncheckedUpdateManyWithoutUserTwoInput = {
@@ -25704,6 +27507,7 @@ export namespace Prisma {
     main?: BoolFieldUpdateOperationsInput | boolean
     isDM?: BoolFieldUpdateOperationsInput | boolean
     messages?: MessageUpdateManyWithoutChannelNestedInput
+    reads?: ChannelReadUpdateManyWithoutChannelNestedInput
     userOne?: UserUpdateOneWithoutDmsAsUserOneNestedInput
     userTwo?: UserUpdateOneWithoutDmsAsUserTwoNestedInput
   }
@@ -25716,6 +27520,7 @@ export namespace Prisma {
     userOneId?: NullableStringFieldUpdateOperationsInput | string | null
     userTwoId?: NullableStringFieldUpdateOperationsInput | string | null
     messages?: MessageUncheckedUpdateManyWithoutChannelNestedInput
+    reads?: ChannelReadUncheckedUpdateManyWithoutChannelNestedInput
   }
 
   export type ChannelUncheckedUpdateManyWithoutGroupInput = {
@@ -25839,6 +27644,11 @@ export namespace Prisma {
     authorId: string
   }
 
+  export type ChannelReadCreateManyChannelInput = {
+    userId: string
+    lastReadAt: Date | string
+  }
+
   export type MessageUpdateWithoutChannelInput = {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
@@ -25858,6 +27668,21 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     authorId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ChannelReadUpdateWithoutChannelInput = {
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChannelReadsNestedInput
+  }
+
+  export type ChannelReadUncheckedUpdateWithoutChannelInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChannelReadUncheckedUpdateManyWithoutChannelInput = {
+    userId?: StringFieldUpdateOperationsInput | string
+    lastReadAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FolderCreateManyParentInput = {
@@ -25970,6 +27795,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUpdateManyWithoutInviterNestedInput
     messages?: MessageUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUpdateManyWithoutCreatedByNestedInput
@@ -25993,6 +27819,7 @@ export namespace Prisma {
     invitationsReceived?: GroupInvitationUncheckedUpdateManyWithoutInviteeNestedInput
     invitationsSent?: GroupInvitationUncheckedUpdateManyWithoutInviterNestedInput
     messages?: MessageUncheckedUpdateManyWithoutAuthorNestedInput
+    channelReads?: ChannelReadUncheckedUpdateManyWithoutUserNestedInput
     dmsAsUserOne?: ChannelUncheckedUpdateManyWithoutUserOneNestedInput
     dmsAsUserTwo?: ChannelUncheckedUpdateManyWithoutUserTwoNestedInput
     createdGanttTasks?: GanttTaskUncheckedUpdateManyWithoutCreatedByNestedInput

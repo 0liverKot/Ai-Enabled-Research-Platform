@@ -53,12 +53,14 @@ describe("recent DMs", () => {
                 group: { id: first.id, name: "First" },
                 otherUser,
                 lastMessage: { content: "newest", createdAt: new Date(Date.UTC(2026, 0, 1, 12, 3)), isOwn: true },
+                unread: 1,
             },
             {
                 id: secondDm.id,
                 group: { id: second.id, name: "Second" },
                 otherUser,
                 lastMessage: { content: "from second", createdAt: new Date(Date.UTC(2026, 0, 1, 12, 2)), isOwn: false },
+                unread: 1,
             },
         ]);
         expect(await createTestCaller(bob).channel.recentDms()).toMatchObject([

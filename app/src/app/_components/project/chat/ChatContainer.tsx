@@ -2,8 +2,10 @@
 
 import type { User } from "generated/prisma"
 import InputMessage from "./InputMessage"
-import { useLayoutEffect, useMemo, useRef } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react"
 import MessageRow from "./MessageRow"
+import SeenBy from "./SeenBy"
+import { getLastSeen } from "~/app/lib/seen"
 import { api, type RouterOutputs } from "~/trpc/react"
 
 // how close (px) to the bottom still counts as "at the bottom"
@@ -16,13 +18,16 @@ export type ChatMessage = RouterOutputs["message"]["list"]["items"][number]
 type ChatContainerProps = {
     user: ChatUser
     channelId: string
+    isDM: boolean
 }
 
-const ChatContainer = ({user, channelId}: ChatContainerProps) => {
+const ChatContainer = ({user, channelId, isDM}: ChatContainerProps) => {
     const listInput = { channelId, limit: PAGE_SIZE }
     
     const history = api.message.list.useInfiniteQuery(listInput, {
         getNextPageParam: (last) => last.nextCursor,
+        // messages sent while this channel was closed never reached its cache
+        refetchOnMount: "always",
     })
 
     const messages = useMemo(
@@ -48,6 +53,37 @@ const ChatContainer = ({user, channelId}: ChatContainerProps) => {
         onData: ({ data }) => addToNewestPage(data),
     })
 
+    const { data: readers } = api.message.readers.useQuery({ channelId })
+
+    api.message.onRead.useSubscription({ channelId }, {
+        // also runs after a reconnect
+        onStarted: () => void utils.message.readers.invalidate({ channelId }),
+        onData: (reader) => {
+            utils.message.readers.setData({ channelId }, (old) =>
+                old && [...old.filter(({ user }) => user.id !== reader.user.id), reader],
+            )
+        },
+    })
+
+    const lastSeen = useMemo(() => getLastSeen(messages, readers ?? [], user.id), [messages, readers, user.id])
+
+    const getStatus = (messageId: string) => {
+        if (lastSeen?.messageId !== messageId) return undefined
+        return isDM ? "Seen" : <SeenBy names={lastSeen.names} />
+    }
+
+    const markedMessageIdRef = useRef<string | null>(null)
+    const markRead = api.message.markRead.useMutation({
+        onSuccess: () => {
+            void utils.channel.unreadCounts.invalidate()
+            void utils.channel.recentDms.invalidate()
+        },
+        // lets the next scroll, focus or message try again
+        onError: () => {
+            markedMessageIdRef.current = null
+        },
+    })
+
     const scrollRef = useRef<HTMLDivElement>(null)
     const isNearBottomRef = useRef(true)
     const hasScrolledInitiallyRef = useRef(false)
@@ -57,6 +93,15 @@ const ChatContainer = ({user, channelId}: ChatContainerProps) => {
         const el = scrollRef.current
         if (!el) return
         isNearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM_PX
+        markLatestRead()
+    }
+
+    const markLatestRead = () => {
+        const latestId = messages.at(-1)?.id
+        if (!latestId || latestId === markedMessageIdRef.current) return
+        if (!isNearBottomRef.current || document.visibilityState !== "visible") return
+        markedMessageIdRef.current = latestId
+        markRead.mutate({ channelId, messageId: latestId })
     }
 
     const loadOlder = () => {
@@ -93,6 +138,19 @@ const ChatContainer = ({user, channelId}: ChatContainerProps) => {
             el.scrollTo({ top: el.scrollHeight, behavior: "smooth" })
         }
     }, [lastMessageId, lastAuthorId, user.id])
+
+    // lets the listener below use the current messages without being re-added on every render
+    const markLatestReadRef = useRef(markLatestRead)
+    useLayoutEffect(() => {
+        markLatestReadRef.current = markLatestRead
+    })
+
+    useEffect(() => {
+        markLatestReadRef.current()
+        const handleVisibilityChange = () => markLatestReadRef.current()
+        document.addEventListener("visibilitychange", handleVisibilityChange)
+        return () => document.removeEventListener("visibilitychange", handleVisibilityChange)
+    }, [lastMessageId])
 
     return (
         <div className="flex min-h-0 w-full flex-1 flex-col gap-10 p-10">
@@ -131,6 +189,7 @@ const ChatContainer = ({user, channelId}: ChatContainerProps) => {
                         key={message.id}
                         message={message}
                         isOwn={message.author.id === user.id}
+                        status={getStatus(message.id)}
                     />
                 ))}
             </div>

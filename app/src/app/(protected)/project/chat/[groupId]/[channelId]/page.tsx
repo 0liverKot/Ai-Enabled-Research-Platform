@@ -39,7 +39,7 @@ const ChatRoomPage = async ({ params }: ChatRoomPageProps) => {
                     <span className="text-2xl">{`# ${channel.name}`}</span>
                 )}
             </div>
-            <ChatContainer user={{ id, name, image: image ?? null }} channelId={channelId}/>
+            <ChatContainer user={{ id, name, image: image ?? null }} channelId={channelId} isDM={channel.isDM}/>
         </div>
     );
 };

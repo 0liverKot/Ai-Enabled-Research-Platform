@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { requireChannelMember } from "../channelHelpers";
-import { bus, messageSelect, type ChatMessage } from "~/server/ws/events";
+import { getMembership } from "../groupHelpers";
+import { markReadUpTo } from "../readHelpers";
+import { bus, messageSelect, type ChannelReader, type ChatMessage, type MessageAudience } from "~/server/ws/events";
 import { tracked } from "@trpc/server";
 import { on } from "events";
 
@@ -42,7 +44,7 @@ export const messageRouter = createTRPCRouter({
     send: protectedProcedure
         .input(z.object({ content: z.string().trim().min(1).max(4000), channelId: z.string() }))
         .mutation(async ({ ctx, input }) => {
-            await requireChannelMember(ctx.db, input.channelId, ctx.session.user.id)
+            const channel = await requireChannelMember(ctx.db, input.channelId, ctx.session.user.id)
         
             const message = await ctx.db.message.create({
                 data: {
@@ -53,9 +55,61 @@ export const messageRouter = createTRPCRouter({
                 select: messageSelect
             })
 
-            bus.emit("message", message)
+            bus.emit("message", message, channel)
             return message
         }),
+
+    markRead: protectedProcedure
+        .input(z.object({ channelId: z.string(), messageId: z.string() }))
+        .mutation(async ({ ctx, input }) => {
+            const { id, name } = ctx.session.user
+            await requireChannelMember(ctx.db, input.channelId, id)
+
+            const lastReadAt = await markReadUpTo(ctx.db, input.channelId, input.messageId, id)
+            if (lastReadAt) bus.emit("read", input.channelId, { user: { id, name }, lastReadAt })
+        }),
+
+    // how far the other people in a channel or DM have read
+    readers: protectedProcedure
+        .input(z.object({ channelId: z.string() }))
+        .query(async ({ ctx, input }): Promise<ChannelReader[]> => {
+            const me = ctx.session.user.id
+            const { groupId } = await requireChannelMember(ctx.db, input.channelId, me)
+
+            return ctx.db.channelRead.findMany({
+                where: {
+                    channelId: input.channelId,
+                    userId: { not: me },
+                    user: { memberships: { some: { groupId } } },
+                },
+                select: { user: { select: { id: true, name: true } }, lastReadAt: true },
+                orderBy: { user: { name: "asc" } },
+            })
+        }),
+
+    onRead: protectedProcedure
+        .input(z.object({ channelId: z.string() }))
+        .subscription(async function* ({ ctx, input, signal }) {
+            await requireChannelMember(ctx.db, input.channelId, ctx.session.user.id)
+
+            const live = on(bus, "read", { signal }) as AsyncIterableIterator<[string, ChannelReader]>
+            for await (const [channelId, reader] of live) {
+                if (channelId === input.channelId) yield reader
+            }
+        }),
+
+    // signals a new message in any channel or DM the user can see
+    onActivity: protectedProcedure.subscription(async function* ({ ctx, signal }) {
+        const me = ctx.session.user.id
+
+        const live = on(bus, "message", { signal }) as AsyncIterableIterator<[ChatMessage, MessageAudience]>
+        for await (const [message, { groupId, isDM, userOneId, userTwoId }] of live) {
+            if (isDM && me !== userOneId && me !== userTwoId) continue
+            // checked per message, since groups can be joined or left while connected
+            if (!(await getMembership(ctx.db, groupId, me))) continue
+            yield { channelId: message.channelId }
+        }
+    }),
 
     onMessage: protectedProcedure
         .input(z.object({ channelId: z.string(), lastEventId: z.string().nullish() }))

@@ -1,12 +1,15 @@
+import type { ReactNode } from "react"
 import PersonAvatar from "../../ui/PersonAvatar"
 import type { ChatMessage } from "./ChatContainer"
 
 type MessageRowProps = {
     message: ChatMessage
     isOwn: boolean
+    // shown under the message, such as "Seen"
+    status?: ReactNode
 }
 
-const MessageRow = ({ message, isOwn }: MessageRowProps) => {
+const MessageRow = ({ message, isOwn, status }: MessageRowProps) => {
     const { author: sender, content: text } = message
 
     return (
@@ -24,6 +27,10 @@ const MessageRow = ({ message, isOwn }: MessageRowProps) => {
                     {text}
                 </p>
             </div>
+
+            {status && (
+                <div className="text-text-muted mx-12 text-xs">{status}</div>
+            )}
         </div>
     )
 }

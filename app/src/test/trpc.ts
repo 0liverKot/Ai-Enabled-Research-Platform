@@ -5,7 +5,7 @@ import { db } from "~/server/db";
 
 type Context = Awaited<ReturnType<typeof createTRPCContext>>;
 
-export const createTestCaller = (user: User | null) => {
+export const createTestCaller = (user: User | null, database = db) => {
     const now = new Date();
     const session: Context["session"] = user
         ? {
@@ -23,5 +23,5 @@ export const createTestCaller = (user: User | null) => {
           }
         : null;
 
-    return createCaller({ db, session, headers: new Headers() });
+    return createCaller({ db: database, session, headers: new Headers() });
 };

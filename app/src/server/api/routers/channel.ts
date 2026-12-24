@@ -1,6 +1,8 @@
+import { Prisma } from "generated/prisma";
 import { z } from "zod";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { requireAdmin, requireMember } from "../groupHelpers";
+import { unreadJoin } from "../readHelpers";
 import { ensureMainChannel, requireChannelMember } from "../channelHelpers";
 
 const DM_PREVIEW_LENGTH = 200
@@ -15,6 +17,7 @@ type RecentDmRow = {
     content: string
     createdAt: Date
     authorId: string
+    unread: number
 }
 
 export const channelRouter = createTRPCRouter({
@@ -82,11 +85,12 @@ export const channelRouter = createTRPCRouter({
         const me = ctx.session.user.id
 
         // raw SQL, to read only the latest message of each DM
-        const rows = await ctx.db.$queryRaw<RecentDmRow[]>`
+        const rows = await ctx.db.$queryRaw<RecentDmRow[]>(Prisma.sql`
             SELECT
                 c."id", c."groupId", g."name" AS "groupName",
                 other."id" AS "otherId", other."name" AS "otherName", other."image" AS "otherImage",
-                latest."content", latest."createdAt", latest."authorId"
+                latest."content", latest."createdAt", latest."authorId",
+                unread."count" AS "unread"
             FROM "Channel" c
             JOIN "Group" g ON g."id" = c."groupId"
             JOIN "user" other
@@ -100,16 +104,36 @@ export const channelRouter = createTRPCRouter({
                 ORDER BY m."createdAt" DESC, m."id" DESC
                 LIMIT 1
             ) latest
+            ${unreadJoin(me)}
             WHERE c."isDM" AND (c."userOneId" = ${me} OR c."userTwoId" = ${me})
-            ORDER BY latest."createdAt" DESC, c."id"`
+            ORDER BY latest."createdAt" DESC, c."id"`)
 
         return rows.map((row) => ({
             id: row.id,
             group: { id: row.groupId, name: row.groupName },
             otherUser: { id: row.otherId, name: row.otherName, image: row.otherImage },
             lastMessage: { content: row.content, createdAt: row.createdAt, isOwn: row.authorId === me },
+            unread: row.unread,
         }))
     }),
+
+    // unread messages per channel and DM id, leaving out those with none
+    unreadCounts: protectedProcedure
+        .input(z.object({ groupId: z.string() }))
+        .query(async ({ ctx, input }) => {
+            const me = ctx.session.user.id
+            await requireMember(ctx.db, input.groupId, me)
+
+            const rows = await ctx.db.$queryRaw<{ id: string; unread: number }[]>(Prisma.sql`
+                SELECT c."id", unread."count" AS "unread"
+                FROM "Channel" c
+                ${unreadJoin(me)}
+                WHERE c."groupId" = ${input.groupId}
+                    AND (NOT c."isDM" OR c."userOneId" = ${me} OR c."userTwoId" = ${me})
+                    AND unread."count" > 0`)
+
+            return Object.fromEntries(rows.map(({ id, unread }) => [id, unread]))
+        }),
 
     mainChannel: protectedProcedure
         .input(z.object({ groupId: z.string() }))

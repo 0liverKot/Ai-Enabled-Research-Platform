@@ -3,17 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import UnreadBadge from "../../ui/UnreadBadge";
 
 type ChatBarOptionProps = {
     label: string;
     // what sits before the label: "#" for channels, an avatar for DMs
     leading?: ReactNode;
     href?: string;
+    unread?: number;
 };
 
-const ChatBarOption = ({ label, leading, href }: ChatBarOptionProps) => {
+const ChatBarOption = ({ label, leading, href, unread = 0 }: ChatBarOptionProps) => {
     const pathname = usePathname();
     const active = href !== undefined && pathname === href;
+
+    // the open chat marks its own messages as read
+    const shownUnread = active ? 0 : unread;
 
     const content = (
         <>
@@ -22,7 +27,8 @@ const ChatBarOption = ({ label, leading, href }: ChatBarOptionProps) => {
                     {leading}
                 </span>
             )}
-            <span className="truncate">{label}</span>
+            <span className={`mr-auto truncate ${shownUnread > 0 ? "font-semibold" : ""}`}>{label}</span>
+            <UnreadBadge count={shownUnread} />
         </>
     );
 

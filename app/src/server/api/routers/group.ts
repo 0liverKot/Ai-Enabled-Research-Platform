@@ -3,6 +3,7 @@ import { createTRPCRouter, protectedProcedure } from "../trpc";
 import { z } from "zod";
 import { getMembersIds, requireAdmin, requireMember } from "../groupHelpers";
 import { createChannel, createDM } from "../channelHelpers";
+import { markGroupRead } from "../readHelpers";
 import { ensureGroupMasterFolder } from "../folderHelpers";
 import { createUploadUrl, deleteObject, deleteObjects, deletePrefix, statObject } from "~/server/garage/storage";
 import { GROUP_IMAGE_TYPES, isGroupImageType, MAX_GROUP_IMAGE_BYTES } from "~/app/lib/groupImage";
@@ -180,6 +181,7 @@ export const groupRouter = createTRPCRouter({
                 for (const member of members) {
                     await createDM(tx, invite.groupId, ctx.session.user.id, member)
                 }
+                await markGroupRead(tx, invite.groupId, ctx.session.user.id)
 
                 return { groupId: invite.groupId}
             })),

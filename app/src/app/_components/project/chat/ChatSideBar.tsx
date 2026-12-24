@@ -1,8 +1,11 @@
-import type { RouterOutputs } from "~/trpc/react";
+"use client";
+
+import { api, type RouterOutputs } from "~/trpc/react";
 import PersonAvatar from "../../ui/PersonAvatar";
 import ChatBarOption from "./ChatBarOption";
 import ChatGroupImage from "./ChatGroupImage";
 import ExpandableList from "./ExpandableList";
+import { useMessageActivity } from "./useMessageActivity";
 
 type SideBarGroup = NonNullable<RouterOutputs["group"]["get"]>;
 type SideBarChannel = RouterOutputs["channel"]["list"][number];
@@ -18,6 +21,9 @@ type ChatSideBarProps = {
 const PLACEHOLDER_AGENTS = ["Research Assistant", "Literature Reviewer"];
 
 const ChatSideBar = ({ group, channels, dms }: ChatSideBarProps) => {
+    const { data: unreadCounts } = api.channel.unreadCounts.useQuery({ groupId: group.id });
+    useMessageActivity();
+
     return (
         <aside className="bg-primary-secondary flex h-full w-64 shrink-0 flex-col border-r">
             <header className="border-b p-4">
@@ -42,6 +48,7 @@ const ChatSideBar = ({ group, channels, dms }: ChatSideBarProps) => {
                             label={channel.name}
                             leading="#"
                             href={`/project/chat/${group.id}/${channel.id}`}
+                            unread={unreadCounts?.[channel.id]}
                         />
                     ))}
                 </ExpandableList>
@@ -53,6 +60,7 @@ const ChatSideBar = ({ group, channels, dms }: ChatSideBarProps) => {
                                 key={dm.id}
                                 label={dm.otherUser.name}
                                 href={`/project/chat/${group.id}/${dm.id}`}
+                                unread={unreadCounts?.[dm.id]}
                                 leading={
                                     <PersonAvatar person={dm.otherUser} className="h-6 w-6 text-[10px]" />
                                 }
